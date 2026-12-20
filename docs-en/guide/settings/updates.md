@@ -2,7 +2,7 @@
 
 This page describes the settings in the **Updates** section on the Settings page, how new versions are announced and installed, post-update release notes, the Star reminder, and how data is handled when upgrading from older versions.
 
-Argus retrieves new versions from GitHub Releases. The Automatic download source also supports the official manifest at `update.argustask.com` and versioned installers at `dl.argustask.com`.
+ShadowsManager retrieves new versions from its GitHub Releases page. The automatic download source uses GitHub and its configured proxies.
 
 This section contains the following settings:
 
@@ -10,9 +10,9 @@ This section contains the following settings:
 - **Notify me when an update is available**: On by default. Shows a Windows notification once per version while the window is hidden in the tray or not in front; when off, notices appear only in the bottom-right corner while the window is visible. Notifications are sent through the tray icon, so while [Hiding the tray icon](../resident-mode.md#hiding-the-tray-icon) is active, this toggle dims and new versions are announced inside the window once opened.
 - **Show what's new after updating**: On by default. Displays the new version's release notes once when the window first opens after an update; when off, shows only a notice in the bottom-right corner. **See this version's changes** on the same row reopens the current version's release notes anytime.
 - **Update channel**: **Stable** (default) receives stable releases only. **Beta** also receives pre-releases such as `1.2.0-beta.1`. After switching back from Beta to Stable, the next update occurs only once a stable release is newer than the installed version.
-- **Download source**: **Automatic** (default, trying GitHub, the official Argus mirror, and GitHub proxies in order), **GitHub only**, or **GitHub proxy only**.
+- **Download source**: **Automatic** (default, trying GitHub and GitHub proxies in order), **GitHub only**, or **GitHub proxy only**.
 - **GitHub proxy**: Defaults to `gh-proxy.com`, with `gh-proxy.org` and `ghfast.top` also built in, or a custom proxy prefix placed before GitHub URLs (must use `https`).
-- **Star reminder**: On by default. Shows a card in the bottom-right corner of the window at most once a day inviting you to star Argus on GitHub.
+- **Star reminder**: On by default. Shows a card in the bottom-right corner of the window at most once a day inviting you to star ShadowsManager on GitHub.
 
 ## Build types
 
@@ -67,7 +67,7 @@ Click **Restart and update** to start installation; administrator permission is 
 
 When the privileged service is installed, the installer updates the service within the same administrator authorization. When Task Manager replacement is enabled, replacement stays active and its UI and launcher are updated to the new version as well. If the installer cannot update the service, Argus asks whether to update it on the first launch after upgrading; see [Permissions](permissions.md).
 
-Installers are cached in `%LOCALAPPDATA%\dev.argus.taskmanager\updates`, validated on restart, re-verified before installation, and cleaned up once installation completes.
+Installers are cached in `%LOCALAPPDATA%\dev.hookdev.shadowsmanager\updates`, validated on restart, re-verified before installation, and cleaned up once installation completes.
 
 If another program holds the Argus executable open, the installer displays the locking process, error code, and diagnostic log path; close the blocking program and click **Retry** to continue, or click **Cancel** to keep the older version.
 
@@ -86,6 +86,6 @@ To read the notes again anytime, click **See this version's changes**, **What's 
 When upgrading from v0.5.0 and later, app settings, interface preferences, and logs are preserved, and history files written by v0.6.0 and later remain viewable. History files written by v0.5.0 cannot be viewed; to keep them, exit Argus and back up the history folder before upgrading.
 
 > [!WARNING]
-> Before downgrading to an older version of Argus, back up `%APPDATA%\dev.argus.taskmanager\settings.json` and the history folder: older versions cannot read newer history and process observation files, and saving settings in an older version drops configuration keys added in newer releases (such as newly added monitor thresholds).
+> Before downgrading to an older version of Argus, back up `%APPDATA%\dev.hookdev.shadowsmanager\settings.json` and the history folder: older versions cannot read newer history and process observation files, and saving settings in an older version drops configuration keys added in newer releases (such as newly added monitor thresholds).
 
 For implementation details, see [Native host](../../architecture/host.md).

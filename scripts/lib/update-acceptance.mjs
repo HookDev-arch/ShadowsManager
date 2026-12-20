@@ -70,7 +70,7 @@ export async function readPublishedChannels(releases, listUrl, request, { pause 
 }
 
 /** The command line flag of the check (src-gpui/src/update_check.rs). */
-export const FLAG = "--argus-verify-update";
+export const FLAG = "--shadowsmanager-verify-update";
 
 /**
  * The builds the update channels offer now, by their manifests (latest.json,
@@ -91,7 +91,7 @@ export function publishedVersions(manifests, releasing) {
 }
 
 /** The portable executable a release publishes for an architecture (x64, arm64). */
-export const portableName = (version, arch) => `Argus_${version}_${arch}.exe`;
+export const portableName = (version, arch) => `ShadowsManager_${version}_${arch}.exe`;
 
 /** The last release without the check. Its prereleases come before it and lack it too. */
 export const LAST_WITHOUT_CHECK = "0.7.0";
@@ -138,10 +138,10 @@ export function checksumOf(sums, name) {
 }
 
 /** The installer a release publishes for an architecture (x64, arm64). */
-export const installerName = (version, arch) => `Argus_${version}_${arch}-setup.exe`;
+export const installerName = (version, arch) => `ShadowsManager_${version}_${arch}-setup.exe`;
 
 /** The installer's copy of the program it installs (packaging/windows/installer-template.nsi). */
-export const INSTALLED_PROGRAM = "$PLUGINSDIR\\argus-installer.exe";
+export const INSTALLED_PROGRAM = "$PLUGINSDIR\\shadowsmanager-installer.exe";
 
 /**
  * The update signature of a build's installer, from a channel manifest that

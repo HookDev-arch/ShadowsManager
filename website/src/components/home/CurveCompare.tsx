@@ -7,7 +7,7 @@ import { sampleAt, span } from "../replica/model";
 
 const text = {
   zh: {
-    argus: "Argus",
+    argus: "ShadowsManager",
     argusNote: "连续流动",
     native: "任务管理器",
     nativeNote: "每次刷新跳一格",
@@ -16,7 +16,7 @@ const text = {
     measuring: "正在测量此屏幕的刷新率…",
   },
   en: {
-    argus: "Argus",
+    argus: "ShadowsManager",
     argusNote: "Flows continuously",
     native: "Task Manager",
     nativeNote: "Jumps once per update",

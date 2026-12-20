@@ -49,7 +49,7 @@
 
 Windows 11 22H2 及以上默认保留云母背景；Windows 11 21H2 和 Windows 10 自动使用实色背景。
 
-曲线在实体屏上的亮度与截图有差异时，可从托盘退出 Argus，再使用 `argus.exe --opaque-window` 启动。此模式使用实色窗口背景，保留曲线配色和动画设置。
+曲线在实体屏上的亮度与截图有差异时，可从托盘退出 Argus，再使用 `shadowsmanager.exe --opaque-window` 启动。此模式使用实色窗口背景，保留曲线配色和动画设置。
 
 ## 导航栏位置
 

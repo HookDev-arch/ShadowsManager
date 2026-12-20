@@ -5,7 +5,7 @@
 // the service through the uninstaller's command. Runs in the nightly workflow
 // and in lab VMs only (scripts/lib/machine-smoke.mjs).
 //
-//   node scripts/privileged-smoke.mjs <installed argus.exe> [--output <folder>]
+//   node scripts/privileged-smoke.mjs <installed shadowsmanager.exe> [--output <folder>]
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -27,15 +27,15 @@ import {
 const argv = process.argv.slice(2);
 const option = (name, fallback) => (argv.includes(name) ? argv[argv.indexOf(name) + 1] : fallback);
 const exe = argv[0] && resolve(argv[0]);
-assert(exe && existsSync(exe), "usage: node scripts/privileged-smoke.mjs <installed argus.exe> [--output O]");
+assert(exe && existsSync(exe), "usage: node scripts/privileged-smoke.mjs <installed shadowsmanager.exe> [--output O]");
 requireDisposable();
 assert(elevated(), "run as an administrator");
 
 const root = resolve(import.meta.dirname, "..");
 const output = resolve(option("--output", join(root, "target", "nightly", "privileged")));
 mkdirSync(output, { recursive: true });
-const SERVICE = "ArgusPrivileged";
-const folder = join(process.env.ProgramFiles, "Argus Privileged");
+const SERVICE = "ShadowsManagerPrivileged";
+const folder = join(process.env.ProgramFiles, "ShadowsManager Privileged");
 const sid = currentSid();
 const report = { sid: "current account", steps: [] };
 const step = (name, details = {}) => {
@@ -56,17 +56,17 @@ let caller;
 try {
   assert.equal(serviceState(SERVICE), null, "the service is already installed: start from a clean machine");
 
-  helper(["--argus-service-manage", "install", sid], "service installed");
+  helper(["--shadowsmanager-service-manage", "install", sid], "service installed");
   assert(await waitFor(running, 30000), `service state ${serviceState(SERVICE)} after install`);
   step("service running", { files: listing() });
   assert(listing()?.includes("owner.sid"), "no authorization record in the service folder");
 
-  helper(["--argus-service-manage", "update", sid], "service updated");
+  helper(["--shadowsmanager-service-manage", "update", sid], "service updated");
   assert(await waitFor(running, 30000), `service state ${serviceState(SERVICE)} after update`);
 
   // A lost authorization record makes the service "broken"; repair writes it again.
   rmSync(join(folder, "owner.sid"));
-  helper(["--argus-service-manage", "repair", sid], "service repaired after losing its authorization record");
+  helper(["--shadowsmanager-service-manage", "repair", sid], "service repaired after losing its authorization record");
   assert(existsSync(join(folder, "owner.sid")), "repair did not write the authorization record");
   assert(await waitFor(running, 30000), `service state ${serviceState(SERVICE)} after repair`);
 
@@ -75,28 +75,28 @@ try {
   await sleep(8000);
   const created = run("powershell.exe", ["-NoProfile", "-Command", `(Get-Process -Id ${caller.pid}).StartTime.ToFileTimeUtc()`]).stdout.trim();
   assert(/^\d+$/.test(created), `no start time for the calling instance (${created})`);
-  helper(["--argus-taskmgr-manage", "enable", sid, String(caller.pid), created], "task manager replaced");
+  helper(["--shadowsmanager-taskmgr-manage", "enable", sid, String(caller.pid), created], "task manager replaced");
   const debuggerValue = registryValue(IFEO_KEY, "Debugger");
   step("taskmgr.exe redirected", { debugger: debuggerValue });
-  assert(debuggerValue?.toLowerCase().includes("argus-taskmgr-launcher.exe"), `IFEO Debugger is ${debuggerValue}`);
+  assert(debuggerValue?.toLowerCase().includes("shadowsmanager-taskmgr-launcher.exe"), `IFEO Debugger is ${debuggerValue}`);
 
   // With the caller still open, the replacement would hand the request over to it.
   caller.kill();
   await waitFor(() => caller.exitCode !== null || caller.signalCode !== null, 15000);
-  await waitFor(() => !runningImages().has("argus.exe"), 15000);
+  await waitFor(() => !runningImages().has("shadowsmanager.exe"), 15000);
   spawn("taskmgr.exe", [], { windowsHide: true, stdio: "ignore", detached: true }).unref();
-  const opened = await waitFor(() => runningImages().has("argus-taskmgr-ui.exe"), 45000);
+  const opened = await waitFor(() => runningImages().has("shadowsmanager-taskmgr-ui.exe"), 45000);
   step("taskmgr.exe opened Argus", { opened: Boolean(opened) });
-  assert(opened, "taskmgr.exe did not start argus-taskmgr-ui.exe");
-  run("taskkill.exe", ["/IM", "argus-taskmgr-ui.exe", "/F"]);
+  assert(opened, "taskmgr.exe did not start shadowsmanager-taskmgr-ui.exe");
+  run("taskkill.exe", ["/IM", "shadowsmanager-taskmgr-ui.exe", "/F"]);
 
-  helper(["--argus-taskmgr-manage", "restore", sid], "task manager restored");
+  helper(["--shadowsmanager-taskmgr-manage", "restore", sid], "task manager restored");
   const restored = registryValue(IFEO_KEY, "Debugger");
   step("taskmgr.exe no longer redirected", { debugger: restored });
   assert(restored === null || !restored.toLowerCase().includes("argus"), `IFEO Debugger is still ${restored}`);
 
   // What the NSIS uninstaller runs once the user agrees to remove the service.
-  helper(["--argus-service-remove"], "service removed");
+  helper(["--shadowsmanager-service-remove"], "service removed");
   const gone = await waitFor(() => serviceState(SERVICE) === null, 30000);
   step("service registration gone", { state: serviceState(SERVICE), files: listing() });
   assert(gone, `service still registered (${serviceState(SERVICE)})`);

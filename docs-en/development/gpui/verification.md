@@ -36,7 +36,7 @@ For live-machine verification, omit the mock fixture; the test identifier and te
 
 ## Screenshots and recordings
 
-`node scripts/ui-shots.mjs <tag> <step-file>` drives an isolated, non-activated test window step by step to verify new UI and check for regressions. By default it uses the debug build `target/debug/argus.exe` and the mock fixture `tools/window-probe/fixtures/desktop.json`.
+`node scripts/ui-shots.mjs <tag> <step-file>` drives an isolated, non-activated test window step by step to verify new UI and check for regressions. By default it uses the debug build `target/debug/shadowsmanager.exe` and the mock fixture `tools/window-probe/fixtures/desktop.json`.
 
 Build the window probe first:
 

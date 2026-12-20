@@ -47,8 +47,7 @@ test("a summary keeps the introduction and the sections a reader must not miss",
   assert.equal(summarized("de-DE", "### Fixes\n\n- A fix.", "1.2.3", "https://github.com/o/r"), null);
   assert.equal(
     summarized("pt-BR", "Adds a thing.\n\n### Fixes\n\n- A fix.", "1.2.3", "https://github.com/o/r"),
-    "Adds a thing.\n\nNotas completas da versão: [argustask.com](https://argustask.com/en/changelog/#v1.2.3) · " +
-      "[GitHub](https://github.com/o/r/releases/tag/v1.2.3)",
+    "Adds a thing.\n\nNotas completas da versão: [GitHub](https://github.com/o/r/releases/tag/v1.2.3)",
   );
 });
 
@@ -60,8 +59,8 @@ test("each summarized language has its label, and site paths follow the website'
   const editions = [...site.matchAll(/\{ id: "([^"]+)", tag: "([^"]+)"/g)].map(([, id, tag]) => [tag, id === "zh" ? "" : `/${id}`]);
   assert(editions.length > 5);
   assert.deepEqual(Object.fromEntries(editions), SITE_PATHS);
-  assert.equal(changelogUrl("he-IL", "1.0.0"), "https://argustask.com/en/changelog/#v1.0.0");
-  assert.equal(changelogUrl("zh-CN", "1.0.0"), "https://argustask.com/changelog/#v1.0.0");
+  assert.equal(changelogUrl("he-IL", "1.0.0"), "https://github.com/HookDev-arch/ShadowsManager/releases/tag/v1.0.0");
+  assert.equal(changelogUrl("zh-CN", "1.0.0"), "https://github.com/HookDev-arch/ShadowsManager/releases/tag/v1.0.0");
 });
 
 test("notes in a language fall back as the app shows them", () => {

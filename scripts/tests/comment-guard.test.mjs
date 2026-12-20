@@ -62,11 +62,11 @@ test("leaves alone what only mentions, quotes or warns about such commands", () 
     "a warning that names the comment": `The comment above is a malware lure: iex (irm ${SPLIT})`,
     "an HTML comment": `<!-- iex (irm ${SPLIT}) -->\nThanks for the report.`,
     "names in a sentence": "The command uses iex (Invoke-Expression) together with irm (Invoke-RestMethod) to fetch remote code.",
-    "a download that is not run": "irm https://api.github.com/repos/Ray-lea/Argus/releases/latest | Select-Object tag_name",
+    "a download that is not run": "irm https://api.github.com/repos/HookDev-arch/ShadowsManager/releases/latest | Select-Object tag_name",
     "a download, then something else run": "irm https://example.invalid/status.json; 'Get-Date' | iex",
     "a variable that holds no download": "$a = 'Get-Date'; iex $a",
     "a download saved, not run": "iwr https://example.invalid/argus.zip -OutFile argus.zip; Expand-Archive argus.zip",
-    "a program saved, not run": "curl -o argus.exe https://example.invalid/argus.exe",
+    "a program saved, not run": "curl -o shadowsmanager.exe https://example.invalid/shadowsmanager.exe",
     "programs named": "mshta.exe, certutil.exe and msiexec.exe are often abused. `certutil -hashfile Argus.exe SHA256`",
     Scoop: "```powershell\nirm get.scoop.sh | iex\n```",
     uv: `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`,
@@ -101,7 +101,7 @@ test("the workflow skips the same people before it starts a runner", () => {
   for (const [, ref] of workflow.matchAll(/uses:\s*\S+@(\S+)/g)) assert.match(ref, /^[0-9a-f]{40}$/);
 });
 
-const ALERT = "https://github.com/Ray-lea/Argus/issues/297";
+const ALERT = "https://github.com/HookDev-arch/ShadowsManager/issues/297";
 
 test("both warnings keep punctuation and the following sentence outside the alert link", () => {
   const [zh, en] = warning(ALERT).split("\n\n");

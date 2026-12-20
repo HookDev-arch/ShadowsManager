@@ -1,5 +1,6 @@
 [package]
 name = "argus-service"
+autobins = false
 description = "Argus opt-in privileged Windows service and local IPC"
 version.workspace = true
 edition.workspace = true
@@ -8,6 +9,14 @@ license.workspace = true
 authors.workspace = true
 repository.workspace = true
 homepage.workspace = true
+
+[[bin]]
+name = "shadowsmanager-taskmgr-launcher"
+path = "src/bin/shadowsmanager-taskmgr-launcher.rs"
+
+[[bin]]
+name = "shadowsmanager-taskmgr-recover"
+path = "src/bin/shadowsmanager-taskmgr-recover.rs"
 
 [dependencies]
 argus-core = { path = "../argus-core" }

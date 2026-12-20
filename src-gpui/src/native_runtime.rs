@@ -48,7 +48,7 @@ impl Paths {
         base: &str,
         variable: impl Fn(&str) -> Option<std::ffi::OsString>,
     ) -> Result<PathBuf> {
-        if self.id.starts_with("dev.argus.taskmanager.test.")
+        if self.id.starts_with("dev.hookdev.shadowsmanager.test.")
             && let Some(root) = variable(TEST_DATA_ROOT).filter(|root| !root.is_empty())
         {
             return Ok(PathBuf::from(root).join(base).join(&self.id));
@@ -184,7 +184,7 @@ impl HostEvent {
             Self::TaskbarReach => "argus-taskbar-reach",
             Self::TaskbarAdjust => "argus-taskbar-adjust",
             Self::FilesDropped(_) => "argus-files-dropped",
-            Self::TaskManagerReady => "argus-taskmgr-ready",
+            Self::TaskManagerReady => "shadowsmanager-taskmgr-ready",
             Self::WindowPicked(_) => "argus-window-picked",
             Self::SettingsNotSaved { .. } => "argus-settings-not-saved",
             Self::HistoryNotSaved(_) => "argus-history-not-saved",
@@ -459,25 +459,27 @@ mod tests {
     #[test]
     fn only_test_identities_follow_the_test_data_root() {
         let test = Paths {
-            id: "dev.argus.taskmanager.test.shots".into(),
+            id: "dev.hookdev.shadowsmanager.test.shots".into(),
         };
         let real = Paths {
-            id: "dev.argus.taskmanager".into(),
+            id: "dev.hookdev.shadowsmanager".into(),
         };
         assert_eq!(
             test.directory_in("APPDATA", lookup(Some(r"D:\work\target\test-profiles")))
                 .unwrap(),
-            PathBuf::from(r"D:\work\target\test-profiles\APPDATA\dev.argus.taskmanager.test.shots")
+            PathBuf::from(
+                r"D:\work\target\test-profiles\APPDATA\dev.hookdev.shadowsmanager.test.shots"
+            )
         );
         assert_eq!(
             real.directory_in("APPDATA", lookup(Some(r"D:\work\target\test-profiles")))
                 .unwrap(),
-            PathBuf::from(r"C:\Users\a\AppData\Roaming\dev.argus.taskmanager")
+            PathBuf::from(r"C:\Users\a\AppData\Roaming\dev.hookdev.shadowsmanager")
         );
         for root in [None, Some("")] {
             assert_eq!(
                 test.directory_in("APPDATA", lookup(root)).unwrap(),
-                PathBuf::from(r"C:\Users\a\AppData\Roaming\dev.argus.taskmanager.test.shots")
+                PathBuf::from(r"C:\Users\a\AppData\Roaming\dev.hookdev.shadowsmanager.test.shots")
             );
         }
         assert!(test.directory_in("LOCALAPPDATA", lookup(None)).is_err());

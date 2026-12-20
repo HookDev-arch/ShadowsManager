@@ -528,7 +528,7 @@
   "Build from source": "Зібрати з вихідного коду",
   "Needs the Visual Studio C++ Build Tools, stable MSVC Rust, Node.js and pnpm.": "Потрібні Visual Studio C++ Build Tools, стабільна версія Rust MSVC, Node.js і pnpm.",
   "Development guide (Chinese)": "Посібник із розробки (китайською)",
-  "# Writes target\\release\\argus.exe": "# Створює target\\release\\argus.exe",
+  "# Writes target\\release\\shadowsmanager.exe": "# Створює target\\release\\shadowsmanager.exe",
   "Feedback and support": "Зворотний зв’язок і підтримка",
   "Replay at measured speed": "Відтворити з виміряною швидкістю",
   "Flows continuously": "Рухається безперервно",
@@ -613,5 +613,7 @@
   "Turned off, AI clients can no longer connect": "Після вимкнення клієнти ШІ більше не зможуть підключатися",
   "Sponsors": "Спонсори",
   "Become a sponsor": "Стати спонсором",
-  "All {count} sponsors": "Усі {count}"
+  "All {count} sponsors": "Усі {count}",
+  "Automatic checks are on by default: about 1 minute after launch, then daily, with a retry after about 6 hours on failure. ShadowsManager retrieves manifests and installers from its GitHub Releases page. Automatic download can try GitHub, configured proxies, and built-in GitHub proxies. Services receiving requests can see the IP address, request time, resource URL, and {code0} User-Agent.": "Автоматична перевірка ввімкнена типово: приблизно за хвилину після запуску, потім щодня; після помилки повторюється приблизно за шість годин. ShadowsManager отримує маніфести й інсталятори зі своїх GitHub Releases. Автоматичне завантаження може використовувати GitHub, налаштовані та вбудовані проксі GitHub. Служби, що отримують запити, можуть бачити IP-адресу, час, URL ресурсу й User-Agent {code0}.",
+  "Turn off automatic checks in Settings → Updates to make subsequent checks manual; existing downloads may continue. You can choose GitHub only or set a proxy. Portable copies open the browser for downloads.": "Вимкніть автоматичну перевірку в Налаштування → Оновлення, щоб запускати наступні перевірки вручну; поточні завантаження можуть тривати. Можна вибрати лише GitHub або вказати проксі. Портативна версія відкриває браузер для завантажень."
 }

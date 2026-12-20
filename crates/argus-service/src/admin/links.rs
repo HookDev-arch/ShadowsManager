@@ -48,10 +48,10 @@ fn registry_string(
 }
 pub(super) fn original(id: &str, current: &Path) -> PathBuf {
     use windows::Win32::System::Registry::HKEY_LOCAL_MACHINE;
-    if id != "dev.argus.taskmanager" || !crate::taskmgr::is_interface_copy(current) {
+    if id != "dev.hookdev.shadowsmanager" || !crate::taskmgr::is_interface_copy(current) {
         return current.into();
     }
-    let key = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Argus";
+    let key = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\ShadowsManager";
     let found = (|| {
         let folder = registry_string(HKEY_LOCAL_MACHINE, key, "InstallLocation")?;
         let binary = registry_string(HKEY_LOCAL_MACHINE, key, "MainBinaryName")?;
@@ -103,23 +103,24 @@ fn clear_run_as_admin(source: &Path) -> Result<()> {
 }
 
 fn command(id: &str, launcher: &Path) -> String {
-    format!("\"{}\" --argus-launch {id}", launcher.display())
+    format!("\"{}\" --shadowsmanager-launch {id}", launcher.display())
 }
 fn properties(store: &IPropertyStore, id: &str, launcher: &Path, icon: &Path) -> Result<()> {
     for (key, value) in [
         (&APP_ID, id.to_owned()),
         (&RELAUNCH, command(id, launcher)),
         (&RELAUNCH_ICON, format!("{},0", icon.display())),
-        (&RELAUNCH_NAME, "Argus".into()),
+        (&RELAUNCH_NAME, "ShadowsManager".into()),
     ] {
         unsafe { store.SetValue(key, &PROPVARIANT::from(value.as_str())) }.map_err(win)?;
     }
     unsafe { store.Commit() }.map_err(win)
 }
 pub fn window_relaunch(id: &str, hwnd: HWND) {
-    let Some(path) =
-        launcher(id).filter(|p| p.file_name().is_some_and(|f| f == "argus-launcher.exe"))
-    else {
+    let Some(path) = launcher(id).filter(|p| {
+        p.file_name()
+            .is_some_and(|f| f == "shadowsmanager-launcher.exe")
+    }) else {
         return;
     };
     let result = (|| {
@@ -137,7 +138,7 @@ fn known(id: &GUID) -> Result<PathBuf> {
 /// What `rewrite` points at `launcher`.
 struct Targets<'a> {
     id: &'a str,
-    /// The installed argus.exe, which plain shortcuts start.
+    /// The installed shadowsmanager.exe, which plain shortcuts start.
     source: Option<&'a Path>,
     launcher: &'a Path,
     /// The launcher where Argus 0.5 and earlier kept the account's folder.
@@ -274,7 +275,7 @@ fn same_path(a: &Path, b: &Path) -> bool {
 fn wanted(targets: &Targets, target: &Path, args: &str) -> bool {
     if targets.moved.is_some_and(|moved| same_path(target, moved)) {
         // Only what Argus wrote: the launcher with its own arguments.
-        return args == format!("--argus-launch {}", targets.id);
+        return args == format!("--shadowsmanager-launch {}", targets.id);
     }
     // Only plain application shortcuts are migrated. Preserve custom
     // commands and their arguments rather than silently changing intent.
@@ -284,7 +285,8 @@ fn wanted(targets: &Targets, target: &Path, args: &str) -> bool {
     args.is_empty()
         && (same_path(target, source)
             || is_copy(target, targets.id)
-            || (targets.id == "dev.argus.taskmanager" && crate::taskmgr::is_interface_copy(target)))
+            || (targets.id == "dev.hookdev.shadowsmanager"
+                && crate::taskmgr::is_interface_copy(target)))
 }
 /// The path and arguments of a loaded shortcut.
 unsafe fn read_link(link: &IShellLinkW) -> Result<(PathBuf, String)> {
@@ -336,8 +338,10 @@ fn rewrite(path: &Path, targets: &Targets) -> Result<()> {
         }
         link.SetPath(PCWSTR(wide(&launcher.to_string_lossy()).as_ptr()))
             .map_err(win)?;
-        link.SetArguments(PCWSTR(wide(&format!("--argus-launch {id}")).as_ptr()))
-            .map_err(win)?;
+        link.SetArguments(PCWSTR(
+            wide(&format!("--shadowsmanager-launch {id}")).as_ptr(),
+        ))
+        .map_err(win)?;
         link.SetIconLocation(
             PCWSTR(wide(&launcher.with_file_name("argus.ico").to_string_lossy()).as_ptr()),
             0,
@@ -466,12 +470,17 @@ mod tests {
 
     #[test]
     fn only_what_starts_the_moved_launcher_follows_it() {
-        let id = "dev.argus.taskmanager";
-        let account = r"dev.argus.taskmanager\S-1-5-21-1-2-3-1001\argus-launcher.exe";
-        let moved = PathBuf::from(r"C:\Program Files\Argus Runtime").join(account);
-        let launcher = PathBuf::from(r"C:\Program Files\Argus Privileged\runtime").join(account);
-        let entry =
-            |program: &Path| format!("\"{}\" --argus-launch {id} --hidden", program.display());
+        let id = "dev.hookdev.shadowsmanager";
+        let account = r"dev.hookdev.shadowsmanager\S-1-5-21-1-2-3-1001\shadowsmanager-launcher.exe";
+        let moved = PathBuf::from(r"C:\Program Files\ShadowsManager Runtime").join(account);
+        let launcher =
+            PathBuf::from(r"C:\Program Files\ShadowsManager Privileged\runtime").join(account);
+        let entry = |program: &Path| {
+            format!(
+                "\"{}\" --shadowsmanager-launch {id} --hidden",
+                program.display()
+            )
+        };
         assert_eq!(
             moved_command(&entry(&moved), &moved, &launcher),
             Some(entry(&launcher))
@@ -483,27 +492,35 @@ mod tests {
         );
         for other in [
             entry(&launcher),
-            entry(Path::new(r"C:\Program Files\Argus\argus.exe")),
-            format!("{} --argus-launch {id}", moved.display()),
+            entry(Path::new(r"C:\Program Files\Argus\shadowsmanager.exe")),
+            format!("{} --shadowsmanager-launch {id}", moved.display()),
             String::new(),
         ] {
             assert_eq!(moved_command(&other, &moved, &launcher), None, "{other}");
         }
 
-        let installed = Path::new(r"C:\Program Files\Argus\argus.exe");
+        let installed = Path::new(r"C:\Program Files\Argus\shadowsmanager.exe");
         let follow = Targets {
             id,
             source: None,
             launcher: &launcher,
             moved: Some(&moved),
         };
-        assert!(wanted(&follow, &moved, &format!("--argus-launch {id}")));
-        assert!(wanted(&follow, &upper, &format!("--argus-launch {id}")));
+        assert!(wanted(
+            &follow,
+            &moved,
+            &format!("--shadowsmanager-launch {id}")
+        ));
+        assert!(wanted(
+            &follow,
+            &upper,
+            &format!("--shadowsmanager-launch {id}")
+        ));
         for args in [
             "",
             "--hidden",
-            "--argus-launch other",
-            "--argus-launch dev.argus.taskmanager --x",
+            "--shadowsmanager-launch other",
+            "--shadowsmanager-launch dev.hookdev.shadowsmanager --x",
         ] {
             assert!(!wanted(&follow, &moved, args), "{args}");
         }
@@ -515,6 +532,10 @@ mod tests {
         };
         assert!(wanted(&grant, installed, ""));
         assert!(!wanted(&grant, installed, "--hidden"));
-        assert!(wanted(&grant, &moved, &format!("--argus-launch {id}")));
+        assert!(wanted(
+            &grant,
+            &moved,
+            &format!("--shadowsmanager-launch {id}")
+        ));
     }
 }

@@ -46,7 +46,7 @@ export function startInteractionSession({ label, allowPhysicalMachine = false, r
   assert(typeof label === "string" && /^[a-z0-9-]{1,80}$/.test(label), "Invalid measurement label");
   const helper = resolve(workRoot, "target/interaction-tools/interaction.exe");
   const idleWorker = resolve(workRoot, "target/interaction-tools/idle-worker.exe");
-  const releaseExe = resolve(workRoot, "target/release/argus.exe");
+  const releaseExe = resolve(workRoot, "target/release/shadowsmanager.exe");
   assert(existsSync(releaseExe), "Build release Argus first: node scripts/build.mjs");
   assert(existsSync(helper) && existsSync(idleWorker), "Build interaction tools first: node scripts/build-interaction-bench.mjs");
 
@@ -89,7 +89,7 @@ export function startInteractionSession({ label, allowPhysicalMachine = false, r
     writeFileSync(nativeSettings, JSON.stringify(settings));
   }
 
-  const identifier = `dev.argus.taskmanager.test.${label}`;
+  const identifier = `dev.hookdev.shadowsmanager.test.${label}`;
   const [config] = testDirectories(identifier);
   mkdirSync(config, { recursive: true });
   const app = JSON.parse(readFileSync(resolve(workRoot, "resources/app.json"), "utf8"));
@@ -107,7 +107,7 @@ export function startInteractionSession({ label, allowPhysicalMachine = false, r
   }
   writeArgusPreferences();
 
-  const exe = join(output, "argus.exe");
+  const exe = join(output, "shadowsmanager.exe");
   copyFileSync(releaseExe, exe);
   const hash = path => createHash("sha256").update(readFileSync(path)).digest("hex");
   const nativeExe = join(process.env.WINDIR, "System32/Taskmgr.exe");

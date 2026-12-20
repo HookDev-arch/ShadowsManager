@@ -103,7 +103,7 @@ export function pageTitle(page: DocsPage, docsLang: DocsLang = docsLangOf(page))
 export function breadcrumbSchema(page: DocsPage, docsLang: DocsLang = docsLangOf(page)) {
   const edition = editionOf(page, docsLang);
   const items = [
-    { name: "Argus", item: origin + (docsLang === "en" ? "/en/" : "/") },
+    { name: "ShadowsManager", item: origin + (docsLang === "en" ? "/en/" : "/") },
     { name: edition.label, item: origin + edition.base },
   ];
   if (!isDocsHome(page))

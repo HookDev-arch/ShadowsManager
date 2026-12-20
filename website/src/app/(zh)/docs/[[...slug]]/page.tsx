@@ -188,7 +188,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // A page's openGraph replaces the layout's, so the shared fields repeat here.
     openGraph: {
       type: home ? "website" : "article",
-      siteName: "Argus",
+      siteName: "ShadowsManager",
       title,
       description,
       url: origin + pathOf(page),

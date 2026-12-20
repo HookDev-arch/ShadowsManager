@@ -26,7 +26,7 @@ use windows::Win32::System::Threading::WaitForSingleObject;
 
 use crate::util::{Handle, io, win};
 
-pub(crate) const WORKER_ARG: &str = "--argus-handle-scan";
+pub(crate) const WORKER_ARG: &str = "--shadowsmanager-handle-scan";
 const PREFIX: &str = "@argus-handles ";
 const TOTAL: Duration = Duration::from_secs(15);
 const STARTUP: Duration = Duration::from_secs(3);

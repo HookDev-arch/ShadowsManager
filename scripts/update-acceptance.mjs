@@ -1,7 +1,7 @@
 // Release check: the new build and the builds the update channels offer now
 // must each accept the release, by the keys built into them, before it is
-// published (release workflow, job "accept"). Runs `argus.exe
-// --argus-verify-update <manifest> <folder>` (src-gpui/src/update_check.rs).
+// published (release workflow, job "accept"). Runs `shadowsmanager.exe
+// --shadowsmanager-verify-update <manifest> <folder>` (src-gpui/src/update_check.rs).
 //
 //   node scripts/update-acceptance.mjs <version> <x64|arm64> <manifest> <folder> [--split <manifest>] [--releases <url>]
 //

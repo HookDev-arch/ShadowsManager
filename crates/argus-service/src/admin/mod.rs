@@ -26,20 +26,20 @@ use windows::Win32::{
 };
 use windows::core::{PCWSTR, PWSTR, w};
 
-const MANAGE: &str = "--argus-admin-manage";
-const RUN: &str = "--argus-admin-run";
-pub const FALLBACK: &str = "--argus-admin-fallback";
-pub const STANDARD_ONCE: &str = "--argus-standard-once";
-pub const STARTED: &str = "--argus-admin-started";
-pub const HANDOFF: &str = "--argus-admin-handoff";
+const MANAGE: &str = "--shadowsmanager-admin-manage";
+const RUN: &str = "--shadowsmanager-admin-run";
+pub const FALLBACK: &str = "--shadowsmanager-admin-fallback";
+pub const STANDARD_ONCE: &str = "--shadowsmanager-standard-once";
+pub const STARTED: &str = "--shadowsmanager-admin-started";
+pub const HANDOFF: &str = "--shadowsmanager-admin-handoff";
 pub use ticket::{Prepared, acknowledge, handoff_args, prepare, trusted_handoff};
 /// The administrator copy of Argus the task starts. Argus 0.5 and earlier gave
-/// each copy a name of its own, `argus-admin-<GUID>.exe`, which a record may
+/// each copy a name of its own, `shadowsmanager-admin-<GUID>.exe`, which a record may
 /// still name.
-const IMAGE: &str = "argus-admin.exe";
-const STEM: &str = "argus-admin";
-const LAUNCHER: &str = "argus-launcher.exe";
-const LAUNCHER_STEM: &str = "argus-launcher";
+const IMAGE: &str = "shadowsmanager-admin.exe";
+const STEM: &str = "shadowsmanager-admin";
+const LAUNCHER: &str = "shadowsmanager-launcher.exe";
+const LAUNCHER_STEM: &str = "shadowsmanager-launcher";
 const ICON: &str = "argus.ico";
 /// How long a grant waits for a file of its own that another process holds.
 /// Security software can scan a program of tens of megabytes just written
@@ -147,7 +147,7 @@ fn root(id: &str) -> Result<PathBuf> {
     }
     Ok(crate::layout::runtime()?.join(id))
 }
-/// Where Argus 0.5 and earlier kept them: `Program Files\Argus Runtime\<id>`.
+/// Where Argus 0.5 and earlier kept them: `Program Files\ShadowsManager Runtime\<id>`.
 fn legacy_root(id: &str) -> Result<PathBuf> {
     if !valid_id(id) {
         return Err(87);
@@ -231,7 +231,7 @@ fn image_name(name: &str) -> bool {
     name.eq_ignore_ascii_case(IMAGE) || legacy_image_name(name)
 }
 fn legacy_image_name(name: &str) -> bool {
-    guid_name(name, "argus-admin-", ".exe")
+    guid_name(name, "shadowsmanager-admin-", ".exe")
 }
 /// An administrator copy's file: one a record may name, or the name a
 /// replaced copy keeps while it still runs.
@@ -280,7 +280,7 @@ pub fn launcher(id: &str) -> Option<PathBuf> {
         .ok()?
         .map(|(_, r)| r)
         .or_else(|| read_launch(&dir).ok())?;
-    let launcher = dir.join("argus-launcher.exe");
+    let launcher = dir.join("shadowsmanager-launcher.exe");
     Some(if launcher.is_file() {
         launcher
     } else {
@@ -288,8 +288,11 @@ pub fn launcher(id: &str) -> Option<PathBuf> {
     })
 }
 pub fn launcher_arguments(id: &str) -> String {
-    if launcher(id).is_some_and(|p| p.file_name().is_some_and(|f| f == "argus-launcher.exe")) {
-        format!("--argus-launch {id}")
+    if launcher(id).is_some_and(|p| {
+        p.file_name()
+            .is_some_and(|f| f == "shadowsmanager-launcher.exe")
+    }) {
+        format!("--shadowsmanager-launch {id}")
     } else {
         String::new()
     }
@@ -794,7 +797,7 @@ fn outdated(dir: &Path, record: &Grant) -> bool {
 /// pinned or used by Startup Apps. Its action is always a fixed Argus image.
 pub fn launcher_mode() -> Option<i32> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    if args.first().is_none_or(|a| a != "--argus-launch") {
+    if args.first().is_none_or(|a| a != "--shadowsmanager-launch") {
         return None;
     }
     Some(
@@ -975,7 +978,11 @@ pub fn run_mode(id: &str) -> Option<i32> {
     let mode = args.first()?.as_str();
     if !matches!(
         mode,
-        MANAGE | RUN | ticket::STANDARD | "--argus-admin-refresh" | "--argus-admin-remove"
+        MANAGE
+            | RUN
+            | ticket::STANDARD
+            | "--shadowsmanager-admin-refresh"
+            | "--shadowsmanager-admin-remove"
     ) {
         return None;
     }
@@ -992,14 +999,14 @@ pub fn run_mode(id: &str) -> Option<i32> {
                 [_, token] => ticket::broker(id, token),
                 _ => Err(87),
             },
-            "--argus-admin-refresh" if args.len() == 1 => {
+            "--shadowsmanager-admin-refresh" if args.len() == 1 => {
                 // Every installation runs this. What the sensor driver's setups
                 // of Argus 0.5 and earlier left goes now: this version keeps
                 // it in the protected folder.
                 let _ = crate::driver::retire_legacy_setup();
                 refresh(id, false)
             }
-            "--argus-admin-remove" if args.len() == 1 => refresh(id, true),
+            "--shadowsmanager-admin-remove" if args.len() == 1 => refresh(id, true),
             _ => ticket::standard_mode(id, &args).unwrap_or(Err(87)),
         },
     ))
@@ -1075,7 +1082,7 @@ fn remove_runtime(id: &str) -> Result<()> {
     let mut result = Ok(());
     for root in [root(id)?, legacy_root(id)?] {
         result = result.and(remove_runtime_in(&root));
-        // The shared `runtime` (`Argus Runtime`) goes with its last
+        // The shared `runtime` (`ShadowsManager Runtime`) goes with its last
         // identifier, including one an earlier version left empty. An empty
         // folder never fails the uninstall.
         remove_empty_runtime(&root);
@@ -1253,8 +1260,8 @@ mod tests {
     fn only_the_granted_program_is_the_same_program() {
         let dir = std::env::temp_dir().join(format!("argus-same-{}", guid().unwrap()));
         fs::create_dir_all(dir.join("Portable")).unwrap();
-        let installed = dir.join("argus.exe");
-        let portable = dir.join("Portable").join("Argus_0.9.0_x64.exe");
+        let installed = dir.join("shadowsmanager.exe");
+        let portable = dir.join("Portable").join("ShadowsManager_0.9.0_x64.exe");
         fs::write(&installed, b"").unwrap();
         fs::write(&portable, b"").unwrap();
         assert!(same_program(&installed, &installed));
@@ -1262,12 +1269,12 @@ mod tests {
         let upper = PathBuf::from(installed.to_string_lossy().to_uppercase());
         assert!(same_program(&upper, &installed));
         assert!(same_program(
-            &dir.join("Portable").join("..").join("argus.exe"),
+            &dir.join("Portable").join("..").join("shadowsmanager.exe"),
             &installed
         ));
         assert!(!same_program(&portable, &installed));
         // A granted program since removed still matches only its own path.
-        let removed = dir.join("removed").join("argus.exe");
+        let removed = dir.join("removed").join("shadowsmanager.exe");
         assert!(same_program(&removed, &removed));
         assert!(!same_program(&installed, &removed));
         fs::remove_dir_all(&dir).unwrap();
@@ -1295,10 +1302,10 @@ mod tests {
         ] {
             assert!(!valid_id(id));
         }
-        assert!(valid_id("dev.argus.taskmanager.admin-test"));
-        assert!(!image_name("argus-admin-../../other.exe"));
+        assert!(valid_id("dev.hookdev.shadowsmanager.admin-test"));
+        assert!(!image_name("shadowsmanager-admin-../../other.exe"));
         assert!(image_name(
-            "argus-admin-12345678-1234-1234-1234-123456789abc.exe"
+            "shadowsmanager-admin-12345678-1234-1234-1234-123456789abc.exe"
         ));
     }
     #[test]
@@ -1309,12 +1316,12 @@ mod tests {
         for name in [
             "install.lock".into(),
             "grant.json".into(),
-            format!("argus-admin-{nonce}.exe"),
-            "argus-admin.exe".into(),
-            "argus-admin.old.exe".into(),
-            "argus-admin.old-2.exe".into(),
-            "argus-launcher.old.exe".into(),
-            "argus-launcher.old-3.exe".into(),
+            format!("shadowsmanager-admin-{nonce}.exe"),
+            "shadowsmanager-admin.exe".into(),
+            "shadowsmanager-admin.old.exe".into(),
+            "shadowsmanager-admin.old-2.exe".into(),
+            "shadowsmanager-launcher.old.exe".into(),
+            "shadowsmanager-launcher.old-3.exe".into(),
             format!("image-{nonce}.exe"),
             format!("launcher-{nonce}.exe"),
             format!("icon-{nonce}.ico"),
@@ -1347,11 +1354,11 @@ mod tests {
         assert!(!dir.exists());
 
         fs::create_dir(&dir).unwrap();
-        let image = format!("argus-admin-{}.exe", guid().unwrap());
-        let stale = format!("argus-admin-{}.exe", guid().unwrap());
+        let image = format!("shadowsmanager-admin-{}.exe", guid().unwrap());
+        let stale = format!("shadowsmanager-admin-{}.exe", guid().unwrap());
         let record = Grant {
             image: image.clone(),
-            source: dir.join("argus.exe"),
+            source: dir.join("shadowsmanager.exe"),
         };
         fs::write(dir.join("grant.json"), serde_json::to_vec(&record).unwrap()).unwrap();
         fs::write(
@@ -1443,7 +1450,7 @@ mod tests {
         let base = std::env::temp_dir().join(format!("argus-retire-{}", guid().unwrap()));
         let legacy = base.join("S-1-5-21-1-2-3-1001");
         fs::create_dir_all(&legacy).unwrap();
-        let copy = format!("argus-admin-{}.exe", guid().unwrap());
+        let copy = format!("shadowsmanager-admin-{}.exe", guid().unwrap());
         for name in [
             copy.as_str(),
             "grant.json",
@@ -1487,7 +1494,7 @@ mod tests {
         use std::os::windows::fs::OpenOptionsExt;
         let dir = std::env::temp_dir().join(format!("argus-cleanup-{}", guid().unwrap()));
         fs::create_dir(&dir).unwrap();
-        let path = dir.join("argus-launcher.exe");
+        let path = dir.join("shadowsmanager-launcher.exe");
         fs::write(&path, b"held image").unwrap();
         let held = fs::OpenOptions::new()
             .read(true)
@@ -1526,8 +1533,8 @@ mod tests {
             "ARGUS.ICO",
             "launch.json",
             "GRANT.JSON",
-            "argus-launcher.exe",
-            "argus-admin.exe",
+            "shadowsmanager-launcher.exe",
+            "shadowsmanager-admin.exe",
             "install.lock",
         ] {
             assert!(!staged_file(fixed), "{fixed}");
@@ -1559,13 +1566,13 @@ mod tests {
         let nonce = guid().unwrap();
         let upper = guid().unwrap().to_ascii_uppercase();
         let icon_bak = format!("icon-{nonce}.ico.bak");
-        let legacy_copy = format!("argus-admin-{nonce}.exe");
+        let legacy_copy = format!("shadowsmanager-admin-{nonce}.exe");
         for name in [
             IMAGE.into(),
-            "argus-admin.old.exe".into(),
+            "shadowsmanager-admin.old.exe".into(),
             legacy_copy,
             LAUNCHER.into(),
-            "argus-launcher.old.exe".into(),
+            "shadowsmanager-launcher.old.exe".into(),
             ICON.into(),
             "launch.json".into(),
             "grant.json".into(),

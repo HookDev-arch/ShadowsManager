@@ -22,11 +22,11 @@ Argus 提供默认关闭的系统任务管理器替换，入口在**设置 → �
 
 ### 启动器与界面副本
 
-启动器与独立恢复程序从 Argus 发布程序中提取，安装到仅限管理员和 SYSTEM 写入的 `Argus Privileged` 目录。通过 IFEO 自检后，将界面程序复制为同一目录中的 `argus-taskmgr-ui.exe`。启用失败时清理本次副本，后续维护仅清理已退出且未被恢复记录引用的副本。各文件的位置见[特权服务的受保护目录](privileged-service.md#受保护目录)。
+启动器与独立恢复程序从 Argus 发布程序中提取，安装到仅限管理员和 SYSTEM 写入的 `ShadowsManager Privileged` 目录。通过 IFEO 自检后，将界面程序复制为同一目录中的 `shadowsmanager-taskmgr-ui.exe`。启用失败时清理本次副本，后续维护仅清理已退出且未被恢复记录引用的副本。各文件的位置见[特权服务的受保护目录](privileged-service.md#受保护目录)。
 
 启动器入口先将自身进程优先级提升至 `HIGH_PRIORITY_CLASS`，以便在高 CPU 负载下及时响应。检测到 Windows 处于安全模式（`GetSystemMetrics(SM_CLEANBOOT) != 0`）时，启动器不唤起 Argus，直接回退到原生任务管理器。
 
-登录启动项指向已安装的 `argus.exe`。
+登录启动项指向已安装的 `shadowsmanager.exe`。
 
 ### 界面的令牌
 
@@ -65,7 +65,7 @@ Argus 提供默认关闭的系统任务管理器替换，入口在**设置 → �
 
 1. 锁定专用安装目录，检查授权账户和现有 IFEO 配置。
 2. 删除不再使用的界面副本，准备启动器和恢复程序。
-3. 在管理员维护助手中创建无窗口的启动器副本 `argus-taskmgr-probe.exe`，分别检查普通启动，以及带调试标志创建、脱离并恢复运行后的正常退出。
+3. 在管理员维护助手中创建无窗口的启动器副本 `shadowsmanager-taskmgr-probe.exe`，分别检查普通启动，以及带调试标志创建、脱离并恢复运行后的正常退出。
 4. 清理完成后复制界面副本和 `taskmgr-recovery.txt` 应急说明，再以发起者标准权限完成界面就绪检查。
 5. 将 `taskmgr-recovery.json` 的 Prepared 记录写入受保护的新文件、同步并替换。记录原值的存在性、类型与原始字节、本次写入值、账户和界面副本名。第一版拒绝接管已有 Debugger，因此有效原值为不存在。
 6. 再读一次当前状态，写入 Debugger、刷新注册表并读回核验，最后将记录改为 Active。
@@ -128,11 +128,11 @@ Argus 提供默认关闭的系统任务管理器替换，入口在**设置 → �
 
 在 Windows 10 上，taskmgr.exe 的清单为 `highestAvailable` 并声明 `autoElevate`。受限令牌直接调用 `CreateProcessW` 会返回 `ERROR_ELEVATION_REQUIRED`（740）。
 
-此时若 IFEO 未设置调试器，通过外壳默认打开方式启动 `taskmgr.exe`，沿用系统 `autoElevate`。若 IFEO 已接管或位于启动器回退路径，则经 UAC 提权启动自身（界面使用 `--argus-taskmgr-native`，启动器使用 `--native`），由提升后的子进程带调试标志绕过 IFEO 启动原生任务管理器。用户在 UAC 提示中取消（`ERROR_CANCELLED`）或提权子启动器已报错时，启动器不再重复弹窗。
+此时若 IFEO 未设置调试器，通过外壳默认打开方式启动 `taskmgr.exe`，沿用系统 `autoElevate`。若 IFEO 已接管或位于启动器回退路径，则经 UAC 提权启动自身（界面使用 `--shadowsmanager-taskmgr-native`，启动器使用 `--native`），由提升后的子进程带调试标志绕过 IFEO 启动原生任务管理器。用户在 UAC 提示中取消（`ERROR_CANCELLED`）或提权子启动器已报错时，启动器不再重复弹窗。
 
 ### 独立恢复程序
 
-启动器自身损坏或被删除时，需按应急说明恢复。独立恢复程序为受保护目录中的 `argus-taskmgr-recover.exe`，直接运行会请求管理员权限，不要求 Argus 界面或服务可用。
+启动器自身损坏或被删除时，需按应急说明恢复。独立恢复程序为受保护目录中的 `shadowsmanager-taskmgr-recover.exe`，直接运行会请求管理员权限，不要求 Argus 界面或服务可用。
 
 ### 手动删除 Debugger 值
 
@@ -147,7 +147,7 @@ Argus 提供默认关闭的系统任务管理器替换，入口在**设置 → �
 
 ## 更新和卸载
 
-卸载特权服务前，须先撤销 Argus 写入的任务管理器替换，其他程序的配置保持原样。卸载检查由当前安装的 `argus.exe` 执行，目录或恢复记录异常时使用独立恢复路径；注册表删除或核验失败时停止卸载。
+卸载特权服务前，须先撤销 Argus 写入的任务管理器替换，其他程序的配置保持原样。卸载检查由当前安装的 `shadowsmanager.exe` 执行，目录或恢复记录异常时使用独立恢复路径；注册表删除或核验失败时停止卸载。
 
 服务注销后，卸载仍持有安装锁，并再次读取恢复记录与 IFEO 配置。记录为 Restored 或确认不存在、且 IFEO 中没有 Debugger、UseFilter 和子项时，删除启动器、恢复程序与应急说明，最后删除 `taskmgr-recovery.json`。其他程序接管了入口、恢复尚未完成或状态无法核实时，这些文件全部保留。文件被占用时卸载报告错误，并保留恢复记录。
 
@@ -167,18 +167,18 @@ Argus 提供默认关闭的系统任务管理器替换，入口在**设置 → �
 
 ### 替换跟上新版本
 
-安装程序更新 Argus 时，先由新安装的 `argus.exe --argus-close-copies` 结束正在运行的任务管理器替换界面副本，再以同样的方式更新服务（安装后钩子，见[特权服务](privileged-service.md)）。即使服务已卸载，也会关闭这些副本，避免升级后的启动被转交给旧版本。
+安装程序更新 Argus 时，先由新安装的 `shadowsmanager.exe --shadowsmanager-close-copies` 结束正在运行的任务管理器替换界面副本，再以同样的方式更新服务（安装后钩子，见[特权服务](privileged-service.md)）。即使服务已卸载，也会关闭这些副本，避免升级后的启动被转交给旧版本。
 
 替换按以下顺序跟上新版本：
 
-1. 把发起更新的 `argus.exe` 写入 `argus-taskmgr-ui.exe`；安装程序更新时，写入的是新安装的程序。
+1. 把发起更新的 `shadowsmanager.exe` 写入 `shadowsmanager-taskmgr-ui.exe`；安装程序更新时，写入的是新安装的程序。
 2. 原地替换启动器和恢复程序。
-3. 恢复记录仍指向 0.5 及更早版本的副本（`argus-taskmgr-ui-<GUID>.exe`）时，改为指向 `argus-taskmgr-ui.exe`。
+3. 恢复记录仍指向 0.5 及更早版本的副本（`shadowsmanager-taskmgr-ui-<GUID>.exe`）时，改为指向 `shadowsmanager-taskmgr-ui.exe`。
 4. 更新应急说明，并删除不再使用的副本。
 
 IFEO 的值只指向启动器，保持不变，因此不改动系统入口，也不重新自检。这一步也不重新做界面就绪检查：新版界面未能就绪时，启动器照常改为打开 Windows 任务管理器，并把原因写入 `taskmgr.log`。
 
-界面副本正在运行时不能覆盖或删除：原文件以 `argus-taskmgr-ui.old.exe` 让位（见[受保护目录](privileged-service.md#受保护目录)），继续运行到退出，之后在下次清理时删除。
+界面副本正在运行时不能覆盖或删除：原文件以 `shadowsmanager-taskmgr-ui.old.exe` 让位（见[受保护目录](privileged-service.md#受保护目录)），继续运行到退出，之后在下次清理时删除。
 
 启动器正在运行时替换失败：界面副本换回原来的文件，记录保持不变，服务也不更新，并提示稍后重试或先恢复再更新。
 
@@ -190,7 +190,7 @@ IFEO 的值只指向启动器，保持不变，因此不改动系统入口，也
 
 ### 卸载 Argus
 
-[`installer-hooks.nsh`](../../packaging/windows/installer-hooks.nsh) 在卸载前调用 `argus.exe --argus-close-copies` 释放界面副本、撤销管理员启动授权，再询问是否一并卸载特权服务。随后调用当前安装的 `argus.exe --argus-taskmgr-uninstall` 执行恢复检查，避免运行旧版或权限异常目录中的恢复程序。取消授权或恢复失败时停止卸载。
+[`installer-hooks.nsh`](../../packaging/windows/installer-hooks.nsh) 在卸载前调用 `shadowsmanager.exe --shadowsmanager-close-copies` 释放界面副本、撤销管理员启动授权，再询问是否一并卸载特权服务。随后调用当前安装的 `shadowsmanager.exe --shadowsmanager-taskmgr-uninstall` 执行恢复检查，避免运行旧版或权限异常目录中的恢复程序。取消授权或恢复失败时停止卸载。
 
 钩子识别升级期间的就地卸载，保留服务目录中的替换文件。清理仅处理已退出的界面副本，保留恢复程序和备份。
 
@@ -204,7 +204,7 @@ IFEO 的值只指向启动器，保持不变，因此不改动系统入口，也
 - `errors.rs`：`TaskmgrState`、`ManageTaskmgrAction`、`TaskmgrDetail` 与 `TaskmgrError`，由宿主 `src-gpui/src/errors.rs` 译为界面文案。
 - `state.rs`、`registry.rs`、`probe.rs`、`launch.rs`、`ready.rs`：恢复记录状态机、注册表适配、自检、启动与界面握手。
 
-发布构建先编译两个 `argus-taskmgr-*` 辅助程序，再嵌入 Argus。替换入口仅在发布构建开放。
+发布构建先编译两个 `shadowsmanager-taskmgr-*` 辅助程序，再嵌入 Argus。替换入口仅在发布构建开放。
 
 服务协议（当前 `PROTOCOL = 14`，第 4 版引入）只提供无参数的 `RestoreTaskManager`，没有通用写注册表、任意命令或路径接口。开启仍走明确授权的管理员维护助手。恢复失败时允许独立助手重新核验后重试，该恢复动作按记录幂等。
 

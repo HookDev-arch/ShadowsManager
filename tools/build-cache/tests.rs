@@ -83,8 +83,8 @@ fn expiration_keeps_current_versions_compiler_and_unknown_files() {
         .set_modified(now + DAY)
         .unwrap();
     let protected = [
-        "target/debug/argus.exe",
-        "target/native-dev/runs/demo/argus.exe",
+        "target/debug/shadowsmanager.exe",
+        "target/native-dev/runs/demo/shadowsmanager.exe",
         "target/worktrees/demo/source.rs",
         "target/debug/build/sample/unrecognized/keep",
         "target/debug/incremental/sample-0000000000000/keep",

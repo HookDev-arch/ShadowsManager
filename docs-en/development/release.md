@@ -12,7 +12,6 @@ The following GitHub Actions workflows handle checks, releases, website deployme
 | [`package.yml`](#package) | Manual dispatch, called by nightly | Build unsigned test installers and portable executables |
 | [`nightly.yml`](#nightly) | Daily at 18:23 UTC (02:23 Beijing time), manual dispatch | Run checks on `main` that cannot run on a dev machine |
 | [`release.yml`](#release) | Pushing a `v*` tag | Verify tag, build, sign, and publish GitHub Release |
-| [`website.yml`](#website) | Manual dispatch, called after release | Build and deploy the website from the published stable release |
 | [`winget.yml`](#winget) | Manual dispatch, called after stable release | Generate, validate, and submit WinGet manifests to `microsoft/winget-pkgs` |
 | [`comment-guard.yml`](#comment-guard) | Creating or editing comments on issues, pull requests, and discussions | Minimize comments asking users to run "download and execute" commands and post a warning in place |
 | [`issue-triage.yml`](#issue-triage) | Opening, editing, labeling, or closing issues and pull requests, plus comments | Maintain status labels, handle slash commands, and flag missing screenshots or overlapping new files |
@@ -104,7 +103,7 @@ Upgrade, privileged-service, and live-test scripts modify the host machine and r
 
 ```powershell
 node scripts/upgrade-smoke.mjs <old-installer> <new-installer>
-node scripts/privileged-smoke.mjs <installed-argus.exe>
+node scripts/privileged-smoke.mjs <installed-shadowsmanager.exe>
 node scripts/live-tests.mjs [group...]   # --list lists all groups
 ```
 
@@ -123,7 +122,7 @@ node scripts/live-tests.mjs [group...]   # --list lists all groups
 
 ### website
 
-[`website.yml`](../../.github/workflows/website.yml) can be run manually on `main` and is also invoked by `release.yml` after release publication. It builds docs and download pages from the published stable release, syncs both update manifests, and verifies public downloads, update manifests, website pages, and domain redirects; see [Website and Release Mirror](website.md).
+ShadowsManager does not deploy a separate website. The GitHub repository and GitHub Releases host the project documentation, downloads, and update manifests. See [Website and Release Mirror](website.md) for the retained website source.
 
 ### WinGet
 
@@ -282,7 +281,7 @@ Using `0.3.4+583.g4c638d7` preserves the same version precedence as `0.3.4`, whe
 
 The release workflow clears `ARGUS_BUILD_METADATA` before building and verifies the EXE version after silent install. Local builds can also set this variable or leave it empty to omit metadata.
 
-The bundler reads the actual EXE version and build type via the windowless `--argus-build-info` flag and rejects debug binaries or version mismatches.
+The bundler reads the actual EXE version and build type via the windowless `--shadowsmanager-build-info` flag and rejects debug binaries or version mismatches.
 
 ## Changelog Content
 
@@ -385,7 +384,7 @@ Switch to `main` and ensure a clean working tree. The release workflow runs the 
 6. Move the local tag to the amended commit:
 
    ```bash
-   git tag -fa vX.Y.Z -m "Argus vX.Y.Z"
+   git tag -fa vX.Y.Z -m "ShadowsManager vX.Y.Z"
    ```
 
 7. Verify the tag and all language changelogs locally (see [What Local Verification Checks](#what-local-verification-checks)):
@@ -460,7 +459,7 @@ For non-code transient failures (such as network glitches), rerun the failed job
 4. Move the tag to the fixed commit (which must include the release commit):
 
    ```bash
-   git tag -fa vX.Y.Z -m "Argus vX.Y.Z"
+   git tag -fa vX.Y.Z -m "ShadowsManager vX.Y.Z"
    ```
 
 5. Verify locally:
@@ -485,8 +484,8 @@ Each GitHub Release contains:
 
 | File | Description |
 | --- | --- |
-| `Argus_<version>_x64-setup.exe`, `Argus_<version>_arm64-setup.exe` | NSIS installers for x64 and ARM64; see [Installer](#installer) |
-| `Argus_<version>_x64.exe`, `Argus_<version>_arm64.exe` | Portable main executables for x64 and ARM64 (`argus.exe`) |
+| `ShadowsManager_<version>_x64-setup.exe`, `ShadowsManager_<version>_arm64-setup.exe` | NSIS installers for x64 and ARM64; see [Installer](#installer) |
+| `ShadowsManager_<version>_x64.exe`, `ShadowsManager_<version>_arm64.exe` | Portable main executables for x64 and ARM64 (`shadowsmanager.exe`) |
 | `SHA256SUMS.txt` | SHA-256 checksums for the installers and portable executables above and for each language's release-notes file below, verifiable with `sha256sum -c SHA256SUMS.txt` |
 | `release-notes.<locale>.json` | Signed release notes for each language; 0.9.0 and later download the one for their UI language; see [Signing Release Notes](#signing-release-notes) |
 | `latest.json`, `beta.json` | Dual-architecture in-app update manifests (`windows-x86_64` and `windows-aarch64`) with release notes attached, read by 0.8.0 and earlier; hosted on the latest stable release; see [Update Channels](#update-channels) |
@@ -609,7 +608,7 @@ Because `ml-dsa` is unaudited, it is pinned to an exact version. When upgrading 
 
 ### Pre-Release Acceptance Checks
 
-Before uploading a Release, the workflow runs `node scripts/update-acceptance.mjs` (the `accept` job, once each on x64 and ARM64). First it invokes the newly built `argus.exe --argus-verify-update <manifest> <dir>` to verify every installer and release-notes file in the manifest using the binary's built-in public keys. When post-quantum public keys are listed, this check requires valid ML-DSA signatures regardless of whether the client is in log-only mode.
+Before uploading a Release, the workflow runs `node scripts/update-acceptance.mjs` (the `accept` job, once each on x64 and ARM64). First it invokes the newly built `shadowsmanager.exe --shadowsmanager-verify-update <manifest> <dir>` to verify every installer and release-notes file in the manifest using the binary's built-in public keys. When post-quantum public keys are listed, this check requires valid ML-DSA signatures regardless of whether the client is in log-only mode.
 
 `--split <manifest>` also gives `latest-v2.json`, which the new build verifies too, along with every `release-notes.<locale>.json` it lists.
 
@@ -618,7 +617,7 @@ Next, the script fetches published `latest.json` and `beta.json`, downloads thos
 Because `SHA256SUMS.txt` lives on the same Release as the EXE (so an attacker who could swap the EXE could swap the checksums too), before running any published EXE the script also requires all of the following, failing that version otherwise:
 
 - The matching installer passes `release.mjs check-signature` against `resources/app.json` using the channel manifest's version-bound signature.
-- `$PLUGINSDIR\argus-installer.exe` extracted from that installer via 7-Zip matches the portable EXE byte for byte.
+- `$PLUGINSDIR\shadowsmanager-installer.exe` extracted from that installer via 7-Zip matches the portable EXE byte for byte.
 - The EXE's PE machine type matches the architecture.
 
 ## Update Channels
@@ -708,7 +707,7 @@ Third-party proxies may retain stale manifests. Signatures verify package integr
 > Delete installer assets only in severe incidents. GitHub immediately returns 404 for the asset, though proxies may still have cached the installer itself.
 
 ```bash
-gh release delete-asset vX.Y.Z Argus_X.Y.Z_x64-setup.exe
+gh release delete-asset vX.Y.Z ShadowsManager_X.Y.Z_x64-setup.exe
 ```
 
 ### Shipping a Patch Release
@@ -759,13 +758,13 @@ Passive mode (in-app updates) shows only the Progress page, and silent mode (`/S
 
 ### Install Location Permissions
 
-Before writing, the installer checks permissions on the target directory and its ancestors (including Program Files subdirectories) via `argus_service::folder`. Newly created folders and missing parent folders are owned by Administrators with a non-inheriting DACL (writable only by SYSTEM/Administrators, read/execute for Users and application packages). Folders containing only an older `argus.exe` and `uninstall.exe` are moved aside and recreated, or hardened in place with junction-safe deletion.
+Before writing, the installer checks permissions on the target directory and its ancestors (including Program Files subdirectories) via `argus_service::folder`. Newly created folders and missing parent folders are owned by Administrators with a non-inheriting DACL (writable only by SYSTEM/Administrators, read/execute for Users and application packages). Folders containing only an older `shadowsmanager.exe` and `uninstall.exe` are moved aside and recreated, or hardened in place with junction-safe deletion.
 
 Volumes other than local fixed NTFS drives, directories with uncontrolled ancestor ownership or permissions, or directories already containing other files with unsafe permissions cannot be hardened automatically: fresh installs prompt with the reason and an option to change location, while upgrade, passive, and silent modes proceed and record the finding in [Installer Check Logs](#installer-check-logs) without altering ancestor permissions.
 
 ### Overwriting the Binary and File Locks
 
-After extracting the new binary, the installer runs it in internal mode to exit existing instances in the target directory verified by path and creation time; when folder permissions need no resetting, it writes `argus.exe.partial` first and replaces atomically, preserving the existing binary on failure or cancellation. If locked by another process (such as an antivirus scan), it retries for up to 1 second before prompting with locking processes and the error code to retry or cancel (exiting non-zero in silent mode).
+After extracting the new binary, the installer runs it in internal mode to exit existing instances in the target directory verified by path and creation time; when folder permissions need no resetting, it writes `shadowsmanager.exe.partial` first and replaces atomically, preserving the existing binary on failure or cancellation. If locked by another process (such as an antivirus scan), it retries for up to 1 second before prompting with locking processes and the error code to retry or cancel (exiting non-zero in silent mode).
 
 ### Installer Check Logs
 
@@ -793,6 +792,6 @@ Automated submission requires the following one-time setup and repository config
 
 ## Publishing to Scoop
 
-Scoop distributes the dual-architecture portable single-file executables (`Argus_<version>_x64.exe` and `Argus_<version>_arm64.exe`) primarily through the official community bucket `ScoopInstaller/Extras`. Following Scoop community conventions, repository workflows do not open version-bump-only pull requests against `ScoopInstaller/Extras`; instead, the manifest's `checkver` and `autoupdate` fields (pointing to GitHub Releases and `SHA256SUMS.txt`) allow upstream Excavator to update automatically on schedule.
+Scoop distributes the dual-architecture portable single-file executables (`ShadowsManager_<version>_x64.exe` and `ShadowsManager_<version>_arm64.exe`) primarily through the official community bucket `ScoopInstaller/Extras`. Following Scoop community conventions, repository workflows do not open version-bump-only pull requests against `ScoopInstaller/Extras`; instead, the manifest's `checkver` and `autoupdate` fields (pointing to GitHub Releases and `SHA256SUMS.txt`) allow upstream Excavator to update automatically on schedule.
 
 `scripts/packages.mjs generate` also produces the reference manifest `scoop/argus.json` conforming to `ScoopInstaller/Extras` conventions (4-space indentation, standard field ordering, SPDX license, and permission `notes`). `scripts/tests/packages.test.mjs` verifies release asset naming and `SHA256SUMS.txt` formatting so changes never break upstream auto-updates.

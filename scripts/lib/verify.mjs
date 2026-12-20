@@ -241,7 +241,7 @@ export function plan(files, { dependents = {}, ui = true, stepNames = null } = {
     const changedFiles = why((f) => f.startsWith(`vendor/${vendored}/`) && f.endsWith(".rs"));
     add(`${vendored} tests`, "cargo", ["test", "--locked", "-p", vendored, "--lib", ...RUST_TARGET], changedFiles);
   }
-  // The notices list the crates linked into argus.exe, the vendored code and bundled assets.
+  // The notices list the crates linked into shadowsmanager.exe, the vendored code and bundled assets.
   add("third-party notices", "node", ["scripts/notices.mjs", "--check"], why((f) => /(^|\/)Cargo\.toml$|^Cargo\.lock$|^vendor\/[^/]+\/LICENSE|^resources\/tray\/runner\//.test(f)));
 
   // Interface: a development build, the probe if its source changed, then
@@ -254,7 +254,7 @@ export function plan(files, { dependents = {}, ui = true, stepNames = null } = {
     const stepWhy = [...new Set([...steps.values()].flat())];
     if (!ui) notes.push(`step files left out (--no-ui): ${names.join(" ")}`);
     else {
-      add("development build", "cargo", ["build", "-p", "argus", "--bin", "argus"], stepWhy);
+      add("development build", "cargo", ["build", "-p", "argus", "--bin", "shadowsmanager"], stepWhy);
       add("window probe", "cargo", ["build", "--release", "-p", "argus-window-probe", "--features", "capture"], why((f) => /^tools\/window-probe\/(src|Cargo\.toml)/.test(f)));
       add("step files", "node", ["scripts/ui-steps.mjs", ...names], stepWhy);
     }

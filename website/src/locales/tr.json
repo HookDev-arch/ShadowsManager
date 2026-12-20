@@ -528,7 +528,7 @@
   "Build from source": "Kaynaktan derle",
   "Needs the Visual Studio C++ Build Tools, stable MSVC Rust, Node.js and pnpm.": "Visual Studio C++ Build Tools, stable MSVC Rust, Node.js ve pnpm gerektirir.",
   "Development guide (Chinese)": "Geliştirme kılavuzu (Basitleştirilmiş Çince)",
-  "# Writes target\\release\\argus.exe": "# target\\release\\argus.exe çıktısını üretir",
+  "# Writes target\\release\\shadowsmanager.exe": "# target\\release\\shadowsmanager.exe çıktısını üretir",
   "Feedback and support": "Geri bildirim ve destek",
   "Replay at measured speed": "Ölçülen hızda oynat",
   "Flows continuously": "Sürekli akar",
@@ -613,5 +613,7 @@
   "Turned off, AI clients can no longer connect": "Kapatıldığında yapay zekâ istemcileri artık bağlanamaz",
   "Sponsors": "Sponsorlar",
   "Become a sponsor": "Sponsor olun",
-  "All {count} sponsors": "Tüm {count} sponsor"
+  "All {count} sponsors": "Tüm {count} sponsor",
+  "Automatic checks are on by default: about 1 minute after launch, then daily, with a retry after about 6 hours on failure. ShadowsManager retrieves manifests and installers from its GitHub Releases page. Automatic download can try GitHub, configured proxies, and built-in GitHub proxies. Services receiving requests can see the IP address, request time, resource URL, and {code0} User-Agent.": "Otomatik denetimler varsayılan olarak açıktır: başlangıçtan yaklaşık bir dakika sonra, ardından her gün; başarısız olursa yaklaşık altı saat sonra yeniden denenir. ShadowsManager güncelleme listelerini ve yükleyicileri kendi GitHub Releases sayfasından alır. Otomatik indirme GitHub’ı, yapılandırılmış vekilleri ve yerleşik GitHub vekillerini kullanabilir. İstekleri alan hizmetler IP adresini, zamanı, kaynak URL’sini ve {code0} User-Agent değerini görebilir.",
+  "Turn off automatic checks in Settings → Updates to make subsequent checks manual; existing downloads may continue. You can choose GitHub only or set a proxy. Portable copies open the browser for downloads.": "Sonraki denetimleri elle yapmak için Ayarlar → Güncellemeler bölümünde otomatik denetimi kapatın; başlamış indirmeler sürebilir. Yalnızca GitHub’ı seçebilir veya bir vekil belirleyebilirsiniz. Taşınabilir sürüm indirmeler için tarayıcıyı açar."
 }

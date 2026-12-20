@@ -7,10 +7,10 @@ use crate::util::{DAMAGED, OTHER_OWNER, Result, TASK_MANAGER_CONFLICT, io};
 
 /// The service's executable, which the registration names. Argus 0.5 and
 /// earlier gave every copy a name of its own (`legacy_image_name`).
-pub(crate) const IMAGE: &str = "argus-service.exe";
-pub(super) const STEM: &str = "argus-service";
+pub(crate) const IMAGE: &str = "shadowsmanager-service.exe";
+pub(super) const STEM: &str = "shadowsmanager-service";
 /// A new executable, written in full before it takes `IMAGE`'s place.
-pub(super) const STAGED: &str = "argus-service.new.exe";
+pub(super) const STAGED: &str = "shadowsmanager-service.new.exe";
 
 /// Image-store operations required by service installation, update, and removal.
 pub(super) trait ImageStore {
@@ -19,7 +19,7 @@ pub(super) trait ImageStore {
     /// Writes this executable in full as `path`, in place of a file there.
     fn write(&mut self, path: &Path) -> Result<()>;
     /// Gives the file `image` names another name as well, and returns it:
-    /// `argus-service.old.exe`, or the next `layout::aside` name while
+    /// `shadowsmanager-service.old.exe`, or the next `layout::aside` name while
     /// something holds that one.
     fn backup(&mut self, image: &Path) -> Result<PathBuf>;
     /// Renames `from` to `to`, in place of a file there, in one step: `to`
@@ -103,7 +103,7 @@ fn write_binary_inner(path: &Path) -> Result<()> {
 pub(crate) use crate::layout::new_protected_file;
 
 /// The service's executables in its folder: `IMAGE`, a new one on its way
-/// there (`STAGED`), the one it replaced (`argus-service.old.exe`, see
+/// there (`STAGED`), the one it replaced (`shadowsmanager-service.old.exe`, see
 /// `swap`), and copies of Argus 0.5 and earlier.
 pub(super) fn image_name(name: &str) -> bool {
     name.eq_ignore_ascii_case(IMAGE)
@@ -113,9 +113,9 @@ pub(super) fn image_name(name: &str) -> bool {
 }
 
 /// The names Argus 0.5 and earlier gave the service's copies:
-/// argus-service-<process>-<time>.exe.
+/// shadowsmanager-service-<process>-<time>.exe.
 fn legacy_image_name(name: &str) -> bool {
-    name.strip_prefix("argus-service-")
+    name.strip_prefix("shadowsmanager-service-")
         .and_then(|rest| rest.strip_suffix(".exe"))
         .and_then(|stamp| stamp.split_once('-'))
         .is_some_and(|(process, time)| {

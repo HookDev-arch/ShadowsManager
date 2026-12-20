@@ -12,7 +12,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-pub(crate) const WORKER_ARG: &str = "--argus-process-inspect";
+pub(crate) const WORKER_ARG: &str = "--shadowsmanager-process-inspect";
 // Two maximum-length UTF-16 strings can expand to six JSON bytes per code
 // unit. Leave room for the event envelope without making the pipe unbounded.
 pub(crate) const MAX_EVENT_BYTES: usize = 512 * 1024;

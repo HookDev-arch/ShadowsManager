@@ -194,7 +194,7 @@ export function softwareSchema(lang: Language, features?: string[]) {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "@id": origin + "/#software",
-    name: "Argus",
+    name: "ShadowsManager",
     url: origin + localized(lang),
     description: about[lang].description,
     image: origin + "/assets/argus.svg",

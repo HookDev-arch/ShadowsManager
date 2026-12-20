@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="../resources/logo.svg" width="112" height="112" alt="Argus logosu">
+<img src="../resources/logo.svg" width="112" height="112" alt="ShadowsManager logosu">
 
-# Argus
+# ShadowsManager
 
 **Hızlı, modern ve bilgi dolu bir Windows görev yöneticisi**
 
@@ -18,31 +18,19 @@
   <br>
   <a href="README.fr.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/fr-inactive-dark.svg"><img src="../docs/images/languages/fr-inactive-light.svg" alt="Français" height="32"></picture></a>
   <a href="README.ru.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/ru-inactive-dark.svg"><img src="../docs/images/languages/ru-inactive-light.svg" alt="Русский" height="32"></picture></a>
-  <a href="#argus"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/tr-active-dark.svg"><img src="../docs/images/languages/tr-active-light.svg" alt="Türkçe" height="32"></picture></a>
+  <a href="#shadowsmanager"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/tr-active-dark.svg"><img src="../docs/images/languages/tr-active-light.svg" alt="Türkçe" height="32"></picture></a>
   <a href="README.pt-BR.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/pt-BR-inactive-dark.svg"><img src="../docs/images/languages/pt-BR-inactive-light.svg" alt="Português (Brasil)" height="32"></picture></a>
   <a href="README.uk.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/uk-inactive-dark.svg"><img src="../docs/images/languages/uk-inactive-light.svg" alt="Українська" height="32"></picture></a>
   <a href="README.ar.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/ar-inactive-dark.svg"><img src="../docs/images/languages/ar-inactive-light.svg" alt="العربية" height="32"></picture></a>
 </p>
 <!-- languages:end -->
 
-<a href="https://argustask.com/tr/"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/website/tr-dark.svg"><img src="../docs/images/website/tr-light.svg" alt="Web sitesi ve canlı demo"></picture></a>
+<a href="https://github.com/HookDev-arch/ShadowsManager"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/website/tr-dark.svg"><img src="../docs/images/website/tr-light.svg" alt="Web sitesi ve canlı demo"></picture></a>
 
-[![Son sürüm](https://img.shields.io/github/v/release/Ray-lea/Argus?include_prereleases&sort=semver&label=s%C3%BCr%C3%BCm&color=2f80ed)](https://github.com/Ray-lea/Argus/releases)
-[![İndirmeler](https://img.shields.io/github/downloads/Ray-lea/Argus/total?label=indirmeler&color=2ea44f)](https://github.com/Ray-lea/Argus/releases)
+[![Son sürüm](https://img.shields.io/github/v/release/HookDev-arch/ShadowsManager?include_prereleases&sort=semver&label=s%C3%BCr%C3%BCm&color=2f80ed)](https://github.com/HookDev-arch/ShadowsManager/releases)
+[![İndirmeler](https://img.shields.io/github/downloads/HookDev-arch/ShadowsManager/total?label=indirmeler&color=2ea44f)](https://github.com/HookDev-arch/ShadowsManager/releases)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011%20(x64%20%C2%B7%20ARM64)-0078D4)](#system-requirements)
 [![Lisans](https://img.shields.io/badge/license-AGPL--3.0--or--later-A42E2B?logo=gnu&logoColor=white)](../LICENSE)
-
-<a href="https://trendshift.io/repositories/310031?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-310031" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/310031/daily" alt="Ray-lea/Argus | Trendshift" width="250" height="55"/></a>
-<a href="https://trendshift.io/repositories/310031?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-310031" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/310031/daily?language=Rust" alt="Ray-lea/Argus | Trendshift Rust" width="250" height="55"/></a>
-<a href="https://upstar.dev/r/Ray-lea/Argus"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/Ray-lea/Argus/day/windows-dark.svg"><img alt="Upstar: #1 Riser Of The Day in Windows, December 6, 2026" src="https://upstar.dev/badge/Ray-lea/Argus/day/windows.svg" width="250" height="55"></picture></a>
-
-<!-- sponsors:start · node scripts/sponsors.mjs -->
-<p align="center">
-  <b>Sponsorlar</b> · <a href="mailto:contact@argustask.com">Sponsor olun</a>
-  <br>
-  <a href="https://zhenapi.ai/p/argus" target="_blank" rel="sponsored noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/sponsors/zhenapi-en-dark.svg"><img src="../docs/images/sponsors/zhenapi-en-light.svg" width="332" height="84" alt="ZhenAPI — Real official LLM APIs, clear pricing."></picture></a>
-</p>
-<!-- sponsors:end -->
 
 [Özellikler](#features) · [Karşılaştırma](#comparison) · [İndir](#download) · [Belgeler](#documentation) · [Topluluk](#community)
 
@@ -50,20 +38,23 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshot-en-dark.png">
-  <img src="../docs/images/screenshot-en-light.png" alt="Argus İşlemler sayfası; uygulamalar ada göre sıralanmış. Listenin üzerindeki grafikler son bir dakikanın CPU, bellek, disk, ağ ve GPU etkinliğini gösteriyor.">
+  <img src="../docs/images/screenshot-en-light.png" alt="ShadowsManager İşlemler sayfası; uygulamalar ada göre sıralanmış. Listenin üzerindeki grafikler son bir dakikanın CPU, bellek, disk, ağ ve GPU etkinliğini gösteriyor.">
 </picture>
 
 <sub>Önizleme görselinde İngilizce arayüz gösterilmektedir.</sub>
 
 <br>
 
-Argus, Rust ile Windows yerel API'lerini doğrudan sorgular; GPUI Kit yerel bileşenleriyle oluşturulan bir arayüze ve ekranın yenileme hızında akıcı biçimde akan grafiklere sahiptir. Proje adını Yunan mitolojisindeki yüz gözlü dev Argus Panoptes'ten alır.
+ShadowsManager, Rust ile Windows yerel API'lerini doğrudan sorgular; GPUI Kit yerel bileşenleriyle oluşturulan bir arayüze ve ekranın yenileme hızında akıcı biçimde akan grafiklere sahiptir. Proje adını Yunan mitolojisindeki yüz gözlü dev ShadowsManager Panoptes'ten alır.
 
 <a id="comparison"></a>
 
+<!-- sponsors:start · node scripts/sponsors.mjs -->
+<!-- sponsors:end -->
+
 ## ⚡ Windows Görev Yöneticisi ile karşılaştırma
 
-| | Argus | Windows Görev Yöneticisi |
+| | ShadowsManager | Windows Görev Yöneticisi |
 | --- | --- | --- |
 | Sayfa değiştirme ve sıralama | 28–52 ms | 127–871 ms |
 | Soğuk başlangıç | 739 ms | 2970 ms |
@@ -71,7 +62,7 @@ Argus, Rust ile Windows yerel API'lerini doğrudan sorgular; GPUI Kit yerel bile
 | Donanım okumaları | CPU sıcaklığı (çekirdek sensörleri gerekir) ve gücü, disk sağlığı ve SMART öznitelikleri | CPU sıcaklığı ve disk sağlığı yok |
 | Sorun giderme | Dosya kilitleri, bağlantılar ve bağlantı noktaları, kaynak sızıntısı uyarıları | Yok; bağlantılar ve dosya tanıtıcıları için Kaynak İzleyicisi gerekir |
 
-Süreler, boşta çalışan bir bilgisayarda fare tıklamasından (soğuk başlangıçta programın başlatılmasından) pencerenin hedef görünümü eksiksiz göstermesine kadar ölçülen ortanca değerlerdir. Yoğun bir bilgisayarda fark daha da açılır: Windows Görev Yöneticisi'nde sıralama 2,5 saniye sürerken Argus 100 ms'nin altında kalır. Tam karşılaştırma ve test koşulları için [Windows Görev Yöneticisi ile karşılaştırma](../docs-en/start/comparison.md) (İngilizce) sayfasına bakın.
+Süreler, boşta çalışan bir bilgisayarda fare tıklamasından (soğuk başlangıçta programın başlatılmasından) pencerenin hedef görünümü eksiksiz göstermesine kadar ölçülen ortanca değerlerdir. Yoğun bir bilgisayarda fark daha da açılır: Windows Görev Yöneticisi'nde sıralama 2,5 saniye sürerken ShadowsManager 100 ms'nin altında kalır. Tam karşılaştırma ve test koşulları için [Windows Görev Yöneticisi ile karşılaştırma](../docs-en/start/comparison.md) (İngilizce) sayfasına bakın.
 
 <a id="features"></a>
 
@@ -91,7 +82,7 @@ Süreler, boşta çalışan bir bilgisayarda fare tıklamasından (soğuk başla
 <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/ports-tr-dark.svg"><img src="../docs/images/features/ports-tr-light.svg" width="390" alt="Bağlantılar sayfasında 8080 araması bu bağlantı noktasında dinleyen işlemi ve ona bağlı olan işlemi buluyor ve bağlantı kapatılıyor"></picture><br><b>Bağlantılar ve bağlantı noktaları</b>: bağlantı noktasına göre bağlantıları ve işlemlerini bulun ve kapatın</td>
 </tr>
 <tr>
-<td colspan="2" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/ai-tr-dark.svg"><img src="../docs/images/features/ai-tr-light.svg" width="806" alt="Bir yapay zekâ istemcisi bilgisayarın dün öğleden sonra neden yavaşladığını soruyor ve MCP üzerinden iki Argus aracını çağırdıktan sonra yanıtlıyor; yanında Argus Geçmiş sayfası 15:05–15:20 aralığını işaretliyor ve bu aralıktaki en yoğun işlemleri listeliyor"></picture><br><b>Yapay zekâ erişimi</b>: bu bilgisayardaki yapay zekâ istemcileri MCP aracılığıyla işlemleri, performansı, geçmişi, hizmetleri ve başlangıç öğelerini okuyabilir; salt okunurdur ve varsayılan olarak kapalıdır (<a href="../docs-en/guide/settings/ai-access.md">kılavuz</a>, İngilizce)</td>
+<td colspan="2" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/ai-tr-dark.svg"><img src="../docs/images/features/ai-tr-light.svg" width="806" alt="Bir yapay zekâ istemcisi bilgisayarın dün öğleden sonra neden yavaşladığını soruyor ve MCP üzerinden iki ShadowsManager aracını çağırdıktan sonra yanıtlıyor; yanında ShadowsManager Geçmiş sayfası 15:05–15:20 aralığını işaretliyor ve bu aralıktaki en yoğun işlemleri listeliyor"></picture><br><b>Yapay zekâ erişimi</b>: bu bilgisayardaki yapay zekâ istemcileri MCP aracılığıyla işlemleri, performansı, geçmişi, hizmetleri ve başlangıç öğelerini okuyabilir; salt okunurdur ve varsayılan olarak kapalıdır (<a href="../docs-en/guide/settings/ai-access.md">kılavuz</a>, İngilizce)</td>
 </tr>
 </table>
 
@@ -110,13 +101,11 @@ Süreler, boşta çalışan bir bilgisayarda fare tıklamasından (soğuk başla
 </tr>
 </table>
 
-<sub>Yukarıdaki demolar temsili animasyonlardır; etkileşimli arayüzü [resmî web sitesinde](https://argustask.com/tr/) doğrudan deneyebilirsiniz.</sub>
-
 <a id="download"></a>
 
 ## 📦 İndir
 
-En son sürümü [GitHub Releases](https://github.com/Ray-lea/Argus/releases/latest) üzerinden veya [resmî indirme sayfasından](https://argustask.com/tr/download/) edinebilirsiniz.
+En son sürümü [GitHub Releases](https://github.com/HookDev-arch/ShadowsManager/releases/latest) üzerinden veya [resmî indirme sayfasından](https://github.com/HookDev-arch/ShadowsManagertr/download/) edinebilirsiniz.
 
 Kurulu ve taşınabilir sürümler arasındaki farklar, indirme doğrulaması ve güncelleme yöntemleri için [Kurulum ve güncellemeler](../docs-en/start/install.md) (İngilizce) sayfasına bakın.
 
@@ -149,11 +138,11 @@ Tam kısayol listesi **Ayarlar → Klavye kısayolları → Kısayolları görü
 
 ## 📚 Belgeler
 
-Resmî belgeler İngilizce (`docs-en/`) ve Çince (`docs/`) olarak sunulmaktadır; [çevrimiçi belgeler](https://argustask.com/en/docs/) (hem kararlı hem geliştirme sürümleri) de mevcuttur.
+Resmî belgeler İngilizce (`docs-en/`) ve Çince (`docs/`) olarak sunulmaktadır; [çevrimiçi belgeler](https://github.com/HookDev-arch/ShadowsManager/tree/main/docs-en) (hem kararlı hem geliştirme sürümleri) de mevcuttur.
 
 | Belge | Genel bakış |
 | --- | --- |
-| [Başlarken](../docs-en/start/quick-start.md) | Hızlı başlangıç, Argus'a giriş, kurulum ve güncellemeler, Windows Görev Yöneticisi ile karşılaştırma (İngilizce) |
+| [Başlarken](../docs-en/start/quick-start.md) | Hızlı başlangıç, ShadowsManager'a giriş, kurulum ve güncellemeler, Windows Görev Yöneticisi ile karşılaştırma (İngilizce) |
 | [Kullanıcı kılavuzu](../docs-en/guide/README.md) | Arayüz ve işlemler, arka plan tepsisi ve kısayollar, ayarlar, donanım veri kaynakları ve sınırlar (İngilizce) |
 | [Geliştirme kılavuzu](../docs-en/development/README.md) | Ortam ve komutlar, derlemeler ve önbellekler, performans temelleri ve ölçüm (İngilizce) |
 | [Mimari](../docs-en/architecture/README.md) | Sistem katmanları ve veri akışı, teknoloji yığını, modül sorumlulukları (İngilizce) |
@@ -165,11 +154,7 @@ Resmî belgeler İngilizce (`docs-en/`) ve Çince (`docs/`) olarak sunulmaktadı
 
 ## 💬 Topluluk
 
-[![GitHub Discussions](https://img.shields.io/badge/GitHub-Discussions-181717?logo=github&logoColor=white)](https://github.com/Ray-lea/Argus/discussions) [![Resmî Discord sunucusu](https://img.shields.io/badge/Discord-Argus-5865F2?logo=discord&logoColor=white)](https://discord.gg/DUJzvrTNDq) [![QQ grubu 453803497](https://img.shields.io/badge/QQ%20grubu-453803497-12B7F5?logo=qq&logoColor=white)](https://qm.qq.com/q/97YqJAQRNK) [![Telegram kanalı @argustask](https://img.shields.io/badge/Telegram-%40argustask-26A5E4?logo=telegram&logoColor=white)](https://t.me/argustask)
-
-Kullanım sorularınızı [GitHub Discussions](https://github.com/Ray-lea/Argus/discussions/categories/q-a) üzerinden sorabilirsiniz. Sorun bildirmek, özellik önermek veya diğer kullanıcılarla deneyim paylaşmak için [resmî Discord sunucusuna](https://discord.gg/DUJzvrTNDq) ya da Çince konuşulan QQ grubuna katılabilirsiniz. Telegram kanalı sürüm güncellemelerini ve proje haberlerini paylaşır. Üçüne de Argus içinden **Hakkında** sayfasından (**Sunucuya katıl**, **QQ grubuna katıl** ve **Kanala katıl**) ulaşabilirsiniz.
-
-<a id="build-from-source"></a>
+Sorular ve öneriler için [GitHub Discussions](https://github.com/HookDev-arch/ShadowsManager/discussions) veya [Issues](https://github.com/HookDev-arch/ShadowsManager/issues) sayfasını kullanın.
 
 ## 🔧 Kaynaktan derle
 
@@ -183,7 +168,7 @@ Depo kök dizininde PowerShell üzerinden şu komutları çalıştırın:
 
 ```powershell
 .\start.bat           # geliştirme modu: Rust ve kaynak değişiklikleri otomatik yeniden derlenir ve başlatılır; başarısız derlemeler çalışan örneği korur
-.\start.bat build     # yayın derlemesi: target\release\argus.exe çıktısını üretir
+.\start.bat build     # yayın derlemesi: target\release\shadowsmanager.exe çıktısını üretir
 ```
 
 Kod denetimleri, yükleyici paketleme ve önbellek temizliği için [geliştirme kılavuzuna](../docs-en/development/README.md) (İngilizce) bakın.
@@ -203,7 +188,7 @@ Yayımlanan değişiklikler için [değişiklik günlüğüne](../changelog/tr-T
 
 ## 🔐 Kod imzalama politikası
 
-Kod imzalama doğrulama iş akışı entegre edilmiştir; resmî sürümler şu anda Windows Authenticode imzaları olmadan yayımlanmaktadır. Üretim imzalaması etkinleştirildiğinde, bu deponun kaynak kodundan GitHub Actions tarafından derlenen Argus uygulamasını (çalışma zamanında oluşturulan ayrıcalıklı hizmet ve yönetici kopyaları dâhil), Görev Yöneticisi yardımcılarını, kaldırıcıyı ve yükleyiciyi kapsayacaktır. Birlikte gelen üçüncü taraf programlar kendi özgün imzalarını korur.
+Kod imzalama doğrulama iş akışı entegre edilmiştir; resmî sürümler şu anda Windows Authenticode imzaları olmadan yayımlanmaktadır. Üretim imzalaması etkinleştirildiğinde, bu deponun kaynak kodundan GitHub Actions tarafından derlenen ShadowsManager uygulamasını (çalışma zamanında oluşturulan ayrıcalıklı hizmet ve yönetici kopyaları dâhil), Görev Yöneticisi yardımcılarını, kaldırıcıyı ve yükleyiciyi kapsayacaktır. Birlikte gelen üçüncü taraf programlar kendi özgün imzalarını korur.
 
 - **Kod sorumluları ve gözden geçirenler**: [@Ray-lea](https://github.com/Ray-lea), kodun bakımından ve dış katkıların incelenmesinden sorumludur.
 - **Sürüm imzalama ve yayımlama**: [@Ray-lea](https://github.com/Ray-lea), üretim derlemelerinin imzalanmasından ve resmî sürümlerin yayımlanmasından sorumludur.
@@ -213,7 +198,7 @@ Uygulama içi güncellemeler, yükleyicileri ve sürüm numaralarını doğrulam
 
 ## 🙏 Teşekkürler
 
-Argus aşağıdaki açık kaynak projeleri üzerine kurulmuştur, içten teşekkürlerimizle:
+ShadowsManager aşağıdaki açık kaynak projeleri üzerine kurulmuştur, içten teşekkürlerimizle:
 
 | Proje | Kullanım amacı |
 | --- | --- |
@@ -239,33 +224,15 @@ Desteği için [LINUX DO](https://linux.do/) topluluğuna teşekkürler.
 
 ## ⭐ Yıldız geçmişi ve tanınırlık
 
-Argus günlük iş akışınızda işinize yarıyorsa lütfen GitHub'da yıldız vermeyi düşünün. Bu, projeyi desteklemenin en doğrudan yoludur ve daha fazla kişinin keşfetmesine yardımcı olur.
-
-<a href="https://www.star-history.com/#Ray-lea/Argus&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Ray-lea/Argus&type=Date&theme=dark">
-    <img src="https://api.star-history.com/svg?repos=Ray-lea/Argus&type=Date" alt="Argus'un zaman içindeki yıldız sayısı">
-  </picture>
-</a>
-
-[Resmî GPUI Kit uygulama vitrininde](https://gpui-kit.com/apps/) öne çıkarılmış ve Ruan Yifeng'in [Tech Enthusiast Weekly bülteninin 422. sayısında](https://www.ruanyifeng.com/blog/2026/12/weekly-issue-422.html) (Çince) yer almıştır.
-
-<a href="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors?repo_id=1415551131&limit=30" target="_blank" style="display: block" align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors/thumbnail.png?repo_id=1415551131&limit=30&image_size=auto&color_scheme=dark" width="655" height="auto">
-    <img alt="Ray-lea/Argus Etkin Katkıda Bulunanlar - Son 28 gün" src="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors/thumbnail.png?repo_id=1415551131&limit=30&image_size=auto&color_scheme=light" width="655" height="auto">
-  </picture>
-</a>
-
-<!-- Made with [OSS Insight](https://ossinsight.io/) -->
+ShadowsManager günlük iş akışınızda işinize yarıyorsa lütfen GitHub'da yıldız vermeyi düşünün. Bu, projeyi desteklemenin en doğrudan yoludur ve daha fazla kişinin keşfetmesine yardımcı olur.
 
 <a id="license"></a>
 
 ## 📄 Lisans
 
-Argus, [GNU Affero Genel Kamu Lisansı](../LICENSE) sürüm 3 veya (isteğinize bağlı olarak) daha sonraki herhangi bir sürümü (`AGPL-3.0-or-later`) altında yayımlanan özgür bir yazılımdır.
+ShadowsManager, [GNU Affero Genel Kamu Lisansı](../LICENSE) sürüm 3 veya (isteğinize bağlı olarak) daha sonraki herhangi bir sürümü (`AGPL-3.0-or-later`) altında yayımlanan özgür bir yazılımdır.
 
 <div align="center">
 <br>
-<sub>Argus · Windows için görev yöneticisi · © 2026 Argus contributors</sub>
+<sub>ShadowsManager · Windows için görev yöneticisi · © 2026 ShadowsManager contributors</sub>
 </div>

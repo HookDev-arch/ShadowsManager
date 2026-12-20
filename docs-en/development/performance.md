@@ -44,7 +44,7 @@ The default probe path is `target/release/argus-window-probe.exe`; build it firs
 cargo build --release -p argus-window-probe --features capture
 ```
 
-Run `node scripts/perf-native.mjs <tag> <exe-path>`. `<tag>` may contain only lowercase letters, digits, and hyphens; omitting `<exe-path>` measures `target/release/argus.exe`. After a 25-second warm-up, the script measures the Processes page (with chart animation Smooth and Off), CPU overview, logical-processor view, static Settings page, and hidden state in sequence.
+Run `node scripts/perf-native.mjs <tag> <exe-path>`. `<tag>` may contain only lowercase letters, digits, and hyphens; omitting `<exe-path>` measures `target/release/shadowsmanager.exe`. After a 25-second warm-up, the script measures the Processes page (with chart animation Smooth and Off), CPU overview, logical-processor view, static Settings page, and hidden state in sequence.
 
 Sources of each metric:
 
@@ -67,7 +67,7 @@ Arguments for `perf-native.mjs`:
 | `--warmup <sec>` | Warm-up duration before measurement | 25, may be 0 |
 | `--phases <list>` | Comma-separated phases; see format below | See [Measuring a Single Build](#measuring-a-single-build) |
 | `--probe <path>` | Path to the window probe | `target/release/argus-window-probe.exe` |
-| `--identifier <id>` | Application identifier for the test instance | `dev.argus.taskmanager.test.<tag>` |
+| `--identifier <id>` | Application identifier for the test instance | `dev.hookdev.shadowsmanager.test.<tag>` |
 | `--scenario <json-path>` | Measure phases from a scenario file; see [Scenario Files](#scenario-files) | Overrides `--phases` when specified |
 | `--fixture <json-path>` | Use a fixed snapshot; see [Fixed Snapshots](#fixed-snapshots) | None |
 | `--stream-fixture` | Shift timestamps and advance samples once per second | Requires `--fixture` with timestamped snapshot |

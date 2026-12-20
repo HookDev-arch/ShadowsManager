@@ -96,11 +96,11 @@ fn versions_stay_plain_text() {
 #[test]
 fn artifacts_follow_the_release_file_names_and_manifest_keys() {
     assert_eq!(
-        Artifact::of_file_name("Argus_0.8.0-beta.1_x64-setup.exe"),
+        Artifact::of_file_name("ShadowsManager_0.8.0-beta.1_x64-setup.exe"),
         Some(Artifact::Installer(Arch::X64))
     );
     assert_eq!(
-        Artifact::of_file_name("Argus_0.8.0_arm64-setup.exe"),
+        Artifact::of_file_name("ShadowsManager_0.8.0_arm64-setup.exe"),
         Some(Artifact::Installer(Arch::Arm64))
     );
     assert_eq!(
@@ -118,7 +118,7 @@ fn artifacts_follow_the_release_file_names_and_manifest_keys() {
     ] {
         assert_eq!(Artifact::of_file_name(name), None, "{name}");
     }
-    assert_eq!(Artifact::of_file_name("Argus_0.8.0_x64.exe"), None);
+    assert_eq!(Artifact::of_file_name("ShadowsManager_0.8.0_x64.exe"), None);
     for (key, arch) in [
         ("windows-x86_64", Some(Arch::X64)),
         ("windows-x86_64-nsis", Some(Arch::X64)),

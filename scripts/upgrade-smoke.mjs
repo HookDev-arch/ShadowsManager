@@ -33,7 +33,7 @@ assert(!/\s/.test(dir), "NSIS takes /D= unquoted: the install folder must have n
 const output = resolve(option("--output", join(root, "target", "nightly", "upgrade")));
 const seconds = Number(option("--seconds", 25));
 mkdirSync(output, { recursive: true });
-const exe = join(dir, "argus.exe");
+const exe = join(dir, "shadowsmanager.exe");
 const { config, local } = dataFolders();
 const settingsPath = join(config, "settings.json");
 const historyDir = join(local, "history");
@@ -47,14 +47,14 @@ const step = (name, details = {}) => {
 function install(setup) {
   const result = run(resolve(setup), ["/S", `/D=${dir}`], { timeout: 300000 });
   assert.equal(result.status, 0, `${setup}: installer exit code ${result.status} ${result.stderr}`);
-  assert(existsSync(exe), `${setup}: no argus.exe in ${dir}`);
+  assert(existsSync(exe), `${setup}: no shadowsmanager.exe in ${dir}`);
 }
 
 async function runOnce(label) {
   // An instance left running (one an installer started) would take the start
   // over through the single-instance lock, and this run would test nothing.
-  if (runningImages().has("argus.exe")) run("taskkill.exe", ["/IM", "argus.exe", "/F"]);
-  await waitFor(() => !runningImages().has("argus.exe"), 15000);
+  if (runningImages().has("shadowsmanager.exe")) run("taskkill.exe", ["/IM", "shadowsmanager.exe", "/F"]);
+  await waitFor(() => !runningImages().has("shadowsmanager.exe"), 15000);
   const started = Date.now();
   const result = run(exe, ["--hidden", "--stop-after", String(seconds)], { timeout: (seconds + 90) * 1000 });
   step(`${label}: ran`, { exitCode: result.status, seconds: Math.round((Date.now() - started) / 1000) });
@@ -78,7 +78,7 @@ try {
   assert.equal(present, null, `Argus ${present} is already installed: start from a machine without Argus`);
   install(oldSetup);
   const old = buildInfo(exe);
-  assert(old, "the old program does not answer --argus-build-info");
+  assert(old, "the old program does not answer --shadowsmanager-build-info");
   step("old installed", { build: old.build, displayVersion: registryValue(UNINSTALL_KEY, "DisplayVersion") });
   mkdirSync(config, { recursive: true });
   writeFileSync(settingsPath, JSON.stringify({ ...SEEDED, onboarding: 1, seenVersion: old.version }));
@@ -91,7 +91,7 @@ try {
 
   install(newSetup);
   const next = buildInfo(exe);
-  assert(next, "the new program does not answer --argus-build-info");
+  assert(next, "the new program does not answer --shadowsmanager-build-info");
   step("new installed over it", { build: next.build, displayVersion: registryValue(UNINSTALL_KEY, "DisplayVersion") });
   assert.notEqual(next.build, old.build, "the new installer installed the same build");
   const started = await runOnce("new");

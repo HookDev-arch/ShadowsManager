@@ -228,8 +228,8 @@ export function supporterCard({ name, image, palette, grain, logo, lang, theme, 
     chipY = n(ay - block / 2),
     baseline = n(chipY + 28 + 12 + above),
     thanksY = n(baseline + below + 14 + 11);
-  // The chip: mark, "Argus", a hairline, the tier.
-  const argusW = measure("Argus", `600 12.5px ${display}`),
+  // The chip: mark, "ShadowsManager", a hairline, the tier.
+  const argusW = measure("ShadowsManager", `600 12.5px ${display}`),
     tier = fit(measure, copy.tier, W - x0 - 64 - (29 + argusW + 21 + 13), 12, 10.5, (s) => `500 ${s}px ${body}`),
     tierW = measure(tier.text, `500 ${tier.size}px ${body}`),
     chipW = n(29 + argusW + 21 + tierW + 13);

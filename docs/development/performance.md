@@ -44,7 +44,7 @@ GPU 频率、最忙引擎占用和实际 FPS 一并记录，调度模式的变�
 cargo build --release -p argus-window-probe --features capture
 ```
 
-运行 `node scripts/perf-native.mjs <标签> <EXE路径>`。`<标签>` 只含小写字母、数字和连字符；省略 `<EXE路径>` 时测量 `target/release/argus.exe`。脚本预热 25 秒后，依次测量进程页（曲线动画为流畅与关闭各一段）、CPU 总览、多核、静态设置页和隐藏状态。
+运行 `node scripts/perf-native.mjs <标签> <EXE路径>`。`<标签>` 只含小写字母、数字和连字符；省略 `<EXE路径>` 时测量 `target/release/shadowsmanager.exe`。脚本预热 25 秒后，依次测量进程页（曲线动画为流畅与关闭各一段）、CPU 总览、多核、静态设置页和隐藏状态。
 
 各项数值的来源如下：
 
@@ -67,7 +67,7 @@ cargo build --release -p argus-window-probe --features capture
 | `--warmup <秒>` | 开始测量前的预热时长 | 25，可为 0 |
 | `--phases <列表>` | 以逗号分隔的阶段，写法见表后的说明 | 见[测量一个构建](#测量一个构建) |
 | `--probe <路径>` | 探针的路径 | `target/release/argus-window-probe.exe` |
-| `--identifier <标识>` | 测试实例的应用标识 | `dev.argus.taskmanager.test.<标签>` |
+| `--identifier <标识>` | 测试实例的应用标识 | `dev.hookdev.shadowsmanager.test.<标签>` |
 | `--scenario <JSON路径>` | 按场景文件中的阶段测量，见[场景文件](#场景文件) | 指定后不再读取 `--phases` |
 | `--fixture <JSON路径>` | 使用固定快照，见[固定快照](#固定快照) | 无 |
 | `--stream-fixture` | 平移时间戳并逐秒推进样本 | 须与 `--fixture` 同用，快照须带时间戳 |

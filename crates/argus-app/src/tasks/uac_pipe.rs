@@ -2,7 +2,7 @@
 //! `SYSTEM`, `TrustedInstaller`), `Enable all privileges`, and the one-shot UAC
 //! helper used when Argus itself runs with standard user rights.
 //!
-//! Security boundary: the background `ArgusPrivileged` service is intentionally
+//! Security boundary: the background `ShadowsManagerPrivileged` service is intentionally
 //! never used to launch arbitrary programs (`docs/architecture/privileged-service.md`).
 //! Elevated identities run directly when Argus is already elevated, or through
 //! a one-shot `ShellExecuteExW("runas")` helper that receives its request over
@@ -51,8 +51,8 @@ use super::tokens::{
 };
 use super::{ErrorKind, TaskError, activate, run_worker, standard};
 
-pub(super) const ELEVATED_HELPER_ARG: &str = "--argus-run-task-elevated";
-const PIPE_PREFIX: &str = r"\\.\pipe\Argus.RunTask.";
+pub(super) const ELEVATED_HELPER_ARG: &str = "--shadowsmanager-run-task-elevated";
+const PIPE_PREFIX: &str = r"\\.\pipe\ShadowsManager.RunTask.";
 const MAX_PAYLOAD_BYTES: usize = 64 * 1024;
 
 #[derive(Serialize, Deserialize)]
@@ -73,7 +73,7 @@ struct HelperReply {
 }
 
 /// Runs an elevated task inside an already-elevated process (either Argus itself
-/// or the one-shot `--argus-run-task-elevated` UAC helper).
+/// or the one-shot `--shadowsmanager-run-task-elevated` UAC helper).
 fn execute_elevated_in_process(
     owner: usize,
     session_id: u32,
@@ -392,7 +392,7 @@ fn launch_via_uac_helper(
     result
 }
 
-/// Client side executed inside `argus.exe --argus-run-task-elevated <pipe>`.
+/// Client side executed inside `shadowsmanager.exe --shadowsmanager-run-task-elevated <pipe>`.
 pub(super) fn run_elevated_helper_mode(args: &[String]) -> Option<i32> {
     if args.get(1).map(String::as_str) != Some(ELEVATED_HELPER_ARG) {
         return None;

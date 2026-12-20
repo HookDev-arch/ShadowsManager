@@ -162,8 +162,8 @@ mod tests {
         assert_eq!(
             restart_args(
                 false,
-                "dev.argus.taskmanager",
-                "dev.argus.taskmanager",
+                "dev.hookdev.shadowsmanager",
+                "dev.hookdev.shadowsmanager",
                 false,
                 4242
             ),
@@ -172,14 +172,14 @@ mod tests {
         assert_eq!(
             restart_args(
                 false,
-                "dev.argus.taskmanager.custom",
-                "dev.argus.taskmanager",
+                "dev.hookdev.shadowsmanager.custom",
+                "dev.hookdev.shadowsmanager",
                 true,
                 99
             ),
             vec![
                 "--identifier",
-                "dev.argus.taskmanager.custom",
+                "dev.hookdev.shadowsmanager.custom",
                 "--hidden",
                 AFTER_EXIT_ARG,
                 "99"
@@ -188,15 +188,15 @@ mod tests {
         assert_eq!(
             restart_args(
                 true,
-                "dev.argus.taskmanager.test.transfer",
-                "dev.argus.taskmanager",
+                "dev.hookdev.shadowsmanager.test.transfer",
+                "dev.hookdev.shadowsmanager",
                 false,
                 1234
             ),
             vec![
                 "--test",
                 "--identifier",
-                "dev.argus.taskmanager.test.transfer",
+                "dev.hookdev.shadowsmanager.test.transfer",
                 AFTER_EXIT_ARG,
                 "1234"
             ]
@@ -207,19 +207,19 @@ mod tests {
     fn parse_after_exit_reads_valid_pid_and_ignores_missing_or_malformed_values() {
         let vec_str = |items: &[&str]| items.iter().map(|s| (*s).to_owned()).collect::<Vec<_>>();
         assert_eq!(
-            parse_after_exit(&vec_str(&["argus.exe", "--after-exit", "7890"])),
+            parse_after_exit(&vec_str(&["shadowsmanager.exe", "--after-exit", "7890"])),
             Some(7890)
         );
         assert!(has_after_exit(&vec_str(&[
-            "argus.exe",
+            "shadowsmanager.exe",
             "--after-exit",
             "7890"
         ])));
         for invalid in [
-            &["argus.exe"][..],
-            &["argus.exe", "--after-exit"][..],
-            &["argus.exe", "--after-exit", "0"][..],
-            &["argus.exe", "--after-exit", "abc"][..],
+            &["shadowsmanager.exe"][..],
+            &["shadowsmanager.exe", "--after-exit"][..],
+            &["shadowsmanager.exe", "--after-exit", "0"][..],
+            &["shadowsmanager.exe", "--after-exit", "abc"][..],
         ] {
             assert_eq!(parse_after_exit(&vec_str(invalid)), None);
         }

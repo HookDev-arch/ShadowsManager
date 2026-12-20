@@ -133,9 +133,9 @@ const overviewStates = [
 ];
 const probeFlag = process.argv.indexOf("--probe");
 const probe = windowProbe(probeFlag >= 0 ? process.argv[probeFlag + 1] : undefined).path;
-const executable = resolve(output, "argus.exe");
+const executable = resolve(output, "shadowsmanager.exe");
 const executableFlag = process.argv.indexOf("--executable");
-copyFileSync(resolve(executableFlag >= 0 ? process.argv[executableFlag + 1] : process.argv.includes("--dev") ? "target/debug/argus.exe" : "target/release/argus.exe"), executable);
+copyFileSync(resolve(executableFlag >= 0 ? process.argv[executableFlag + 1] : process.argv.includes("--dev") ? "target/debug/shadowsmanager.exe" : "target/release/shadowsmanager.exe"), executable);
 const child = spawn(
   probe,
   [

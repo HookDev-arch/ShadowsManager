@@ -36,7 +36,7 @@
 
 ## 截图与录制
 
-`node scripts/ui-shots.mjs <标签> <步骤文件>` 按步骤驱动一个隔离、不激活的测试窗口，用于核对新界面和做回归检查。默认使用开发构建 `target/debug/argus.exe` 和模拟快照 `tools/window-probe/fixtures/desktop.json`。
+`node scripts/ui-shots.mjs <标签> <步骤文件>` 按步骤驱动一个隔离、不激活的测试窗口，用于核对新界面和做回归检查。默认使用开发构建 `target/debug/shadowsmanager.exe` 和模拟快照 `tools/window-probe/fixtures/desktop.json`。
 
 探针需先构建：
 

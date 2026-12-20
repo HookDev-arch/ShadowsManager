@@ -40,7 +40,7 @@ export const readmes = supporterReadmes.map(({ lang, file, cjk }) => ({
   file,
   cjk,
   label: labels[lang],
-  href: `https://argustask.com/${siteFolder(lang)}`,
+  href: "https://github.com/HookDev-arch/ShadowsManager",
 }));
 
 export const DOMAIN = "argustask.com";

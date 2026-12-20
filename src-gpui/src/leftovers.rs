@@ -7,7 +7,7 @@ use argus_core::{ProcessBirthMs, actions, details, process};
 const WAIT: Duration = Duration::from_secs(3);
 
 /// The installer and the uninstaller run Argus with this; see `close_copies`.
-pub const CLOSE_COPIES_ARG: &str = "--argus-close-copies";
+pub const CLOSE_COPIES_ARG: &str = "--shadowsmanager-close-copies";
 
 pub fn is_close_arg(arg: &str) -> bool {
     arg == CLOSE_COPIES_ARG
@@ -19,14 +19,14 @@ pub fn close_copies(identifier: &str) {
     close_other_copies(identifier, 0);
 }
 
-/// Closes verified copies in `Argus Privileged`, skipping `skip_pid` and the
+/// Closes verified copies in `ShadowsManager Privileged`, skipping `skip_pid` and the
 /// current process so an interactive cleanup window does not terminate itself.
 pub fn close_other_copies(identifier: &str, skip_pid: u32) {
     let self_pid = std::process::id();
     // A copy an update replaced while it ran is listed under its new name.
     let copies: Vec<(u32, ProcessBirthMs)> = process::find_by(|name| {
         let name = name.to_ascii_lowercase();
-        name.starts_with("argus-taskmgr-ui") || name.starts_with("argus-admin")
+        name.starts_with("shadowsmanager-taskmgr-ui") || name.starts_with("shadowsmanager-admin")
     })
     .into_iter()
     .filter(|p| p.pid != self_pid && p.pid != skip_pid)

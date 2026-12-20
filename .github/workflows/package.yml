@@ -78,32 +78,32 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
           $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
-          $setupItem = Get-ChildItem "target/release/bundle/nsis/Argus_*_${{ matrix.arch }}-setup.exe" | Select-Object -First 1
+          $setupItem = Get-ChildItem "target/release/bundle/nsis/ShadowsManager_*_${{ matrix.arch }}-setup.exe" | Select-Object -First 1
           if (-not $setupItem) { throw "未找到生成的安装包" }
           $setup = $setupItem.FullName
-          $dir = Join-Path $env:RUNNER_TEMP "argus-smoke"
-          $key = "HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Argus"
+          $dir = Join-Path $env:RUNNER_TEMP "shadowsmanager-smoke"
+          $key = "HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\ShadowsManager"
           $p = Start-Process $setup -ArgumentList "/S", "/D=$dir" -WindowStyle Hidden -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "安装程序退出码 $($p.ExitCode)" }
-          foreach ($file in "argus.exe", "uninstall.exe") {
+          foreach ($file in "shadowsmanager.exe", "uninstall.exe") {
             if (-not (Test-Path (Join-Path $dir $file))) { throw "安装后缺少 $file" }
           }
           $entry = Get-ItemProperty $key
           if ($entry.DisplayVersion -ne $version) { throw "卸载项的版本是 $($entry.DisplayVersion)" }
-          if ($entry.Publisher -ne "Argus contributors") { throw "卸载项的发布者是 $($entry.Publisher)" }
+          if ($entry.Publisher -ne "ShadowsManager contributors") { throw "卸载项的发布者是 $($entry.Publisher)" }
           function Assert-UpdateKind($exe, $expected) {
-            $probe = Start-Process $exe -ArgumentList "--argus-updater-check" -WindowStyle Hidden -PassThru
+            $probe = Start-Process $exe -ArgumentList "--shadowsmanager-updater-check" -WindowStyle Hidden -PassThru
             if (-not $probe.WaitForExit(30000)) { $probe.Kill(); throw "更新安装类型检查超时：$exe" }
             if ($probe.ExitCode -ne $expected) { throw "更新安装类型错误：$exe（$($probe.ExitCode)）" }
           }
-          Assert-UpdateKind (Join-Path $dir "argus.exe") 0
-          $copies = Join-Path $env:RUNNER_TEMP "argus-update-copies"
+          Assert-UpdateKind (Join-Path $dir "shadowsmanager.exe") 0
+          $copies = Join-Path $env:RUNNER_TEMP "shadowsmanager-update-copies"
           New-Item -ItemType Directory -Path $copies -Force | Out-Null
-          $copy = Join-Path $copies "argus-admin-$([guid]::NewGuid()).exe"
-          Copy-Item (Join-Path $dir "argus.exe") $copy
+          $copy = Join-Path $copies "shadowsmanager-admin-$([guid]::NewGuid()).exe"
+          Copy-Item (Join-Path $dir "shadowsmanager.exe") $copy
           Assert-UpdateKind $copy 1
-          $portable = Join-Path $copies "argus-portable.exe"
-          Copy-Item "target/release/argus.exe" $portable
+          $portable = Join-Path $copies "shadowsmanager-portable.exe"
+          Copy-Item "target/release/shadowsmanager.exe" $portable
           Assert-UpdateKind $portable 1
           Copy-Item (Join-Path $dir "uninstall.exe") (Join-Path $copies "uninstall.exe")
           Assert-UpdateKind $portable 1
@@ -113,17 +113,17 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
           New-Item -ItemType Directory -Path staged -Force | Out-Null
-          $setupItem = Get-ChildItem "target/release/bundle/nsis/Argus_*_${{ matrix.arch }}-setup.exe" | Select-Object -First 1
+          $setupItem = Get-ChildItem "target/release/bundle/nsis/ShadowsManager_*_${{ matrix.arch }}-setup.exe" | Select-Object -First 1
           $portableName = $setupItem.Name -replace '-setup\.exe$', '.exe'
           Copy-Item -LiteralPath $setupItem.FullName -Destination (Join-Path "staged" $setupItem.Name)
-          Copy-Item -LiteralPath "target/release/argus.exe" -Destination (Join-Path "staged" $portableName)
+          Copy-Item -LiteralPath "target/release/shadowsmanager.exe" -Destination (Join-Path "staged" $portableName)
           $sums = Get-ChildItem staged/*.exe | Sort-Object Name | ForEach-Object {
             "$((Get-FileHash -Algorithm SHA256 -LiteralPath $_.FullName).Hash.ToLowerInvariant())  $($_.Name)"
           }
           [System.IO.File]::WriteAllText((Join-Path (Resolve-Path staged).Path "SHA256SUMS.txt"), ($sums -join "`n") + "`n")
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: Argus-${{ matrix.arch }}-${{ github.sha }}
+          name: ShadowsManager-${{ matrix.arch }}-${{ github.sha }}
           path: staged/*
           if-no-files-found: error
           retention-days: ${{ inputs.retention-days || 14 }}

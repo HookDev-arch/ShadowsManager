@@ -158,7 +158,7 @@ mod tests {
 
     // Expected orders are those of Windows NLS collation for each locale.
     const NAMES: [&str; 14] = [
-        "Argus",
+        "ShadowsManager",
         "东方财富终端",
         "item 10",
         "ACCUserPS",
@@ -182,7 +182,7 @@ mod tests {
                 "9x",
                 "10x",
                 "ACCUserPS",
-                "Argus",
+                "ShadowsManager",
                 "chrome.exe",
                 "item 9",
                 "item 10",
@@ -205,7 +205,7 @@ mod tests {
                 "9x",
                 "10x",
                 "ACCUserPS",
-                "Argus",
+                "ShadowsManager",
                 "chrome.exe",
                 "item 9",
                 "item 10",

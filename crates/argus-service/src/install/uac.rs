@@ -246,7 +246,7 @@ fn uninstall() -> Result<()> {
 }
 
 /// Brings an installed service to this executable, for the installer: it
-/// already runs elevated after replacing argus.exe, so an update asks for
+/// already runs elevated after replacing shadowsmanager.exe, so an update asks for
 /// administrator rights once. The service stays with the account that
 /// installed it, and an enabled task manager replacement follows along and
 /// stays on. When this fails, Argus offers the service update when it starts.

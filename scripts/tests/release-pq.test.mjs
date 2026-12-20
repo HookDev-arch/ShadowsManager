@@ -24,12 +24,12 @@ test("OpenSSL accepts the Rust signer's signature, and both bind the file, versi
 });
 
 test("statements and artifact names follow the Rust crate", () => {
-  assert.equal(artifactOf("Argus_1.2.3-beta.1_x64-setup.exe"), "windows-x86_64-installer");
-  assert.equal(artifactOf("Argus_1.2.3_arm64-setup.exe"), "windows-aarch64-installer");
+  assert.equal(artifactOf("ShadowsManager_1.2.3-beta.1_x64-setup.exe"), "windows-x86_64-installer");
+  assert.equal(artifactOf("ShadowsManager_1.2.3_arm64-setup.exe"), "windows-aarch64-installer");
   assert.equal(artifactOf("release-notes.json"), "release-notes");
   assert.equal(artifactOf("release-notes.uk-UA.json"), "release-notes");
   assert.equal(artifactOf("release-notes.uk.json"), null);
-  assert.equal(artifactOf("Argus_1.2.3_x64.exe"), null);
+  assert.equal(artifactOf("ShadowsManager_1.2.3_x64.exe"), null);
   assert.equal(artifactOf("stable-notes.json"), null);
   const sha512 = createHash("sha512").update("x").digest("hex");
   assert.equal(statement("release-notes", "v1.2.3", Buffer.from("x")).toString(), `artifact:release-notes\nversion:1.2.3\nsha512:${sha512}\n`);
@@ -51,7 +51,7 @@ test("post-quantum key settings are checked before a release", () => {
 test("check-signature and manifest require the ML-DSA signature once keys are listed", async t => {
   const f = await releaseFixture(t);
   await f.configure({ pqPubkeys: [fixture.publicKey] });
-  const installer = "Argus_1.2.3_x64-setup.exe";
+  const installer = "ShadowsManager_1.2.3_x64-setup.exe";
   const body = Buffer.from("fixture installer");
   await writeFile(join(f.root, installer), body);
   await writeFile(join(f.root, `${installer}.sig`), f.minisign(body, "1.2.3"));

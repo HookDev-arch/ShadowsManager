@@ -12,7 +12,7 @@ At entry, the main process raises its priority to `HIGH_PRIORITY_CLASS`. The sam
 
 ### Core Runtime and Ports
 
-`admin.rs` handles administrator startup and privilege handoff before window creation. The Settings page applies switches immediately, while onboarding applies them upon completion; see [Administrator Startup](administrator-startup.md). Before installation or uninstallation, `argus.exe --argus-close-copies` terminates UI copies in the administrator startup and Task Manager replacement directories to release the single-instance lock and files pending replacement.
+`admin.rs` handles administrator startup and privilege handoff before window creation. The Settings page applies switches immediately, while onboarding applies them upon completion; see [Administrator Startup](administrator-startup.md). Before installation or uninstallation, `shadowsmanager.exe --shadowsmanager-close-copies` terminates UI copies in the administrator startup and Task Manager replacement directories to release the single-instance lock and files pending replacement.
 
 `native_runtime.rs` provides the statically typed `HostServices` (`Host`), a coalesced `HostEvent` queue, and main-thread scheduling without a dynamic service locator. State owned by `Host` is defined in modules that do not reference it: shortcut rules and state machines live in `hotkey.rs`, update state in `update_state.rs`, and tray anchor geometry in `tray_anchor.rs`.
 
@@ -435,11 +435,11 @@ Resource events provide `kind`, `from`, `to`, `peak`, `peakAt`, and `top`. When 
 
 ## AI Access
 
-While `aiAccess` is enabled, `src-gpui/src/automation.rs` runs a read-only named-pipe server on a background thread; `argus.exe --mcp` launched by an AI client acts as a stdio bridge translating MCP tool calls into pipe requests. Query types, responses, and the MCP protocol live in `argus_app::automation`, and the pipe transport lives in `argus_service::user_pipe`. For user instructions, see [AI Access](../guide/settings/ai-access.md).
+While `aiAccess` is enabled, `src-gpui/src/automation.rs` runs a read-only named-pipe server on a background thread; `shadowsmanager.exe --mcp` launched by an AI client acts as a stdio bridge translating MCP tool calls into pipe requests. Query types, responses, and the MCP protocol live in `argus_app::automation`, and the pipe transport lives in `argus_service::user_pipe`. For user instructions, see [AI Access](../guide/settings/ai-access.md).
 
 ### Pipe and Identity Verification
 
-The pipe name is `\\.\pipe\Argus.Automation.<AppID>.<Session>.<User SID>`, created exclusively with `FILE_FLAG_FIRST_PIPE_INSTANCE`, limited to a single instance, and rejecting remote connections. Its DACL grants read/write access only to the current user, with a Medium integrity label so Low-integrity processes cannot write to it.
+The pipe name is `\\.\pipe\ShadowsManager.Automation.<AppID>.<Session>.<User SID>`, created exclusively with `FILE_FLAG_FIRST_PIPE_INSTANCE`, limited to a single instance, and rejecting remote connections. Its DACL grants read/write access only to the current user, with a Medium integrity label so Low-integrity processes cannot write to it.
 
 The server verifies the client token: same user, not inside an AppContainer, and at least Medium integrity. The bridge verifies the server token under the same rules; when Argus runs as administrator, a Medium-integrity bridge can still read its token, refusing the connection if it cannot.
 
@@ -552,7 +552,7 @@ Even if the existing Explorer is hung or lacks a taskbar, the preparation phase 
 
 ### Launching via the Desktop Shell
 
-When an administrator process launches a program with standard permissions, the helper `argus.exe --argus-run-task` is created as a child of the desktop shell process, inheriting the shell's token—the account's original standard token in the interactive logon session, with the same drive mappings and device namespace as the desktop.
+When an administrator process launches a program with standard permissions, the helper `shadowsmanager.exe --shadowsmanager-run-task` is created as a child of the desktop shell process, inheriting the shell's token—the account's original standard token in the interactive logon session, with the same drive mappings and device namespace as the desktop.
 
 Because a parent-spoofed child inherits its creator's environment variables, the helper rebuilds its environment block for its own account before starting the target.
 
@@ -568,7 +568,7 @@ Post-install launches still fall back to a filtered token if the helper fails or
 
 **Run new task** uses only an unelevated shell belonging to the same account as Argus; otherwise it uses a filtered token so the task stays under Argus's account.
 
-**Launch Argus** on the installer finish page and post-update restarts (`argus.exe --argus-launch-installed`) delegate to the desktop account's shell. Even when UAC used another administrator's credentials, Argus still runs as the desktop account with the same token and logon session as launching from a shortcut later. When the shell itself is elevated (UAC disabled or built-in Administrator), Argus launches directly, matching every other launch in that environment.
+**Launch Argus** on the installer finish page and post-update restarts (`shadowsmanager.exe --shadowsmanager-launch-installed`) delegate to the desktop account's shell. Even when UAC used another administrator's credentials, Argus still runs as the desktop account with the same token and logon session as launching from a shortcut later. When the shell itself is elevated (UAC disabled or built-in Administrator), Argus launches directly, matching every other launch in that environment.
 
 ### Multi-Identity Launches and One-Shot Elevation Helper
 
@@ -578,7 +578,7 @@ Post-install launches still fall back to a filtered token if the helper fails or
   When opening documents or links, the worker thread reads the target user's environment under the validated target identity, reverts to the caller's identity, and launches the associated program. For environment differences when the target profile has not been loaded yet, see [Known Issues](../known-issues.md).
 - **SYSTEM and TrustedInstaller**: On an administrator worker thread, duplicates the SYSTEM token from `winlogon.exe` and manages temporary impersonation with an `ImpersonationScope` RAII guard (calling `RevertToSelf` automatically on drop). For TrustedInstaller, starts the service on demand, verifies its fixed service SID, duplicates the primary token, and sets the interactive session ID and corresponding environment block.
 - **Other user (administrator) and Enable all privileges**: Obtains the elevated token via `LogonUserW` and `TokenLinkedToken`, letting Secondary Logon configure window station and desktop access. When **Enable all privileges** is checked, `AdjustTokenPrivileges` enables every privilege present in the target primary token.
-- **One-shot UAC helper**: The persistent privileged service `ArgusPrivileged` does not expose arbitrary program execution. When administrator rights are needed from a standard-permission session, the host creates a single-instance local named pipe, launches `argus.exe --argus-run-task-elevated` via `runas`, and verifies the child PID. Neither command lines nor diagnostic logs record commands, user names, or passwords; `tasks/command_line.rs` handles environment expansion and command-line construction.
+- **One-shot UAC helper**: The persistent privileged service `ShadowsManagerPrivileged` does not expose arbitrary program execution. When administrator rights are needed from a standard-permission session, the host creates a single-instance local named pipe, launches `shadowsmanager.exe --shadowsmanager-run-task-elevated` via `runas`, and verifies the child PID. Neither command lines nor diagnostic logs record commands, user names, or passwords; `tasks/command_line.rs` handles environment expansion and command-line construction.
 
 ### Opening Documents and Links Under Target Identity
 
@@ -602,7 +602,7 @@ Argus inspects the program and `DelegateExecute` handler for the default verb of
 
 `SHOpenFolderAndSelectItems` opens the folder using its default verb (matching double-clicking a folder) and then selects the file in the window registered with the shell. If the file manager does not register its window with the shell, it opens the folder and the shell returns `E_ABORT` after waiting ~20 seconds. If the registered program is missing, the shell displays an error dialog and blocks until it is dismissed.
 
-Accordingly, the call runs inside a helper process `argus.exe --argus-reveal` that Argus does not wait on and that exits after at most 60 seconds. If the call fails with any error other than `E_ABORT` or cancellation, the helper falls back to Explorer. The path is passed as hex-encoded UTF-8 to avoid command-line quoting and environment variable expansion.
+Accordingly, the call runs inside a helper process `shadowsmanager.exe --shadowsmanager-reveal` that Argus does not wait on and that exits after at most 60 seconds. If the call fails with any error other than `E_ABORT` or cancellation, the helper falls back to Explorer. The path is passed as hex-encoded UTF-8 to avoid command-line quoting and environment variable expansion.
 
 Because calling this API from an elevated process launches the file manager elevated as well, an administrator Argus launches the helper with standard permissions via the desktop shell (see [Launching Programs with Standard Permissions](#launching-programs-with-standard-permissions)), falling back to Explorer if that launch fails.
 
@@ -612,7 +612,7 @@ The updater handles downloading, cancellation, and pre-install re-verification. 
 
 The installer exits running UI copies, updates existing administrator startup records, and refreshes the privileged service. Installed copies running via administrator startup or Task Manager replacement still support in-app updates, while portable builds provide a download link.
 
-`--argus-updater-check` reports the installation type before UI startup for packaging verification.
+`--shadowsmanager-updater-check` reports the installation type before UI startup for packaging verification.
 
 ## Update Notifications
 

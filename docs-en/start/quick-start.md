@@ -6,7 +6,7 @@ This guide walks through downloading, installing, and launching Argus for the fi
 
 The installed version supports in-app updates and is recommended for most users. Follow these steps to install:
 
-1. Open the [official download page](https://argustask.com/download/) and download the installer matching your PC's architecture: `Argus_<version>_x64-setup.exe` for x64 PCs or `Argus_<version>_arm64-setup.exe` for ARM64 PCs.
+1. Open [GitHub Releases](https://github.com/HookDev-arch/ShadowsManager/releases) and download the installer matching your PC's architecture: `ShadowsManager_<version>_x64-setup.exe` for x64 PCs or `ShadowsManager_<version>_arm64-setup.exe` for ARM64 PCs.
 2. Run the installer and approve the Windows administrator prompt.
 3. Click **Install** on the setup page.
 4. Once installation completes, click **Launch Argus**.
@@ -106,7 +106,7 @@ In the **Replace Task Manager** card under **Settings → Permissions**, click *
 <details>
 <summary>Where are settings and history stored?</summary>
 
-Settings are stored in `%APPDATA%\dev.argus.taskmanager`, and history records and diagnostic logs are stored in `%LOCALAPPDATA%\dev.argus.taskmanager`. Both the installed and portable versions share this data, so switching between them requires no reconfiguration.
+Settings are stored in `%APPDATA%\dev.hookdev.shadowsmanager`, and history records and diagnostic logs are stored in `%LOCALAPPDATA%\dev.hookdev.shadowsmanager`. Both the installed and portable versions share this data, so switching between them requires no reconfiguration.
 
 </details>
 

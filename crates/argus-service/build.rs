@@ -5,13 +5,16 @@ mod windows_runtime;
 
 fn main() {
     windows_runtime::configure();
-    // The package version alone: naming the commit as argus.exe does would
+    // The package version alone: naming the commit as shadowsmanager.exe does would
     // rebuild this crate and all that use it with every commit.
     let version = std::env::var("CARGO_PKG_VERSION").unwrap();
     for (bin, description) in [
-        // Also the administrator startup's argus-launcher.exe.
-        ("argus-taskmgr-launcher", "Argus Launcher"),
-        ("argus-taskmgr-recover", "Argus Task Manager Recovery"),
+        // Also the administrator startup's shadowsmanager-launcher.exe.
+        ("shadowsmanager-taskmgr-launcher", "ShadowsManager Launcher"),
+        (
+            "shadowsmanager-taskmgr-recover",
+            "ShadowsManager Task Manager Recovery",
+        ),
     ] {
         app_resource::configure(&app_resource::Program {
             bin,

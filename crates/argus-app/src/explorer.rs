@@ -125,7 +125,7 @@ mod native {
 
     use crate::tasks::{Handle, token_buffer};
 
-    const HELPER: &str = "--argus-restart-explorer";
+    const HELPER: &str = "--shadowsmanager-restart-explorer";
     const EXIT_EXPLORER: u32 = 0x5B4;
     const FORCE_SHUTDOWN_TIMEOUT_MS: u32 = 30_000;
     static RESTARTING: AtomicBool = AtomicBool::new(false);

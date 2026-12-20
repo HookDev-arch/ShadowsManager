@@ -15,7 +15,7 @@ This section contains the following settings:
 | What to record | Individual toggles per reading category, all on by default | Readings and processes included in history |
 | Retention limits | Time: 30 days (default); Space: 2 GB (default) | Maximum duration and disk space kept for history |
 | Detail of older records | Keep all 5-second records, or merge after 7 days (default) or 30 days | Whether older records are merged into one frame per minute |
-| Location | Default `%LOCALAPPDATA%\dev.argus.taskmanager\history` | Folder where history records are stored |
+| Location | Default `%LOCALAPPDATA%\dev.hookdev.shadowsmanager\history` | Folder where history records are stored |
 
 ## Refresh intervals
 
@@ -75,7 +75,7 @@ When both are set, whichever limit is reached first applies; excess records are 
 
 ## Location
 
-History is stored by default in `%LOCALAPPDATA%\dev.argus.taskmanager\history`, and the Settings page shows the active path. **Open** opens that folder in File Explorer.
+History is stored by default in `%LOCALAPPDATA%\dev.hookdev.shadowsmanager\history`, and the Settings page shows the active path. **Open** opens that folder in File Explorer.
 
 Click **Change…** to pick an empty folder or an existing folder containing the `.argus-history` marker. If the chosen folder already contains other files, Argus uses an `Argus History` subfolder inside it; if that subfolder already contains files without the marker, choose another location.
 

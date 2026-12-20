@@ -238,7 +238,7 @@ Under **Project and support**, three community cards open the invite or channel 
 
 ### Logs
 
-Click **Open log folder** to view `%LOCALAPPDATA%\dev.argus.taskmanager\logs\diagnostics`. `argus.log` records the OS version, renderer, sensor and privileged feature status, and the running executable's SHA-256 hash to distinguish different builds sharing a version number. Failure entries include the specific step, system error code, and relevant path.
+Click **Open log folder** to view `%LOCALAPPDATA%\dev.hookdev.shadowsmanager\logs\diagnostics`. `argus.log` records the OS version, renderer, sensor and privileged feature status, and the running executable's SHA-256 hash to distinguish different builds sharing a version number. Failure entries include the specific step, system error code, and relevant path.
 
 Logs are stored locally only and never record command lines, credentials, or file contents. Timestamps include local date, milliseconds, and UTC offset, falling back to `+00:00` if timezone lookup fails.
 

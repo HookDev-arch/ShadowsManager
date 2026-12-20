@@ -230,18 +230,18 @@ mod tests {
     #[test]
     fn a_client_is_told_the_program_and_its_arguments() {
         let status = AccessStatus {
-            program: r"C:\Program Files\Argus\argus.exe".into(),
+            program: r"C:\Program Files\Argus\shadowsmanager.exe".into(),
             args: vec!["--mcp".into()],
             ..Default::default()
         };
         assert_eq!(
             status.command_line(),
-            r#""C:\Program Files\Argus\argus.exe" --mcp"#
+            r#""C:\Program Files\Argus\shadowsmanager.exe" --mcp"#
         );
         let config: Value = serde_json::from_str(&status.client_config()).unwrap();
         assert_eq!(
             config,
-            json!({"mcpServers": {"argus": {"command": r"C:\Program Files\Argus\argus.exe", "args": ["--mcp"]}}})
+            json!({"mcpServers": {"argus": {"command": r"C:\Program Files\Argus\shadowsmanager.exe", "args": ["--mcp"]}}})
         );
     }
 

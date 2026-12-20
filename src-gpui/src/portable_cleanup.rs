@@ -29,7 +29,7 @@ use crate::help::Guided;
 use crate::native_runtime::Host;
 use crate::sampler::Control;
 
-const ARG: &str = "--argus-portable-cleanup";
+const ARG: &str = "--shadowsmanager-portable-cleanup";
 
 static DATA_DELETED: AtomicBool = AtomicBool::new(false);
 static REVEAL_TARGET: Mutex<Option<PathBuf>> = Mutex::new(None);
@@ -38,10 +38,10 @@ static REVEAL_TARGET: Mutex<Option<PathBuf>> = Mutex::new(None);
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct PortableCleanupReport {
-    /// The `ArgusPrivileged` service is marked for deletion and waiting for
+    /// The `ShadowsManagerPrivileged` service is marked for deletion and waiting for
     /// open handles or a Windows restart.
     pub delete_pending: bool,
-    /// A running copy inside `Program Files\Argus Privileged` was scheduled for
+    /// A running copy inside `Program Files\ShadowsManager Privileged` was scheduled for
     /// deletion on the next Windows restart.
     pub copy_locked: bool,
     /// Data folders requested for removal that still had locked files.
@@ -54,7 +54,7 @@ pub fn data_deleted() -> bool {
     DATA_DELETED.load(Ordering::Acquire)
 }
 
-/// Handles `--argus-portable-cleanup <identifier> <caller_pid>` before window
+/// Handles `--shadowsmanager-portable-cleanup <identifier> <caller_pid>` before window
 /// or single-instance startup.
 pub fn run_mode() -> Option<i32> {
     let args: Vec<_> = std::env::args().skip(1).collect();
@@ -304,8 +304,10 @@ mod tests {
 
     #[test]
     fn remove_data_dirs_deletes_existing_folders_and_skips_missing() {
-        let root =
-            std::env::temp_dir().join(format!("argus-portable-clean-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!(
+            "shadowsmanager-portable-clean-{}",
+            std::process::id()
+        ));
         let first = root.join("roaming");
         let second = root.join("local");
         let missing = root.join("missing");

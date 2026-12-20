@@ -79,7 +79,7 @@ impl Artifact {
     }
 
     /// The artifact a release file holds, by the name the release workflow
-    /// gives it (`Argus_<version>_x64-setup.exe`, `release-notes.json`,
+    /// gives it (`ShadowsManager_<version>_x64-setup.exe`, `release-notes.json`,
     /// `release-notes.<locale>.json`). `scripts/lib/update-signature.mjs`
     /// applies the same rule.
     pub fn of_file_name(name: &str) -> Option<Self> {

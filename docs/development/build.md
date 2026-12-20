@@ -19,7 +19,7 @@ CI 的 `check.yml` 运行同一项检查；`pnpm verify` 在这三个包有改�
 
 ## 构建脚本
 
-`scripts/build.mjs` 先构建任务管理器启动器与恢复程序，再将它们嵌入 `argus.exe`。`scripts/bundle.mjs` 调用 NSIS 生成安装包，并校验主程序 PE 架构，以及主程序从 `comctl32.dll` 导入的函数在系统自带的 5.82 版中均存在（原因见[程序资源与图标](#程序资源与图标)）。
+`scripts/build.mjs` 先构建任务管理器启动器与恢复程序，再将它们嵌入 `shadowsmanager.exe`。`scripts/bundle.mjs` 调用 NSIS 生成安装包，并校验主程序 PE 架构，以及主程序从 `comctl32.dll` 导入的函数在系统自带的 5.82 版中均存在（原因见[程序资源与图标](#程序资源与图标)）。
 
 两个脚本的参数：
 
@@ -33,9 +33,9 @@ CI 的 `check.yml` 运行同一项检查；`pnpm verify` 在这三个包有改�
 
 ## 程序资源与图标
 
-GPUI 提供应用的 Windows manifest，声明普通权限、PerMonitorV2 DPI 感知和 Common Controls。应用构建脚本嵌入图标与版本资源；任务管理器启动器与恢复程序只嵌入版本资源，管理员启动的 `argus-launcher.exe` 即该启动器的副本。
+GPUI 提供应用的 Windows manifest，声明普通权限、PerMonitorV2 DPI 感知和 Common Controls。应用构建脚本嵌入图标与版本资源；任务管理器启动器与恢复程序只嵌入版本资源，管理员启动的 `shadowsmanager-launcher.exe` 即该启动器的副本。
 
-主程序不依赖 manifest 中的 Common Controls 6 才能启动。安装程序从临时目录运行主程序的副本 `argus-version.exe` 来比较版本，在部分电脑上这个进程加载的是 `System32` 中的 `comctl32.dll` 5.82。导入一个 5.82 版缺少的函数，程序就会提示找不到入口而无法启动。
+主程序不依赖 manifest 中的 Common Controls 6 才能启动。安装程序从临时目录运行主程序的副本 `shadowsmanager-version.exe` 来比较版本，在部分电脑上这个进程加载的是 `System32` 中的 `comctl32.dll` 5.82。导入一个 5.82 版缺少的函数，程序就会提示找不到入口而无法启动。
 
 `GetWindowSubclass` 因此与 Windows SDK 的导入库一样按序号 411 导入，见 `src-gpui/src/subclass.rs`。仅 6.0 版才有的 `TaskDialogIndirect` 在弹出对话框时才查找，见 vendored GPUI 的 `src/task_dialog.rs`。
 
@@ -50,9 +50,9 @@ GPUI 提供应用的 Windows manifest，声明普通权限、PerMonitorV2 DPI �
 
 ### 图标缓存的刷新
 
-资源管理器按路径和序号缓存图标。更新沿原名替换 `argus.exe` 和管理员启动的 `argus.ico` 后，资源管理器不会自行换用新图标。
+资源管理器按路径和序号缓存图标。更新沿原名替换 `shadowsmanager.exe` 和管理员启动的 `argus.ico` 后，资源管理器不会自行换用新图标。
 
-因此，安装程序在安装与更新结束时运行新的 `argus.exe --argus-refresh-icons`。它先通知外壳丢弃图标缓存，再逐个通知任务栏重新读取当前账户固定的快捷方式。桌面快捷方式、开始菜单与任务栏固定项（以及并入固定项的运行中按钮）随之换用新版本的图标。
+因此，安装程序在安装与更新结束时运行新的 `shadowsmanager.exe --shadowsmanager-refresh-icons`。它先通知外壳丢弃图标缓存，再逐个通知任务栏重新读取当前账户固定的快捷方式。桌面快捷方式、开始菜单与任务栏固定项（以及并入固定项的运行中按钮）随之换用新版本的图标。
 
 这一通知须由与资源管理器同位数的进程发出，32 位的安装程序自己发出时无效。托盘图标由运行中的程序从自身资源加载，不经过这一缓存。
 
@@ -60,7 +60,7 @@ GPUI 提供应用的 Windows manifest，声明普通权限、PerMonitorV2 DPI �
 
 开发配置对依赖、`argus`、`argus-view-logic` 与 `argus-core` 使用 `opt-level = 2`，兼顾表格滚动与采样性能。项目代码保留行号以供回溯。
 
-`cargo test` 继承开发配置，其中 `argus`、`argus-core`、`argus-view-logic` 在测试配置下按 `opt-level = 0` 编译。第三方依赖仍按开发配置编译。运行开发实例用 `cargo build -p argus --bin argus` 的产物。
+`cargo test` 继承开发配置，其中 `argus`、`argus-core`、`argus-view-logic` 在测试配置下按 `opt-level = 0` 编译。第三方依赖仍按开发配置编译。运行开发实例用 `cargo build -p argus --bin shadowsmanager` 的产物。
 
 开发构建的 DirectX 着色器启用优化并保留调试信息。性能对照使用发行构建，统一窗口尺寸、画质和显示条件。
 
@@ -96,7 +96,7 @@ GPUI 提供应用的 Windows manifest，声明普通权限、PerMonitorV2 DPI �
 
 ## quick 构建
 
-`node scripts/build.mjs --quick` 以 `quick` 配置构建 `target/quick/argus.exe`，同样先构建并嵌入辅助程序。`target/quick` 是又一份完整的依赖缓存。
+`node scripts/build.mjs --quick` 以 `quick` 配置构建 `target/quick/shadowsmanager.exe`，同样先构建并嵌入辅助程序。`target/quick` 是又一份完整的依赖缓存。
 
 ### 配置与耗时
 

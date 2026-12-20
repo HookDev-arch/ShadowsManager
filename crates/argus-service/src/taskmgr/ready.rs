@@ -11,7 +11,7 @@ use windows::Win32::Foundation::{HANDLE, WAIT_FAILED, WAIT_OBJECT_0};
 use windows::Win32::System::Threading::*;
 use windows::core::{PCWSTR, PWSTR};
 
-pub const ARG: &str = "--argus-taskmgr-entry";
+pub const ARG: &str = "--shadowsmanager-taskmgr-entry";
 static PENDING: Mutex<Vec<Request>> = Mutex::new(Vec::new());
 
 /// Early startup has no application logger yet. Keep failures beside the launcher's

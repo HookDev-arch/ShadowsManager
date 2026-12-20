@@ -18,11 +18,11 @@
 
 ## 安装与授权
 
-服务名称为 `ArgusPrivileged`，开发版为 `ArgusPrivilegedDev`。宿主仅在设置页的明确操作后，通过 `ShellExecuteExW` 的 `runas` 请求管理员授权；取消 UAC 时不退出界面，也不更改服务。助手在原生窗口和单实例处理之前处理参数，避免被已运行的界面吞掉。
+服务名称为 `ShadowsManagerPrivileged`，开发版为 `ShadowsManagerPrivilegedDev`。宿主仅在设置页的明确操作后，通过 `ShellExecuteExW` 的 `runas` 请求管理员授权；取消 UAC 时不退出界面，也不更改服务。助手在原生窗口和单实例处理之前处理参数，避免被已运行的界面吞掉。
 
 ### 服务副本与权限校验
 
-助手把自身程序复制为 `argus-service.exe`，放在系统已知文件夹 Program Files 下的 `Argus Privileged` 中，开发版为 `Argus Privileged Dev`。随后以带引号的绝对路径注册自动启动的 LocalSystem 服务。服务副本不依赖安装目录或免安装版所在的位置。
+助手把自身程序复制为 `shadowsmanager-service.exe`，放在系统已知文件夹 Program Files 下的 `ShadowsManager Privileged` 中，开发版为 `ShadowsManager Privileged Dev`。随后以带引号的绝对路径注册自动启动的 LocalSystem 服务。服务副本不依赖安装目录或免安装版所在的位置。
 
 目录、可执行文件和 `owner.sid` 的所有者为 Administrators，只有 Administrators 与 SYSTEM 可写。校验拒绝目录重解析点、不可信所有者和其他账户的写入权限。
 
@@ -32,7 +32,7 @@ Program Files 的所有者 TrustedInstaller 使用 Windows Resource Protection �
 
 Program Files 或受保护目录及其内容未通过上述校验时，返回码按目录层级与具体原因编码，界面据此指出对应的顶层目录与恢复方式。
 
-复制的来源是正在提权运行的 `argus.exe` 本身，目标目录的写权限保护在复制后生效。安装版默认位于 Program Files，安装器在写入前校验目标与上层目录权限（见[安装程序](../development/release.md#安装程序)）；免安装版不校验来源路径，放在标准用户可写目录时的安全边界见[免安装版的风险](../guide/settings/permissions.md#免安装版的风险)。
+复制的来源是正在提权运行的 `shadowsmanager.exe` 本身，目标目录的写权限保护在复制后生效。安装版默认位于 Program Files，安装器在写入前校验目标与上层目录权限（见[安装程序](../development/release.md#安装程序)）；免安装版不校验来源路径，放在标准用户可写目录时的安全边界见[免安装版的风险](../guide/settings/permissions.md#免安装版的风险)。
 
 ### 授权对象与范围
 
@@ -66,13 +66,13 @@ Program Files 或受保护目录及其内容未通过上述校验时，返回码
 
 更新按以下顺序替换服务程序，SCM 的注册不变：
 
-1. 把新程序完整写入 `argus-service.new.exe`。
+1. 把新程序完整写入 `shadowsmanager-service.new.exe`。
 2. 停止服务。
-3. 把 `argus-service.exe` 硬链接为 `argus-service.old.exe`；该文件删不掉时，依次使用从 `.old-2.exe` 起的名称。
-4. 把新程序原子改名为 `argus-service.exe`。
+3. 把 `shadowsmanager-service.exe` 硬链接为 `shadowsmanager-service.old.exe`；该文件删不掉时，依次使用从 `.old-2.exe` 起的名称。
+4. 把新程序原子改名为 `shadowsmanager-service.exe`。
 5. 再停止一次服务，然后启动。
 
-新程序启动失败时，停止服务，把 `.old` 原子改回 `argus-service.exe`，并恢复原来的运行状态。服务程序已丢失时没有可退回的版本，保留新程序。
+新程序启动失败时，停止服务，把 `.old` 原子改回 `shadowsmanager-service.exe`，并恢复原来的运行状态。服务程序已丢失时没有可退回的版本，保留新程序。
 
 第 5 步的再次停止针对更新前因失败排定的重启：它无法取消，可能在第 2 步之后才运行，启动的是改名之前的程序。在 Windows 11 25H2 上实测，第 3 步建好硬链接后，正被映射的程序文件也能被改名覆盖（不建链接时返回拒绝访问 5）。旧进程继续运行它载入的程序，`QueryFullProcessImageNameW` 返回的仍是原路径，仅凭服务在运行无法区分新旧程序。本次流程此前没有启动服务，此时运行的只能是这个旧进程；停止它之后，无论由本流程还是 SCM 启动，都从新文件载入。
 
@@ -82,15 +82,16 @@ Program Files 或受保护目录及其内容未通过上述校验时，返回码
 
 因此启动遇到拒绝访问时每 2 秒重试一次，最多 30 秒，之后才按上文回滚。仍被拒绝时返回 `START_DENIED`，界面提示可能是安全软件拦截，并给出服务目录，供用户加入信任列表。
 
-注册仍指向 0.5 及更早版本的副本时，第一次更新把新程序写为 `argus-service.exe`，先把 SCM 路径切换到新程序，再停止并启动服务。更新前因失败排定的重启可能在停止前后任一时刻运行，并总是启动注册当时指向的程序。路径先切换，中途被启动的就是新程序，启动函数可把已在运行的服务当作本次启动的结果。若先停止再切换，被启动的会是旧副本，更新会报告成功而旧副本仍在运行。配置或启动失败时，先恢复旧路径，再停止服务并恢复原来的运行状态。
+注册仍指向 0.5 及更早版本的副本时，第一次更新把新程序写为 `shadowsmanager-service.exe`，先把 SCM 路径切换到新程序，再停止并启动服务。更新前因失败排定的重启可能在停止前后任一时刻运行，并总是启动注册当时指向的程序。路径先切换，中途被启动的就是新程序，启动函数可把已在运行的服务当作本次启动的结果。若先停止再切换，被启动的会是旧副本，更新会报告成功而旧副本仍在运行。配置或启动失败时，先恢复旧路径，再停止服务并恢复原来的运行状态。
 
 ### 注册的落盘与清理
 
 SCM 的改动立即进入注册表，注册表却延迟写入磁盘：断电或蓝屏后，磁盘上可能仍是改动之前的注册。删除任何服务程序之前，助手重新读取 SCM 当前引用的程序，并对 `HKLM\SYSTEM\CurrentControlSet\Services` 调用 `RegFlushKey`，把注册写入磁盘。写入失败时不删除文件。
 
-写入之后，目录中未被引用的服务程序一并清理，包括上一次未能删除的和中断的更新留下的：`argus-service.new.exe`、`argus-service.old.exe` 和旧版的 `argus-service-<进程号>-<时间>.exe`。
+写入之后，清理目录中未被引用的服务程序。清理上次未能删除的文件，以及中断更新留下的文件。
+这些文件包括 `shadowsmanager-service.new.exe`、`shadowsmanager-service.old.exe` 和旧版的 `shadowsmanager-service-<进程号>-<时间>.exe`。
 
-注册指向 `argus-service.exe` 时，`argus-service.exe` 只会被原子替换；任一时刻断电，磁盘上的注册引用的程序都存在。
+注册指向 `shadowsmanager-service.exe` 时，`shadowsmanager-service.exe` 只会被原子替换；任一时刻断电，磁盘上的注册引用的程序都存在。
 
 ### 卸载
 
@@ -133,19 +134,19 @@ SCM 仍能按名称打开服务、`HKLM\SYSTEM\CurrentControlSet\Services` 下�
 
 目录或授权记录的所有者、权限改变，或同名服务的配置不属于 Argus 时，状态查询返回不可用（`unavailable`）及错误原因，保留卸载入口。
 
-卸载依据 SCM 中的固定服务名、服务类型、账户及程序路径核对归属，恢复任务管理器后停止并删除服务，再通过独立清理路径删除已知文件。卸载钩子始终调用当前安装的 `argus.exe` 执行恢复检查。
+卸载依据 SCM 中的固定服务名、服务类型、账户及程序路径核对归属，恢复任务管理器后停止并删除服务，再通过独立清理路径删除已知文件。卸载钩子始终调用当前安装的 `shadowsmanager.exe` 执行恢复检查。
 
 安装、更新、修复、启动及服务连接继续执行所有者与 ACL 校验。撤销操作不修改系统目录权限，也不执行受损运行目录中的程序。
 
 ### 随 Argus 安装与卸载
 
-服务与 GUI 分开安装。安装程序的安装后钩子检测到服务的注册表项时，以 `argus.exe --argus-service-refresh` 在安装程序已有的管理员权限下更新服务。授权账户沿用服务目录中 `owner.sid` 记录的账户，失败不影响安装。
+服务与 GUI 分开安装。安装程序的安装后钩子检测到服务的注册表项时，以 `shadowsmanager.exe --shadowsmanager-service-refresh` 在安装程序已有的管理员权限下更新服务。授权账户沿用服务目录中 `owner.sid` 记录的账户，失败不影响安装。
 
 服务副本缺失而授权记录完好时，这次更新同时修复服务。授权记录缺失时，安装程序保持服务原状，因为无从得知应授权的账户；Argus 启动后读到 `broken` 状态，在右下角提示，并在设置页提供修复与卸载。
 
 这一步与设置页的**更新服务**走同一个助手。任务管理器替换处于启用状态时，先把替换所用的启动器、恢复程序和界面副本更新到新版本，再更新服务；IFEO 的值不变，替换保持开启，见[系统任务管理器替换](task-manager.md#更新和卸载)。更新失败时，GUI 首次启动检测到服务版本不一致，会询问是否更新服务。
 
-卸载 GUI 时，NSIS 卸载程序检测到服务的注册表项，就询问是否一并卸载。同意后，以 `argus.exe --argus-service-remove` 走与设置页相同的 UAC 助手，先恢复任务管理器；取消授权或失败时，由用户选择继续卸载 GUI 或停止。
+卸载 GUI 时，NSIS 卸载程序检测到服务的注册表项，就询问是否一并卸载。同意后，以 `shadowsmanager.exe --shadowsmanager-service-remove` 走与设置页相同的 UAC 助手，先恢复任务管理器；取消授权或失败时，由用户选择继续卸载 GUI 或停止。
 
 没有服务注册、而服务目录中仍有授权记录或服务程序时（例如安全软件删除了服务注册），卸载程序不询问，直接以同一助手删除这些文件，失败不阻止卸载。升级安装中先卸载再安装的就地卸载不触发这一步。
 
@@ -154,16 +155,16 @@ SCM 仍能按名称打开服务、`HKLM\SYSTEM\CurrentControlSet\Services` 下�
 以管理员或 SYSTEM 身份运行的 Argus 程序都在这一个目录里，文件名固定，便于安全软件按路径加入信任和辨认进程：
 
 ```text
-Program Files\Argus Privileged\
-├─ argus-service.exe            特权服务
+Program Files\ShadowsManager Privileged\
+├─ shadowsmanager-service.exe            特权服务
 ├─ owner.sid、install.lock
-├─ argus-taskmgr-launcher.exe   taskmgr.exe 的 IFEO Debugger 指向它
-├─ argus-taskmgr-recover.exe    独立恢复程序
-├─ argus-taskmgr-ui.exe         任务管理器替换打开的界面副本
-├─ argus-taskmgr-probe.exe      开启替换时的自检程序，自检结束即删除
+├─ shadowsmanager-taskmgr-launcher.exe   taskmgr.exe 的 IFEO Debugger 指向它
+├─ shadowsmanager-taskmgr-recover.exe    独立恢复程序
+├─ shadowsmanager-taskmgr-ui.exe         任务管理器替换打开的界面副本
+├─ shadowsmanager-taskmgr-probe.exe      开启替换时的自检程序，自检结束即删除
 ├─ taskmgr-recovery.json、taskmgr-recovery.txt 等替换的记录
 ├─ runtime\<应用标识>\<账户 SID>\   管理员运行
-│    argus-launcher.exe、argus-admin.exe、argus.ico、launch.json、grant.json
+│    shadowsmanager-launcher.exe、shadowsmanager-admin.exe、argus.ico、launch.json、grant.json
 └─ setup\                       PawnIO 安装暂存、安装锁与提权助手的失败报告
 ```
 
@@ -181,12 +182,12 @@ Program Files\Argus Privileged\
 
 0.5 及更早版本给每个副本生成名称：
 
-- `argus-service-<进程号>-<时间>.exe`
-- `argus-taskmgr-ui-<GUID>.exe`
-- `argus-admin-<GUID>.exe`
+- `shadowsmanager-service-<进程号>-<时间>.exe`
+- `shadowsmanager-taskmgr-ui-<GUID>.exe`
+- `shadowsmanager-admin-<GUID>.exe`
 - `ArgusTaskmgrProbe-<GUID>.exe`
 
-管理员运行与传感器安装另有 `Program Files\Argus Runtime` 和 `Program Files\Argus Sensor Setup` 两个目录。新版照常识别这些名称和目录，在安装后钩子或相应的设置操作中迁移：
+管理员运行与传感器安装另有 `Program Files\ShadowsManager Runtime` 和 `Program Files\Argus Sensor Setup` 两个目录。新版照常识别这些名称和目录，在安装后钩子或相应的设置操作中迁移：
 
 - **服务与替换副本**：在下一次更新服务时改为固定名。
 - **管理员运行目录**：在下一次维护或授权时移入 `runtime`。
@@ -195,7 +196,7 @@ Program Files\Argus Privileged\
 `taskmgr-recovery.json`、`grant.json` 与 `launch.json` 的字段不变，`image` 改写为固定名，旧名照常读取。这些记录不升版本号。
 
 > [!IMPORTANT]
-> 降级到 0.5 或更早的版本前，先在新版中关闭任务管理器替换与管理员运行。这些版本只接受带 GUID 的副本名，管理员运行的记录也只在 `Argus Runtime` 中读取，无法使用迁移后的记录。
+> 降级到 0.5 或更早的版本前，先在新版中关闭任务管理器替换与管理员运行。这些版本只接受带 GUID 的副本名，管理员运行的记录也只在 `ShadowsManager Runtime` 中读取，无法使用迁移后的记录。
 
 ## IPC 边界
 
@@ -445,7 +446,7 @@ ITE 目前只接入 IT8728F，使用同一个锁。服务以 ITE 的四字节序
 
 ## PawnIO 驱动的准备
 
-手动开启开关时，宿主先确认特权服务运行且已授权，再检查 PawnIO。需要安装或启动时，以 `--argus-sensor-driver-manage` 启动独立 UAC 助手；用户同意替换其他软件的注册后改用 `--argus-sensor-driver-replace`（见[替换其他软件的注册](#替换其他软件的注册)）。两种模式都不接受额外参数、安装路径、下载地址或自定义服务名。
+手动开启开关时，宿主先确认特权服务运行且已授权，再检查 PawnIO。需要安装或启动时，以 `--shadowsmanager-sensor-driver-manage` 启动独立 UAC 助手。用户同意替换其他软件的注册后改用 `--shadowsmanager-sensor-driver-replace`（见[替换其他软件的注册](#替换其他软件的注册)）。两种模式都不接受额外参数、安装路径、下载地址或自定义服务名。
 
 ### 安装包的下载与校验
 
@@ -564,7 +565,7 @@ Windows 默认的卸载项权限可包含 Terminal Server User 写权限。执�
 
 提权助手在 GUI 日志初始化前运行，失败详情写入受保护目录 `setup` 下受管理员权限保护的报告；受保护目录不存在时由助手创建。宿主以启动时取得的进程句柄核对 PID、创建时间和退出码，并检查目录与文件权限后读取；报告不可用时，同时保留助手退出码和报告读取错误。每份报告上限 256 KiB，最多保留最近 16 份。
 
-卸载 Argus 时，卸载钩子在其他助手之后运行 `argus.exe --argus-sensor-setup-remove`，按名称删除这些报告、安装锁和中断的安装留下的暂存目录，再删除空的 `setup` 与受保护目录。0.5 及更早版本的 `Program Files\Argus Sensor Setup` 按同样规则清理，安装后钩子 `--argus-admin-refresh` 和 PawnIO 安装助手也清理该目录。
+卸载时，卸载钩子在其他助手之后运行 `shadowsmanager.exe --shadowsmanager-sensor-setup-remove`。它按名称删除报告、安装锁和中断安装留下的暂存目录，再删除空的 `setup` 与受保护目录。0.5 及更早版本的 `Program Files\Argus Sensor Setup` 按同样规则清理。安装后钩子 `--shadowsmanager-admin-refresh` 和 PawnIO 安装助手也清理该目录。
 
 清理时未知文件保留；另一会话中的 PawnIO 安装仍持有安装锁时，不做改动；失败不阻止卸载。清理不创建安装锁，只打开锁文件本身，锁文件是重解析点或硬链接时同样不做改动。
 

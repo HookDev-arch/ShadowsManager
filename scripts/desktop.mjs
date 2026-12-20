@@ -23,7 +23,7 @@ function run(program, args, options = {}) {
   });
 }
 if (mode === "dev") {
-  const executable = resolve("target/debug/argus.exe");
+  const executable = resolve("target/debug/shadowsmanager.exe");
   const runs = resolve("target/native-dev/runs");
   mkdirSync(runs, { recursive: true });
   let application = null,
@@ -89,7 +89,7 @@ if (mode === "dev") {
       const name = `run-${Date.now()}`;
       const directory = resolve(runs, name);
       mkdirSync(directory, { recursive: true });
-      const image = resolve(directory, "argus.exe");
+      const image = resolve(directory, "shadowsmanager.exe");
       copyFileSync(executable, image);
       // The previous instance has exited; older copies are no longer used.
       pruneRuns(runs, name);

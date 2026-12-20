@@ -31,16 +31,16 @@ pub(crate) use follow::{
 pub use status::{Cause, Failure, Status, Step, status};
 pub(crate) use status::{image_version, older};
 
-pub const LAUNCHER: &str = "argus-taskmgr-launcher.exe";
-pub const RECOVER: &str = "argus-taskmgr-recover.exe";
+pub const LAUNCHER: &str = "shadowsmanager-taskmgr-launcher.exe";
+pub const RECOVER: &str = "shadowsmanager-taskmgr-recover.exe";
 /// The interface copy the replacement starts. Argus 0.5 and earlier gave each
 /// copy a name of its own (`legacy_image`), which a record may still name.
-pub const INTERFACE: &str = "argus-taskmgr-ui.exe";
-const INTERFACE_STEM: &str = "argus-taskmgr-ui";
+pub const INTERFACE: &str = "shadowsmanager-taskmgr-ui.exe";
+const INTERFACE_STEM: &str = "shadowsmanager-taskmgr-ui";
 const RECOVERY_TEXT: &str = "taskmgr-recovery.txt";
 /// Removal keeps the journal until the other recovery files are gone.
 pub(crate) const RECOVERY_FILES: [&str; 4] = [LAUNCHER, RECOVER, RECOVERY_TEXT, registry::JOURNAL];
-const MANAGE: &str = "--argus-taskmgr-manage";
+const MANAGE: &str = "--shadowsmanager-taskmgr-manage";
 pub type Assets = (&'static [u8], &'static [u8]);
 
 pub fn id() -> Result<String> {
@@ -58,10 +58,10 @@ fn valid_image(name: &str) -> bool {
     name.eq_ignore_ascii_case(INTERFACE) || legacy_image(name)
 }
 
-/// `argus-taskmgr-ui-<GUID>.exe`, as Argus 0.5 and earlier named its copies.
+/// `shadowsmanager-taskmgr-ui-<GUID>.exe`, as Argus 0.5 and earlier named its copies.
 fn legacy_image(name: &str) -> bool {
     name.to_ascii_lowercase()
-        .strip_prefix("argus-taskmgr-ui-")
+        .strip_prefix("shadowsmanager-taskmgr-ui-")
         .and_then(|s| s.strip_suffix(".exe"))
         .is_some_and(|s| s.len() == 36 && s.bytes().all(|b| b.is_ascii_hexdigit() || b == b'-'))
 }
@@ -74,7 +74,7 @@ pub fn is_interface_name(name: &str) -> bool {
 
 /// Whether `path` is one of the replacement's interface copies in this
 /// build's protected folder. An Argus opened by the replacement runs one, and
-/// the uninstaller's Restart Manager check knows only the installed argus.exe.
+/// the uninstaller's Restart Manager check knows only the installed shadowsmanager.exe.
 pub fn is_interface_copy(path: &Path) -> bool {
     let Ok(dir) = crate::layout::root() else {
         return false;
@@ -147,7 +147,7 @@ mod tests {
 
     #[test]
     fn a_conflict_is_described_for_the_window_and_classified_for_the_log() {
-        let ours = replacement(Path::new(r"C:\Program Files\Argus Privileged"));
+        let ours = replacement(Path::new(r"C:\Program Files\ShadowsManager Privileged"));
         let other = r"C:\Users\Someone Private\tools\procexp64.exe";
         let found = registry::Found {
             debugger: Some(Value::string(other)),
@@ -291,7 +291,8 @@ mod tests {
             .join("System32")
             .join("kernel32.dll");
         assert!(image_version(&system).is_some_and(|(major, ..)| major >= 6));
-        let missing = std::env::temp_dir().join(format!("argus-taskmgr-ui-{}.exe", id().unwrap()));
+        let missing =
+            std::env::temp_dir().join(format!("shadowsmanager-taskmgr-ui-{}.exe", id().unwrap()));
         assert_eq!(image_version(&missing), None);
         // Only a file named as a copy counts.
         assert_eq!(
@@ -309,18 +310,21 @@ mod tests {
 
     #[test]
     fn only_interface_copies_no_record_names_are_removed() {
-        let dir = std::env::temp_dir().join(format!("argus-taskmgr-{}", id().unwrap()));
+        let dir = std::env::temp_dir().join(format!("shadowsmanager-taskmgr-{}", id().unwrap()));
         fs::create_dir_all(&dir).unwrap();
-        let copy = || format!("argus-taskmgr-ui-{}.exe", id().unwrap());
+        let copy = || format!("shadowsmanager-taskmgr-ui-{}.exe", id().unwrap());
         let (old, kept, running) = (copy(), copy(), copy());
         let others = [
             LAUNCHER,
             RECOVER,
             registry::JOURNAL,
-            "argus-taskmgr-ui-x.exe",
-            "argus-taskmgr-ui.exe.tmp",
+            "shadowsmanager-taskmgr-ui-x.exe",
+            "shadowsmanager-taskmgr-ui.exe.tmp",
         ];
-        let replaced = ["argus-taskmgr-ui.old.exe", "argus-taskmgr-ui.old-2.exe"];
+        let replaced = [
+            "shadowsmanager-taskmgr-ui.old.exe",
+            "shadowsmanager-taskmgr-ui.old-2.exe",
+        ];
         for name in [&old, &kept, &running]
             .into_iter()
             .map(String::as_str)
@@ -355,7 +359,7 @@ mod tests {
         Journal {
             version: 1,
             owner: "S-1-5-21-1-2-3-1001".into(),
-            image: format!("argus-taskmgr-ui-{}.exe", id().unwrap()),
+            image: format!("shadowsmanager-taskmgr-ui-{}.exe", id().unwrap()),
             before: Observation::default(),
             replacement: Value::string("launcher.exe --task-manager"),
             phase,
@@ -365,12 +369,12 @@ mod tests {
     #[test]
     fn interface_copies_are_named_ones_in_the_protected_folder() {
         let dir = crate::layout::root().unwrap();
-        let legacy = format!("argus-taskmgr-ui-{}.exe", id().unwrap());
+        let legacy = format!("shadowsmanager-taskmgr-ui-{}.exe", id().unwrap());
         for copy in [
             INTERFACE,
             legacy.as_str(),
-            "argus-taskmgr-ui.old.exe",
-            "argus-taskmgr-ui.old-3.exe",
+            "shadowsmanager-taskmgr-ui.old.exe",
+            "shadowsmanager-taskmgr-ui.old-3.exe",
         ] {
             assert!(is_interface_copy(&dir.join(copy)), "{copy}");
             // Paths read back from Windows may differ in case.
@@ -388,13 +392,13 @@ mod tests {
         assert!(!is_interface_copy(&dir.join(LAUNCHER)));
         assert!(!is_interface_copy(&dir.join(probe::PROGRAM)));
         assert!(!is_interface_copy(
-            &dir.join("argus-taskmgr-ui-not-a-guid.exe")
+            &dir.join("shadowsmanager-taskmgr-ui-not-a-guid.exe")
         ));
-        assert!(!is_interface_copy(&dir.join("argus.exe")));
+        assert!(!is_interface_copy(&dir.join("shadowsmanager.exe")));
         // Only the fixed name and an earlier version's copy are what a
         // record may name; a replaced copy is not.
         assert!(valid_image(INTERFACE) && valid_image(&legacy));
-        assert!(!valid_image("argus-taskmgr-ui.old.exe"));
+        assert!(!valid_image("shadowsmanager-taskmgr-ui.old.exe"));
     }
 
     #[test]
@@ -717,7 +721,7 @@ mod tests {
         assert!(follow(&mut record, &mut disk, &mut j, b"ui 2", NEW).unwrap());
         assert_eq!(disk.read(INTERFACE), Some(b"ui 2".as_slice()));
         assert_eq!(
-            disk.read("argus-taskmgr-ui.old.exe"),
+            disk.read("shadowsmanager-taskmgr-ui.old.exe"),
             Some(b"ui 1".as_slice())
         );
     }
@@ -802,7 +806,7 @@ mod tests {
 
     #[test]
     fn helper_failures_reach_the_window_but_stale_or_foreign_files_do_not() {
-        let dir = std::env::temp_dir().join(format!("argus-taskmgr-{}", id().unwrap()));
+        let dir = std::env::temp_dir().join(format!("shadowsmanager-taskmgr-{}", id().unwrap()));
         fs::create_dir_all(&dir).unwrap();
         let path = dir.join(ERROR_FILE);
         let failure = make_failure(

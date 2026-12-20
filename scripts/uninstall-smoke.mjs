@@ -13,7 +13,7 @@ $directory = $env:ARGUS_SMOKE_DIRECTORY
 $key = $env:ARGUS_SMOKE_UNINSTALL_KEY
 $uninstaller = Join-Path $PSScriptRoot "uninstall.exe"
 $timeout = [int]$env:ARGUS_SMOKE_TIMEOUT_MS
-$files = @("argus.exe", "uninstall.exe") | ForEach-Object { Join-Path $directory $_ }
+$files = @("shadowsmanager.exe", "uninstall.exe") | ForEach-Object { Join-Path $directory $_ }
 if (-not (Test-Path -LiteralPath $key)) { throw "Uninstall entry missing before uninstall: $key" }
 foreach ($file in $files) {
   if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw "Installed file missing before uninstall: $file" }

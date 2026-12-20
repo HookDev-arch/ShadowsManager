@@ -7,7 +7,7 @@
 // fail by design.
 //
 // Values in braces are filled in by the runner: {argus} the development
-// build of argus.exe, {account} the current account, {secondVolume} a
+// build of shadowsmanager.exe, {account} the current account, {secondVolume} a
 // writable folder on another volume than %TEMP%.
 export const GROUPS = [
   {

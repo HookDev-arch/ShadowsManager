@@ -45,7 +45,7 @@ pub fn name(identifier: &str) -> Result<String> {
     let sid = security::current_sid()?;
     let session = session(std::process::id())?;
     Ok(format!(
-        r"\\.\pipe\Argus.Automation.{identifier}.{session}.{sid}"
+        r"\\.\pipe\ShadowsManager.Automation.{identifier}.{session}.{sid}"
     ))
 }
 
@@ -293,7 +293,7 @@ mod tests {
 
     fn test_name(tag: &str) -> String {
         format!(
-            r"\\.\pipe\Argus.Automation.Test.{tag}.{}",
+            r"\\.\pipe\ShadowsManager.Automation.Test.{tag}.{}",
             std::process::id()
         )
     }
@@ -369,8 +369,12 @@ mod tests {
 
     #[test]
     fn the_name_tells_session_and_user_apart() {
-        let name = name("dev.argus.taskmanager.test").unwrap();
-        assert!(name.starts_with(r"\\.\pipe\Argus.Automation.dev.argus.taskmanager.test."));
+        let name = name("dev.hookdev.shadowsmanager.test").unwrap();
+        assert!(
+            name.starts_with(
+                r"\\.\pipe\ShadowsManager.Automation.dev.hookdev.shadowsmanager.test."
+            )
+        );
         assert!(name.ends_with(&security::current_sid().unwrap()));
     }
 }

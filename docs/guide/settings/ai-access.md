@@ -12,7 +12,7 @@ AI 客户端只能读取数据，不能结束进程、更改服务、启动项�
 
 ## 在 AI 客户端中添加 Argus
 
-AI 客户端以 stdio 方式启动 `argus.exe --mcp`。该进程不显示窗口，不请求管理员权限，经标准输入输出与客户端通信，再向正在运行的 Argus 查询。查询期间 Argus 须保持运行，可在托盘中常驻。
+AI 客户端以 stdio 方式启动 `shadowsmanager.exe --mcp`。该进程不显示窗口，不请求管理员权限，经标准输入输出与客户端通信，再向正在运行的 Argus 查询。查询期间 Argus 须保持运行，可在托盘中常驻。
 
 可执行命令或编辑文件的 AI 客户端（例如编程助手）可自行完成配置：
 
@@ -32,7 +32,7 @@ AI 客户端以 stdio 方式启动 `argus.exe --mcp`。该进程不显示窗口�
 {
   "mcpServers": {
     "argus": {
-      "command": "C:\\Program Files\\Argus\\argus.exe",
+      "command": "C:\\Program Files\\Argus\\shadowsmanager.exe",
       "args": ["--mcp"]
     }
   }
@@ -76,7 +76,7 @@ Argus 以管理员身份运行时，回答包含 Argus 以该身份读取到的�
 
 ## 无法查询时的提示
 
-`argus.exe --mcp` 无法从 Argus 取得回答时，以英文告诉 AI 客户端原因：
+`shadowsmanager.exe --mcp` 无法从 Argus 取得回答时，以英文告诉 AI 客户端原因：
 
 | 提示 | 原因 | 处理 |
 | --- | --- | --- |
@@ -84,7 +84,7 @@ Argus 以管理员身份运行时，回答包含 Argus 以该身份读取到的�
 | `AI access is turned off in Argus.` | **允许 AI 客户端访问**已关闭 | 在设置页开启 |
 | `Argus is busy answering another request.` | 正在回答其他客户端的查询 | 稍后重试 |
 | `Argus did not answer: it answers only programs of the same Windows user that are not sandboxed.` | AI 客户端以其他 Windows 用户身份运行，或运行在沙盒、低完整性级别中 | 以运行 Argus 的用户身份在沙盒外启动 AI 客户端 |
-| `Argus answered in a form this program cannot read.` | 更新后，正在运行的 Argus 与 `argus.exe` 的版本不同 | 重新启动 Argus |
+| `Argus answered in a form this program cannot read.` | 更新后，正在运行的 Argus 与 `shadowsmanager.exe` 的版本不同 | 重新启动 Argus |
 | `Argus has not taken its first sample yet.` | Argus 刚刚启动 | 稍后重试 |
 
-更新 Argus 期间，安装程序替换 `argus.exe` 前会结束正在运行的桥接进程。AI 客户端随即重新启动的桥接进程向标准错误写入 `argus --mcp: Argus is being updated; connect again once the update is done` 后立即退出，不占用正在替换的程序文件。更新完成后，AI 客户端重新连接即可。
+更新 Argus 期间，安装程序替换 `shadowsmanager.exe` 前会结束正在运行的桥接进程。AI 客户端随即重新启动的桥接进程向标准错误写入 `argus --mcp: Argus is being updated; connect again once the update is done` 后立即退出，不占用正在替换的程序文件。更新完成后，AI 客户端重新连接即可。

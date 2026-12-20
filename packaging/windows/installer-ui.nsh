@@ -631,7 +631,7 @@ Function ArgusDetect
     ${If} $ArgusOldVersion == ""
       StrCpy $ArgusCompare 1
     ${Else}
-      ExecWait '"$PLUGINSDIR\argus-version.exe" --argus-compare-version "$ArgusOldVersion"' $ArgusCompare
+      ExecWait '"$PLUGINSDIR\shadowsmanager-version.exe" --shadowsmanager-compare-version "$ArgusOldVersion"' $ArgusCompare
       ${If} $ArgusCompare = 2
         StrCpy $ArgusCompare -1
       ${EndIf}
@@ -778,7 +778,7 @@ Function ArgusPageMainLeave
   ; at the selected location, the helper says why and asks; 1223 stays here
   ; to change the location. A helper that does not run holds nothing up.
   ${If} $ArgusCompare = 2
-    ExecWait '"$PLUGINSDIR\argus-version.exe" --argus-installer-folder "$INSTDIR" $HWNDPARENT $LANGUAGE' $0
+    ExecWait '"$PLUGINSDIR\shadowsmanager-version.exe" --shadowsmanager-installer-folder "$INSTDIR" $HWNDPARENT $LANGUAGE' $0
     ${IfThen} $0 = 1223 ${|} Abort ${|}
   ${EndIf}
 FunctionEnd

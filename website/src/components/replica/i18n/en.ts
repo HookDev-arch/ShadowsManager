@@ -929,7 +929,7 @@ export const exact: Record<string, string> = {
   "本地安全机构进程": "Local Security Authority Process",
   "桌面窗口管理器": "Desktop Window Manager",
   "Windows 输入体验": "Windows Input Experience",
-  "Argus 特权服务": "Argus Privileged Service",
+  "Argus 特权服务": "ShadowsManager Privileged Service",
   "为授权的本机账户提供 Argus 进程和服务管理操作。": "Provides Argus process and service management operations to an authorized local account.",
   "后台处理程序子系统应用": "Spooler SubSystem App",
   "搜索": "Search",

@@ -430,7 +430,7 @@ fn client_names_strip_controls_fold_whitespace_and_bound_unicode() {
     let mut snapshot = Snapshot {
         processes: vec![
             row(100, 4, "Contoso.exe", 0., 0),
-            row(101, 100, "argus.exe", 0., 0),
+            row(101, 100, "shadowsmanager.exe", 0., 0),
         ],
         ..Default::default()
     };
@@ -459,10 +459,10 @@ fn the_client_is_the_bridges_parent_past_shells() {
         row(4, 0, "System", 0., 0),
         client,
         row(310, 300, "cmd.exe", 0., 0),
-        row(320, 310, "argus.exe", 0., 0),
-        row(330, 300, "argus.exe", 0., 0),
+        row(320, 310, "shadowsmanager.exe", 0., 0),
+        row(330, 300, "shadowsmanager.exe", 0., 0),
         row(340, 4, "editor.exe", 0., 0),
-        row(350, 340, "argus.exe", 0., 0),
+        row(350, 340, "shadowsmanager.exe", 0., 0),
     ];
     assert_eq!(client_of(&snapshot, 320).as_deref(), Some("Claude"));
     assert_eq!(client_of(&snapshot, 330).as_deref(), Some("Claude"));
@@ -471,7 +471,9 @@ fn the_client_is_the_bridges_parent_past_shells() {
     // Not sampled yet.
     assert_eq!(client_of(&snapshot, 999), None);
     // A parent ID reused by a later process is not the parent.
-    snapshot.processes.push(row(361, 370, "argus.exe", 0., 0));
+    snapshot
+        .processes
+        .push(row(361, 370, "shadowsmanager.exe", 0., 0));
     snapshot.processes.push(row(370, 4, "late.exe", 0., 0));
     assert_eq!(client_of(&snapshot, 361), None);
 }

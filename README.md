@@ -1,14 +1,16 @@
+**ShadowsManager** — диспетчер задач для Windows на основе [Argus](https://github.com/Ray-lea/Argus). [Русское описание, установка и сборка](readme/README.ru.md) · [Выпуски](https://github.com/HookDev-arch/ShadowsManager/releases) · [Сообщить об ошибке](https://github.com/HookDev-arch/ShadowsManager/issues).
+
 <div align="center">
 
-<img src="resources/logo.svg" width="112" height="112" alt="Argus 标志">
+<img src="resources/logo.svg" width="112" height="112" alt="ShadowsManager 标志">
 
-# Argus
+# ShadowsManager
 
 **快速、现代、信息丰富的 Windows 任务管理器**
 
 <!-- languages:start · node scripts/lang-bar.mjs -->
 <p align="center">
-  <a href="#argus"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/zh-CN-active-dark.svg"><img src="docs/images/languages/zh-CN-active-light.svg" alt="简体中文" height="32"></picture></a>
+  <a href="#shadowsmanager"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/zh-CN-active-dark.svg"><img src="docs/images/languages/zh-CN-active-light.svg" alt="简体中文" height="32"></picture></a>
   <a href="readme/README.zh-TW.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/zh-TW-inactive-dark.svg"><img src="docs/images/languages/zh-TW-inactive-light.svg" alt="繁體中文" height="32"></picture></a>
   <a href="readme/README.en.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/en-inactive-dark.svg"><img src="docs/images/languages/en-inactive-light.svg" alt="English" height="32"></picture></a>
   <a href="readme/README.es.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/es-inactive-dark.svg"><img src="docs/images/languages/es-inactive-light.svg" alt="Español" height="32"></picture></a>
@@ -25,24 +27,12 @@
 </p>
 <!-- languages:end -->
 
-<a href="https://argustask.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/website/zh-CN-dark.svg"><img src="docs/images/website/zh-CN-light.svg" alt="官网与在线体验"></picture></a>
+<a href="https://github.com/HookDev-arch/ShadowsManager"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/website/zh-CN-dark.svg"><img src="docs/images/website/zh-CN-light.svg" alt="官网与在线体验"></picture></a>
 
-[![最新版本](https://img.shields.io/github/v/release/Ray-lea/Argus?include_prereleases&sort=semver&label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=2f80ed)](https://github.com/Ray-lea/Argus/releases)
-[![下载量](https://img.shields.io/github/downloads/Ray-lea/Argus/total?label=%E4%B8%8B%E8%BD%BD%E9%87%8F&color=2ea44f)](https://github.com/Ray-lea/Argus/releases)
+[![最新版本](https://img.shields.io/github/v/release/HookDev-arch/ShadowsManager?include_prereleases&sort=semver&label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=2f80ed)](https://github.com/HookDev-arch/ShadowsManager/releases)
+[![下载量](https://img.shields.io/github/downloads/HookDev-arch/ShadowsManager/total?label=%E4%B8%8B%E8%BD%BD%E9%87%8F&color=2ea44f)](https://github.com/HookDev-arch/ShadowsManager/releases)
 [![平台](https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Windows%2010%20%2F%2011%20(x64%20%C2%B7%20ARM64)-0078D4)](#-系统要求)
 [![许可证](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-AGPL--3.0--or--later-A42E2B?logo=gnu&logoColor=white)](LICENSE)
-
-<a href="https://trendshift.io/repositories/310031?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-310031" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/310031/daily" alt="Ray-lea/Argus | Trendshift" width="250" height="55"/></a>
-<a href="https://trendshift.io/repositories/310031?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-310031" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/310031/daily?language=Rust" alt="Ray-lea/Argus | Trendshift Rust" width="250" height="55"/></a>
-<a href="https://upstar.dev/r/Ray-lea/Argus"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/Ray-lea/Argus/day/windows-dark.svg"><img alt="Upstar: #1 Riser Of The Day in Windows, December 6, 2026" src="https://upstar.dev/badge/Ray-lea/Argus/day/windows.svg" width="250" height="55"></picture></a>
-
-<!-- sponsors:start · node scripts/sponsors.mjs -->
-<p align="center">
-  <b>赞助商</b> · <a href="mailto:contact@argustask.com">成为赞助商</a>
-  <br>
-  <a href="https://zhenapi.ai/p/argus" target="_blank" rel="sponsored noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/sponsors/zhenapi-zh-dark.svg"><img src="docs/images/sponsors/zhenapi-zh-light.svg" width="332" height="84" alt="真 API · ZhenAPI — 官方满血大模型 API，透明计费永不过期"></picture></a>
-</p>
-<!-- sponsors:end -->
 
 [特性](#-特性) · [对比](#-与系统任务管理器对比) · [下载](#-下载) · [文档](#-文档) · [交流与反馈](#-交流与反馈)
 
@@ -50,16 +40,19 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/screenshot-dark.png">
-  <img src="docs/images/screenshot-light.png" alt="Argus 进程页，按名称升序排列的应用及其资源占用。上方曲线展示最近一分钟的 CPU、内存、磁盘、网络与 GPU 负载。">
+  <img src="docs/images/screenshot-light.png" alt="ShadowsManager 进程页，按名称升序排列的应用及其资源占用。上方曲线展示最近一分钟的 CPU、内存、磁盘、网络与 GPU 负载。">
 </picture>
 
 <br>
 
-Argus 采用 Rust 直接调用 Windows 原生接口，基于 GPUI Kit 原生组件构建界面，图表曲线随屏幕刷新率连续流动。项目名称取自希腊神话中的百眼巨人阿尔戈斯（Argus Panoptes）。
+ShadowsManager 采用 Rust 直接调用 Windows 原生接口，基于 GPUI Kit 原生组件构建界面，图表曲线随屏幕刷新率连续流动。项目名称取自希腊神话中的百眼巨人阿尔戈斯（ShadowsManager Panoptes）。
+
+<!-- sponsors:start · node scripts/sponsors.mjs -->
+<!-- sponsors:end -->
 
 ## ⚡ 与系统任务管理器对比
 
-| | Argus | 系统任务管理器 |
+| | ShadowsManager | 系统任务管理器 |
 | --- | --- | --- |
 | 页面切换与排序 | 28–52 ms | 127–871 ms |
 | 冷启动 | 739 ms | 2970 ms |
@@ -67,7 +60,7 @@ Argus 采用 Rust 直接调用 Windows 原生接口，基于 GPUI Kit 原生组�
 | 硬件读数 | CPU 温度（需开启内核传感器）与功耗、磁盘健康与 SMART 属性 | 不显示 CPU 温度与磁盘健康 |
 | 排查 | 文件占用、端口与连接、资源泄漏提示 | 无；连接与文件句柄需借助资源监视器 |
 
-表中耗时为空闲电脑上从单击（冷启动从启动程序）到窗口完整显示目标画面的中位数。电脑繁忙时差距更大：系统任务管理器排序要等 2.5 秒，Argus 仍在 100 ms 以内。完整对比与测量条件见[与系统任务管理器对比](docs/start/comparison.md)。
+表中耗时为空闲电脑上从单击（冷启动从启动程序）到窗口完整显示目标画面的中位数。电脑繁忙时差距更大：系统任务管理器排序要等 2.5 秒，ShadowsManager 仍在 100 ms 以内。完整对比与测量条件见[与系统任务管理器对比](docs/start/comparison.md)。
 
 ## ✨ 特性
 
@@ -85,7 +78,7 @@ Argus 采用 Rust 直接调用 Windows 原生接口，基于 GPUI Kit 原生组�
 <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/features/ports-zh-CN-dark.svg"><img src="docs/images/features/ports-zh-CN-light.svg" width="390" alt="在连接页搜索 8080，找到监听该端口与连接该端口的进程，并断开连接"></picture><br><b>连接与端口</b>：按端口查找连接及所属进程，可直接断开</td>
 </tr>
 <tr>
-<td colspan="2" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/features/ai-zh-CN-dark.svg"><img src="docs/images/features/ai-zh-CN-light.svg" width="806" alt="AI 客户端询问昨天下午电脑为何变卡，经 MCP 调用 Argus 的两个工具后作答；旁边的 Argus 历史页标出 15:05–15:20，并列出这段时间最忙的进程"></picture><br><b>AI 访问</b>：本机的 AI 客户端可通过 MCP 只读查询进程、性能、历史记录、服务与启动项，默认关闭（<a href="docs/guide/settings/ai-access.md">使用说明</a>）</td>
+<td colspan="2" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/features/ai-zh-CN-dark.svg"><img src="docs/images/features/ai-zh-CN-light.svg" width="806" alt="AI 客户端询问昨天下午电脑为何变卡，经 MCP 调用 ShadowsManager 的两个工具后作答；旁边的 ShadowsManager 历史页标出 15:05–15:20，并列出这段时间最忙的进程"></picture><br><b>AI 访问</b>：本机的 AI 客户端可通过 MCP 只读查询进程、性能、历史记录、服务与启动项，默认关闭（<a href="docs/guide/settings/ai-access.md">使用说明</a>）</td>
 </tr>
 </table>
 
@@ -104,11 +97,9 @@ Argus 采用 Rust 直接调用 Windows 原生接口，基于 GPUI Kit 原生组�
 </tr>
 </table>
 
-<sub>以上为示意动画，可在 [官方网站](https://argustask.com/) 直接交互体验。</sub>
-
 ## 📦 下载
 
-可在 [GitHub Releases](https://github.com/Ray-lea/Argus/releases/latest) 或[官网下载页](https://argustask.com/download/)获取最新版本。
+可在 [GitHub Releases](https://github.com/HookDev-arch/ShadowsManager/releases/latest) 获取最新版本。
 
 安装版与免安装版的区别、下载校验与更新方法见[安装与更新](docs/start/install.md)。
 
@@ -135,11 +126,11 @@ Argus 采用 Rust 直接调用 Windows 原生接口，基于 GPUI Kit 原生组�
 
 ## 📚 文档
 
-除仓库内文档外，亦可浏览[在线文档](https://argustask.com/docs/)（含稳定版与开发版）。
+项目文档位于本仓库的 [`docs/`](docs/) 目录。
 
 | 文档 | 内容概览 |
 | --- | --- |
-| [入门](docs/start/quick-start.md) | 快速入门、Argus 简介、安装与更新、与系统任务管理器的对比 |
+| [入门](docs/start/quick-start.md) | 快速入门、ShadowsManager 简介、安装与更新、与系统任务管理器的对比 |
 | [使用指南](docs/guide/README.md) | 界面与操作、后台常驻与快捷键、设置说明、硬件数据的来源与限制 |
 | [开发指南](docs/development/README.md) | 开发环境与命令、构建与缓存机制、性能基线与测量方法 |
 | [架构](docs/architecture/README.md) | 系统分层与数据流、技术栈选型、各模块职责 |
@@ -149,9 +140,7 @@ Argus 采用 Rust 直接调用 Windows 原生接口，基于 GPUI Kit 原生组�
 
 ## 💬 交流与反馈
 
-[![GitHub 讨论区](https://img.shields.io/badge/GitHub-%E8%AE%A8%E8%AE%BA%E5%8C%BA-181717?logo=github&logoColor=white)](https://github.com/Ray-lea/Argus/discussions) [![官方 Discord 服务器](https://img.shields.io/badge/Discord-Argus-5865F2?logo=discord&logoColor=white)](https://discord.gg/DUJzvrTNDq) [![QQ 群 453803497](https://img.shields.io/badge/QQ%20%E7%BE%A4-453803497-12B7F5?logo=qq&logoColor=white)](https://qm.qq.com/q/97YqJAQRNK) [![Telegram 频道 @argustask](https://img.shields.io/badge/Telegram-%40argustask-26A5E4?logo=telegram&logoColor=white)](https://t.me/argustask)
-
-使用问题可在 [GitHub 讨论区](https://github.com/Ray-lea/Argus/discussions/categories/q-a)提问。也欢迎加入[官方 Discord 服务器](https://discord.gg/DUJzvrTNDq)或 QQ 群反馈问题、提出建议与交流使用心得，或加入 Telegram 频道获取版本更新与项目动态。这三个入口也可在应用内“关于”页（加入服务器、加入 QQ 群、加入频道）打开。
+问题和建议请到 [GitHub Discussions](https://github.com/HookDev-arch/ShadowsManager/discussions) 或 [Issues](https://github.com/HookDev-arch/ShadowsManager/issues) 提交。
 
 ## 🔧 从源码构建
 
@@ -165,7 +154,7 @@ Argus 采用 Rust 直接调用 Windows 原生接口，基于 GPUI Kit 原生组�
 
 ```powershell
 .\start.bat           # 开发模式：Rust 与资源文件修改后自动编译并重启，编译失败时保留当前实例
-.\start.bat build     # 发布构建：生成 target\release\argus.exe
+.\start.bat build     # 发布构建：生成 target\release\shadowsmanager.exe
 ```
 
 代码检查、打包安装程序与清理缓存等更多命令，请参阅[开发指南](docs/development/README.md)。
@@ -185,7 +174,7 @@ Argus 采用 Rust 直接调用 Windows 原生接口，基于 GPUI Kit 原生组�
 
 ## 🔐 代码签名策略（Code signing policy）
 
-当前已接入代码签名验证工作流，正式发布仍使用未签署 Windows Authenticode 的文件。正式签名启用后，签名范围为本仓库源码经 GitHub Actions 构建的 Argus 主程序（含运行期复制生成的特权服务与管理员运行副本）、任务管理器辅助程序、卸载程序与安装程序；随附的第三方程序保留其原有签名。
+当前已接入代码签名验证工作流，正式发布仍使用未签署 Windows Authenticode 的文件。正式签名启用后，签名范围为本仓库源码经 GitHub Actions 构建的 ShadowsManager 主程序（含运行期复制生成的特权服务与管理员运行副本）、任务管理器辅助程序、卸载程序与安装程序；随附的第三方程序保留其原有签名。
 
 - **代码提交与审查（Committers and reviewers）**：[@Ray-lea](https://github.com/Ray-lea)，负责维护代码及审查外部贡献。
 - **签名与发布（Release signing）**：[@Ray-lea](https://github.com/Ray-lea)，负责正式版本的构建签名与发布管理。
@@ -195,7 +184,7 @@ Argus 采用 Rust 直接调用 Windows 原生接口，基于 GPUI Kit 原生组�
 
 ## 🙏 致谢
 
-Argus 构建于以下开源项目之上，谨致谢忱：
+ShadowsManager 构建于以下开源项目之上，谨致谢忱：
 
 | 项目 | 用途 |
 | --- | --- |
@@ -219,31 +208,13 @@ Argus 构建于以下开源项目之上，谨致谢忱：
 
 ## ⭐ Star 趋势与认可
 
-如果 Argus 对日常使用有所帮助，欢迎在 GitHub 上点亮 Star。这是对项目最直接的支持，也能让更多人发现它。
-
-<a href="https://www.star-history.com/#Ray-lea/Argus&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Ray-lea/Argus&type=Date&theme=dark">
-    <img src="https://api.star-history.com/svg?repos=Ray-lea/Argus&type=Date" alt="Argus 的 Star 数量变化">
-  </picture>
-</a>
-
-入选 [GPUI Kit 官方精选应用](https://gpui-kit.com/zh-CN/apps/)，并收录于阮一峰[《科技爱好者周刊》第 422 期](https://www.ruanyifeng.com/blog/2026/12/weekly-issue-422.html)。
-
-<a href="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors?repo_id=1415551131&limit=30" target="_blank" style="display: block" align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors/thumbnail.png?repo_id=1415551131&limit=30&image_size=auto&color_scheme=dark" width="655" height="auto">
-    <img alt="Active Contributors of Ray-lea/Argus - Last 28 days" src="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors/thumbnail.png?repo_id=1415551131&limit=30&image_size=auto&color_scheme=light" width="655" height="auto">
-  </picture>
-</a>
-
-<!-- Made with [OSS Insight](https://ossinsight.io/) -->
+如果 ShadowsManager 对日常使用有所帮助，欢迎在 GitHub 上点亮 Star。这是对项目最直接的支持，也能让更多人发现它。
 
 ## 📄 许可证
 
-Argus 是自由软件，依据 [GNU Affero General Public License](LICENSE) 第 3 版或任何更高版本（`AGPL-3.0-or-later`）发布。
+ShadowsManager 是自由软件，依据 [GNU Affero General Public License](LICENSE) 第 3 版或任何更高版本（`AGPL-3.0-or-later`）发布。
 
 <div align="center">
 <br>
-<sub>Argus · Windows 任务管理器 · © 2026 Argus contributors</sub>
+<sub>ShadowsManager · Windows 任务管理器 · © 2026 ShadowsManager contributors</sub>
 </div>

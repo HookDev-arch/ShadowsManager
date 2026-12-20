@@ -88,14 +88,14 @@ mod tests {
         // between the version that holds it and the one that checks it.
         assert_eq!(fnv1a(""), 0xcbf2_9ce4_8422_2325);
         assert_eq!(fnv1a("a"), 0xaf63_dc4c_8601_ec8c);
-        let installed = mutex_name(Path::new("Z:\\Missing\\Argus\\argus.exe"));
+        let installed = mutex_name(Path::new("Z:\\Missing\\Argus\\shadowsmanager.exe"));
         assert_eq!(
             installed,
             mutex_name(Path::new("z:\\missing\\ARGUS\\Argus.exe"))
         );
         assert_ne!(
             installed,
-            mutex_name(Path::new("Z:\\Missing\\Portable\\argus.exe"))
+            mutex_name(Path::new("Z:\\Missing\\Portable\\shadowsmanager.exe"))
         );
         assert!(installed.starts_with("Local\\") && !installed[6..].contains('\\'));
     }

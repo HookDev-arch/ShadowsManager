@@ -1,7 +1,7 @@
 // argus-links: relative links and images lead to files that exist, with the
 // same case (GitHub is case-sensitive), and their #anchors are on the target
 // page, made as GitHub makes them. Pages in docs/ link to the repository's
-// files by relative path, not by https://github.com/Ray-lea/Argus/blob/…
+// files by relative path, not by https://github.com/HookDev-arch/ShadowsManager/blob/…
 // (docs/development/docs-style.md#链接与图片). Fragments of the page itself
 // are MD051's. Link text is not one of `prohibited_texts` (这里, 此处…):
 // MD059 cannot take Chinese ones, its normalization drops every character
@@ -12,7 +12,7 @@ import { matchesAny, repoPath } from "../paths.mjs";
 import { checkTarget, describe, resolveLink } from "../targets.mjs";
 import { applies, isComment, ofType, rootOf, settings, textOf, walk } from "../tokens.mjs";
 
-const ABSOLUTE = /^https?:\/\/github\.com\/Ray-lea\/Argus\/(?:blob|tree)\//i;
+const ABSOLUTE = /^https?:\/\/github\.com\/HookDev-arch\/ShadowsManager\/(?:blob|tree)\//i;
 const ATTRIBUTE = /\b(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi;
 
 /** Link destinations of a page: { value, line } for links, images, definitions and HTML href/src. */

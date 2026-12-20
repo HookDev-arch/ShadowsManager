@@ -164,7 +164,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run download "$GITHUB_RUN_ID" -n "Argus-x64-$GITHUB_SHA" -D new
+          gh run download "$GITHUB_RUN_ID" -n "ShadowsManager-x64-$GITHUB_SHA" -D new
           gh release download --repo "$GITHUB_REPOSITORY" --pattern '*_x64-setup.exe' -D old
           ls new old
       - name: Install the release, then tonight's over it
@@ -206,14 +206,14 @@ jobs:
         # PowerShell, not bash: Git Bash rewrites /S and /D=... into paths.
         run: |
           $ErrorActionPreference = "Stop"
-          gh run download $env:GITHUB_RUN_ID -n "Argus-x64-$env:GITHUB_SHA" -D new
+          gh run download $env:GITHUB_RUN_ID -n "ShadowsManager-x64-$env:GITHUB_SHA" -D new
           $setup = (Get-ChildItem new/*_x64-setup.exe | Select-Object -First 1).FullName
           $dir = Join-Path $env:RUNNER_TEMP "argus"
           $p = Start-Process $setup -ArgumentList "/S", "/D=$dir" -WindowStyle Hidden -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "安装程序退出码 $($p.ExitCode)" }
-          "ARGUS_EXE=$(Join-Path $dir 'argus.exe')" >> $env:GITHUB_ENV
+          "SHADOWSMANAGER_EXE=$(Join-Path $dir 'shadowsmanager.exe')" >> $env:GITHUB_ENV
       - name: Install, update, repair and remove the service; replace and restore Task Manager
-        run: node scripts/privileged-smoke.mjs $env:ARGUS_EXE --output target/nightly/privileged
+        run: node scripts/privileged-smoke.mjs $env:SHADOWSMANAGER_EXE --output target/nightly/privileged
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
@@ -332,7 +332,7 @@ jobs:
           shared-key: nightly-ui-${{ matrix.runner }}
       - name: Build the development program and the window probe
         run: |
-          cargo build --locked -p argus --bin argus
+          cargo build --locked -p argus --bin shadowsmanager
           cargo build --locked --release -p argus-window-probe --features capture
       - name: Smoke check
         run: node scripts/ui-smoke.mjs nightly-smoke --dev
@@ -356,7 +356,7 @@ jobs:
           name: nightly-ui-${{ matrix.runner }}
           path: |
             target/native-validation
-            !target/native-validation/**/argus.exe
+            !target/native-validation/**/shadowsmanager.exe
           if-no-files-found: ignore
           retention-days: 7
 

@@ -528,7 +528,7 @@
   "Build from source": "Compiler depuis les sources",
   "Needs the Visual Studio C++ Build Tools, stable MSVC Rust, Node.js and pnpm.": "Nécessite Visual Studio C++ Build Tools, Rust stable avec MSVC, Node.js et pnpm.",
   "Development guide (Chinese)": "Guide de développement (chinois simplifié)",
-  "# Writes target\\release\\argus.exe": "# Génère target\\release\\argus.exe",
+  "# Writes target\\release\\shadowsmanager.exe": "# Génère target\\release\\shadowsmanager.exe",
   "Feedback and support": "Retours et assistance",
   "Replay at measured speed": "Rejouer aux temps mesurés",
   "Flows continuously": "Défile en continu",
@@ -613,5 +613,7 @@
   "Turned off, AI clients can no longer connect": "Désactivé, les clients IA ne peuvent plus se connecter",
   "Sponsors": "Sponsors",
   "Become a sponsor": "Devenir sponsor",
-  "All {count} sponsors": "Les {count} sponsors"
+  "All {count} sponsors": "Les {count} sponsors",
+  "Automatic checks are on by default: about 1 minute after launch, then daily, with a retry after about 6 hours on failure. ShadowsManager retrieves manifests and installers from its GitHub Releases page. Automatic download can try GitHub, configured proxies, and built-in GitHub proxies. Services receiving requests can see the IP address, request time, resource URL, and {code0} User-Agent.": "La recherche automatique est activée par défaut : environ une minute après le démarrage, puis chaque jour, avec un nouvel essai après environ six heures en cas d’échec. ShadowsManager récupère les manifestes et programmes d’installation sur ses GitHub Releases. Le téléchargement automatique peut utiliser GitHub et les proxys configurés ou intégrés. Les services contactés peuvent voir l’adresse IP, l’heure, l’URL de la ressource et l’agent utilisateur {code0}.",
+  "Turn off automatic checks in Settings → Updates to make subsequent checks manual; existing downloads may continue. You can choose GitHub only or set a proxy. Portable copies open the browser for downloads.": "Désactivez la recherche automatique dans Paramètres → Mises à jour pour effectuer les vérifications suivantes manuellement ; les téléchargements en cours peuvent continuer. Vous pouvez utiliser uniquement GitHub ou définir un proxy. La version portable ouvre le navigateur pour télécharger."
 }

@@ -528,7 +528,7 @@
   "Build from source": "Собрать из исходного кода",
   "Needs the Visual Studio C++ Build Tools, stable MSVC Rust, Node.js and pnpm.": "Нужны Visual Studio C++ Build Tools, стабильный Rust MSVC, Node.js и pnpm.",
   "Development guide (Chinese)": "Руководство разработчика (упрощённый китайский)",
-  "# Writes target\\release\\argus.exe": "# Создаёт target\\release\\argus.exe",
+  "# Writes target\\release\\shadowsmanager.exe": "# Создаёт target\\release\\shadowsmanager.exe",
   "Feedback and support": "Обратная связь и поддержка",
   "Replay at measured speed": "Повторить с измеренной скоростью",
   "Flows continuously": "Движется плавно",
@@ -613,5 +613,7 @@
   "Turned off, AI clients can no longer connect": "После выключения ИИ-клиенты больше не смогут подключиться",
   "Sponsors": "Спонсоры",
   "Become a sponsor": "Стать спонсором",
-  "All {count} sponsors": "Все {count}"
+  "All {count} sponsors": "Все {count}",
+  "Automatic checks are on by default: about 1 minute after launch, then daily, with a retry after about 6 hours on failure. ShadowsManager retrieves manifests and installers from its GitHub Releases page. Automatic download can try GitHub, configured proxies, and built-in GitHub proxies. Services receiving requests can see the IP address, request time, resource URL, and {code0} User-Agent.": "Автоматическая проверка включена по умолчанию: примерно через минуту после запуска, затем ежедневно; после ошибки повторяется примерно через шесть часов. ShadowsManager получает манифесты и установщики из GitHub Releases проекта. Автоматическая загрузка может использовать GitHub, заданный прокси и встроенные прокси GitHub. Получающие запросы службы могут видеть IP-адрес, время, URL ресурса и User-Agent {code0}.",
+  "Turn off automatic checks in Settings → Updates to make subsequent checks manual; existing downloads may continue. You can choose GitHub only or set a proxy. Portable copies open the browser for downloads.": "Отключите автоматическую проверку в разделе «Настройки → Обновления», чтобы запускать её вручную; уже начатая загрузка может продолжиться. Можно выбрать только GitHub или указать прокси. Портативная версия открывает браузер для загрузки."
 }

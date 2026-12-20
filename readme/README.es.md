@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="../resources/logo.svg" width="112" height="112" alt="Logotipo de Argus">
+<img src="../resources/logo.svg" width="112" height="112" alt="Logotipo de ShadowsManager">
 
-# Argus
+# ShadowsManager
 
 **Un administrador de tareas para Windows rápido, moderno y con información detallada**
 
@@ -11,7 +11,7 @@
   <a href="../README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/zh-CN-inactive-dark.svg"><img src="../docs/images/languages/zh-CN-inactive-light.svg" alt="简体中文" height="32"></picture></a>
   <a href="README.zh-TW.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/zh-TW-inactive-dark.svg"><img src="../docs/images/languages/zh-TW-inactive-light.svg" alt="繁體中文" height="32"></picture></a>
   <a href="README.en.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/en-inactive-dark.svg"><img src="../docs/images/languages/en-inactive-light.svg" alt="English" height="32"></picture></a>
-  <a href="#argus"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/es-active-dark.svg"><img src="../docs/images/languages/es-active-light.svg" alt="Español" height="32"></picture></a>
+  <a href="#shadowsmanager"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/es-active-dark.svg"><img src="../docs/images/languages/es-active-light.svg" alt="Español" height="32"></picture></a>
   <a href="README.de.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/de-inactive-dark.svg"><img src="../docs/images/languages/de-inactive-light.svg" alt="Deutsch" height="32"></picture></a>
   <a href="README.ja.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/ja-inactive-dark.svg"><img src="../docs/images/languages/ja-inactive-light.svg" alt="日本語" height="32"></picture></a>
   <a href="README.ko.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/ko-inactive-dark.svg"><img src="../docs/images/languages/ko-inactive-light.svg" alt="한국어" height="32"></picture></a>
@@ -25,24 +25,12 @@
 </p>
 <!-- languages:end -->
 
-<a href="https://argustask.com/es/"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/website/es-dark.svg"><img src="../docs/images/website/es-light.svg" alt="Sitio web y demo"></picture></a>
+<a href="https://github.com/HookDev-arch/ShadowsManager"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/website/es-dark.svg"><img src="../docs/images/website/es-light.svg" alt="Sitio web y demo"></picture></a>
 
-[![Última versión](https://img.shields.io/github/v/release/Ray-lea/Argus?include_prereleases=&sort=semver&label=%C3%9Altima+versi%C3%B3n&color=2f80ed)](https://github.com/Ray-lea/Argus/releases)
-[![Descargas](https://img.shields.io/github/downloads/Ray-lea/Argus/total?label=Descargas&color=2ea44f)](https://github.com/Ray-lea/Argus/releases)
+[![Última versión](https://img.shields.io/github/v/release/HookDev-arch/ShadowsManager?include_prereleases=&sort=semver&label=%C3%9Altima+versi%C3%B3n&color=2f80ed)](https://github.com/HookDev-arch/ShadowsManager/releases)
+[![Descargas](https://img.shields.io/github/downloads/HookDev-arch/ShadowsManager/total?label=Descargas&color=2ea44f)](https://github.com/HookDev-arch/ShadowsManager/releases)
 [![Plataforma](https://img.shields.io/static/v1?label=Plataforma&message=Windows+10+%2F+11+(x64+%C2%B7+ARM64)&color=0078D4)](#system-requirements)
 [![Licencia](https://img.shields.io/static/v1?label=Licencia&message=AGPL-3.0-or-later&color=A42E2B&logo=gnu&logoColor=white)](../LICENSE)
-
-<a href="https://trendshift.io/repositories/310031?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-310031" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/310031/daily" alt="Ray-lea/Argus | Trendshift" width="250" height="55"/></a>
-<a href="https://trendshift.io/repositories/310031?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-310031" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/310031/daily?language=Rust" alt="Ray-lea/Argus | Trendshift Rust" width="250" height="55"/></a>
-<a href="https://upstar.dev/r/Ray-lea/Argus"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/Ray-lea/Argus/day/windows-dark.svg"><img alt="Upstar: #1 Riser Of The Day in Windows, December 6, 2026" src="https://upstar.dev/badge/Ray-lea/Argus/day/windows.svg" width="250" height="55"></picture></a>
-
-<!-- sponsors:start · node scripts/sponsors.mjs -->
-<p align="center">
-  <b>Patrocinadores</b> · <a href="mailto:contact@argustask.com">Ser patrocinador</a>
-  <br>
-  <a href="https://zhenapi.ai/p/argus" target="_blank" rel="sponsored noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/sponsors/zhenapi-en-dark.svg"><img src="../docs/images/sponsors/zhenapi-en-light.svg" width="332" height="84" alt="ZhenAPI — Real official LLM APIs, clear pricing."></picture></a>
-</p>
-<!-- sponsors:end -->
 
 [Funciones](#features) · [Comparación](#comparison) · [Descarga](#download) · [Documentación](#documentation) · [Comunidad](#community)
 
@@ -50,20 +38,23 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshot-en-dark.png">
-  <img src="../docs/images/screenshot-en-light.png" alt="Página Procesos de Argus, con las aplicaciones ordenadas por nombre y su uso de recursos. Los gráficos muestran el último minuto de actividad de CPU, memoria, disco, red y GPU.">
+  <img src="../docs/images/screenshot-en-light.png" alt="Página Procesos de ShadowsManager, con las aplicaciones ordenadas por nombre y su uso de recursos. Los gráficos muestran el último minuto de actividad de CPU, memoria, disco, red y GPU.">
 </picture>
 
 <sub>Vista previa de la interfaz en inglés.</sub>
 
 <br>
 
-Argus consulta directamente las API nativas de Windows mediante Rust. Su interfaz utiliza componentes nativos de GPUI Kit y gráficos que se desplazan con fluidez a la frecuencia de actualización de la pantalla. El nombre procede de Argos Panoptes, el gigante de cien ojos de la mitología griega.
+ShadowsManager consulta directamente las API nativas de Windows mediante Rust. Su interfaz utiliza componentes nativos de GPUI Kit y gráficos que se desplazan con fluidez a la frecuencia de actualización de la pantalla. El nombre procede de Argos Panoptes, el gigante de cien ojos de la mitología griega.
 
 <a id="comparison"></a>
 
+<!-- sponsors:start · node scripts/sponsors.mjs -->
+<!-- sponsors:end -->
+
 ## ⚡ Comparación con el Administrador de tareas de Windows
 
-| | Argus | Administrador de tareas de Windows |
+| | ShadowsManager | Administrador de tareas de Windows |
 | --- | --- | --- |
 | Cambio de página y ordenación | 28–52 ms | 127–871 ms |
 | Arranque en frío | 739 ms | 2970 ms |
@@ -71,7 +62,7 @@ Argus consulta directamente las API nativas de Windows mediante Rust. Su interfa
 | Lecturas de hardware | Temperatura de la CPU (requiere los sensores del kernel) y potencia, estado de los discos y atributos SMART | Sin temperatura de la CPU ni estado de los discos |
 | Diagnóstico | Archivos en uso, conexiones y puertos, avisos de fugas de recursos | No disponible; las conexiones y los identificadores de archivo requieren el Monitor de recursos |
 
-Los tiempos son medianas en un equipo inactivo, desde el clic (en un arranque en frío, desde que se inicia el programa) hasta que la ventana muestra completa la vista de destino. En un equipo ocupado la diferencia aumenta: ordenar en el Administrador de tareas de Windows tarda 2,5 segundos, mientras que Argus sigue por debajo de 100 ms. La comparación completa y las condiciones de medición están en [Comparación con el Administrador de tareas de Windows](../docs-en/start/comparison.md), en inglés.
+Los tiempos son medianas en un equipo inactivo, desde el clic (en un arranque en frío, desde que se inicia el programa) hasta que la ventana muestra completa la vista de destino. En un equipo ocupado la diferencia aumenta: ordenar en el Administrador de tareas de Windows tarda 2,5 segundos, mientras que ShadowsManager sigue por debajo de 100 ms. La comparación completa y las condiciones de medición están en [Comparación con el Administrador de tareas de Windows](../docs-en/start/comparison.md), en inglés.
 
 <a id="features"></a>
 
@@ -91,7 +82,7 @@ Los tiempos son medianas en un equipo inactivo, desde el clic (en un arranque en
 <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/ports-es-dark.svg"><img src="../docs/images/features/ports-es-light.svg" width="390" alt="Una búsqueda de 8080 en la página Conexiones encuentra el proceso que escucha en el puerto y el que está conectado a él, y se cierra la conexión"></picture><br><b>Conexiones y puertos</b>: buscar conexiones y sus procesos por puerto, y cerrarlas</td>
 </tr>
 <tr>
-<td colspan="2" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/ai-es-dark.svg"><img src="../docs/images/features/ai-es-light.svg" width="806" alt="Un cliente de IA pregunta por qué el equipo se volvió lento ayer por la tarde y responde tras llamar a dos herramientas de Argus mediante MCP; al lado, la página Historial de Argus marca de 15:05 a 15:20 y muestra los procesos más activos de ese intervalo"></picture><br><b>Acceso de IA</b>: los clientes de IA de este equipo pueden consultar, solo en lectura, procesos, rendimiento, historial, servicios y elementos de inicio mediante MCP; desactivado de forma predeterminada (<a href="../docs-en/guide/settings/ai-access.md">guía</a>, en inglés)</td>
+<td colspan="2" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/ai-es-dark.svg"><img src="../docs/images/features/ai-es-light.svg" width="806" alt="Un cliente de IA pregunta por qué el equipo se volvió lento ayer por la tarde y responde tras llamar a dos herramientas de ShadowsManager mediante MCP; al lado, la página Historial de ShadowsManager marca de 15:05 a 15:20 y muestra los procesos más activos de ese intervalo"></picture><br><b>Acceso de IA</b>: los clientes de IA de este equipo pueden consultar, solo en lectura, procesos, rendimiento, historial, servicios y elementos de inicio mediante MCP; desactivado de forma predeterminada (<a href="../docs-en/guide/settings/ai-access.md">guía</a>, en inglés)</td>
 </tr>
 </table>
 
@@ -110,13 +101,11 @@ Los tiempos son medianas en un equipo inactivo, desde el clic (en un arranque en
 </tr>
 </table>
 
-<sub>Las demostraciones anteriores son animaciones orientativas; pruebe la interfaz interactiva en el [sitio oficial](https://argustask.com/es/).</sub>
-
 <a id="download"></a>
 
 ## 📦 Descarga
 
-La última versión está disponible en [GitHub Releases](https://github.com/Ray-lea/Argus/releases/latest) o en la [página oficial de descargas](https://argustask.com/es/download/).
+La última versión está disponible en [GitHub Releases](https://github.com/HookDev-arch/ShadowsManager/releases/latest) o en la [página oficial de descargas](https://github.com/HookDev-arch/ShadowsManageres/download/).
 
 Las diferencias entre la versión instalada y la versión portátil, la verificación de las descargas y las actualizaciones se describen en [Instalación y actualizaciones](../docs-en/start/install.md), en inglés.
 
@@ -149,11 +138,11 @@ La lista completa está en **Configuración → Atajos de teclado → Ver atajos
 
 ## 📚 Documentación
 
-Las guías detalladas están en inglés. La [documentación en línea](https://argustask.com/en/docs/) ofrece ediciones estable y de desarrollo.
+Las guías detalladas están en inglés. La [documentación en línea](https://github.com/HookDev-arch/ShadowsManager/tree/main/docs-en) ofrece ediciones estable y de desarrollo.
 
 | Documento | Contenido |
 | --- | --- |
-| [Primeros pasos](../docs-en/start/quick-start.md) | Inicio rápido, presentación de Argus, instalación y actualizaciones, comparación con el Administrador de tareas de Windows |
+| [Primeros pasos](../docs-en/start/quick-start.md) | Inicio rápido, presentación de ShadowsManager, instalación y actualizaciones, comparación con el Administrador de tareas de Windows |
 | [Guía de uso](../docs-en/guide/README.md) | Interfaz y operaciones, bandeja y atajos, configuración, fuentes y límites de los datos de hardware |
 | [Guía de desarrollo](../docs-en/development/README.md) | Entorno y comandos, compilación y cachés, referencias y medición del rendimiento |
 | [Arquitectura](../docs-en/architecture/README.md) | Capas del sistema, flujo de datos, tecnologías y responsabilidades de los módulos |
@@ -165,11 +154,7 @@ Las guías detalladas están en inglés. La [documentación en línea](https://a
 
 ## 💬 Comunidad
 
-[![GitHub Discussions](https://img.shields.io/badge/GitHub-Discussions-181717?logo=github&logoColor=white)](https://github.com/Ray-lea/Argus/discussions) [![Servidor oficial de Discord](https://img.shields.io/badge/Discord-Argus-5865F2?logo=discord&logoColor=white)](https://discord.gg/DUJzvrTNDq) [![Grupo de QQ 453803497](https://img.shields.io/badge/QQ-453803497-12B7F5?logo=qq&logoColor=white)](https://qm.qq.com/q/97YqJAQRNK) [![Canal de Telegram @argustask](https://img.shields.io/badge/Telegram-%40argustask-26A5E4?logo=telegram&logoColor=white)](https://t.me/argustask)
-
-Las preguntas de uso pueden plantearse en [GitHub Discussions](https://github.com/Ray-lea/Argus/discussions/categories/q-a). En el [servidor oficial de Discord](https://discord.gg/DUJzvrTNDq) y en el grupo de QQ (en chino) se pueden comunicar problemas, proponer funciones y conversar con otros usuarios. El canal de Telegram publica novedades de las versiones y del proyecto. Los tres están disponibles también en **Acerca de** dentro de Argus (**Unirse al servidor**, **Unirse al grupo de QQ** y **Unirse al canal**).
-
-<a id="build-from-source"></a>
+Para preguntas y sugerencias, utiliza [GitHub Discussions](https://github.com/HookDev-arch/ShadowsManager/discussions) o [Issues](https://github.com/HookDev-arch/ShadowsManager/issues).
 
 ## 🔧 Compilar desde el código fuente
 
@@ -183,7 +168,7 @@ Ejecutar en PowerShell desde la raíz del repositorio:
 
 ```powershell
 .\start.bat           # Desarrollo: recompila y reinicia al cambiar Rust o recursos; si falla, conserva la instancia actual
-.\start.bat build     # Compilación de distribución: genera target\release\argus.exe
+.\start.bat build     # Compilación de distribución: genera target\release\shadowsmanager.exe
 ```
 
 La [guía de desarrollo](../docs-en/development/README.md), en inglés, explica las comprobaciones de código, la creación del instalador y la limpieza de cachés.
@@ -207,7 +192,7 @@ Consulte el [registro de cambios](../changelog/es-ES.md) para conocer las noveda
 
 ## 🔐 Política de firma de código
 
-La verificación de firma de código está integrada. Actualmente, las versiones oficiales se distribuyen sin firmas de Windows Authenticode. Cuando se active la firma de producción, abarcará la aplicación Argus (incluidas sus copias del servicio privilegiado y de ejecución como administrador), los auxiliares del Administrador de tareas, el desinstalador y el instalador compilados desde este repositorio mediante GitHub Actions. Los programas de terceros incluidos conservarán sus firmas originales.
+La verificación de firma de código está integrada. Actualmente, las versiones oficiales se distribuyen sin firmas de Windows Authenticode. Cuando se active la firma de producción, abarcará la aplicación ShadowsManager (incluidas sus copias del servicio privilegiado y de ejecución como administrador), los auxiliares del Administrador de tareas, el desinstalador y el instalador compilados desde este repositorio mediante GitHub Actions. Los programas de terceros incluidos conservarán sus firmas originales.
 
 - **Responsable del código y las revisiones**: [@Ray-lea](https://github.com/Ray-lea), encargado de mantener el código y revisar contribuciones externas.
 - **Firma y publicación**: [@Ray-lea](https://github.com/Ray-lea), encargado de la firma de compilaciones y la publicación de versiones oficiales.
@@ -219,7 +204,7 @@ Las actualizaciones integradas utilizan una clave de publicación Minisign indep
 
 ## 🙏 Agradecimientos
 
-Argus se basa en los siguientes proyectos de código abierto:
+ShadowsManager se basa en los siguientes proyectos de código abierto:
 
 | Proyecto | Uso |
 | --- | --- |
@@ -245,33 +230,15 @@ Gracias a la comunidad [LINUX DO](https://linux.do/) por su apoyo.
 
 ## ⭐ Historial de estrellas y reconocimientos
 
-Si Argus resulta útil en el trabajo diario, una estrella en GitHub es una forma directa de apoyar el proyecto y ayudar a que más personas lo descubran.
-
-<a href="https://www.star-history.com/#Ray-lea/Argus&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Ray-lea/Argus&type=Date&theme=dark">
-    <img src="https://api.star-history.com/svg?repos=Ray-lea/Argus&type=Date" alt="Evolución del número de estrellas de Argus">
-  </picture>
-</a>
-
-Aplicación destacada en la [vitrina oficial de GPUI Kit](https://gpui-kit.com/apps/) e incluida en el [número 422 del Tech Enthusiast Weekly de Ruan Yifeng](https://www.ruanyifeng.com/blog/2026/12/weekly-issue-422.html) (en chino).
-
-<a href="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors?repo_id=1415551131&limit=30" target="_blank" style="display: block" align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors/thumbnail.png?repo_id=1415551131&limit=30&image_size=auto&color_scheme=dark" width="655" height="auto">
-    <img alt="Active Contributors of Ray-lea/Argus - Last 28 days" src="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors/thumbnail.png?repo_id=1415551131&limit=30&image_size=auto&color_scheme=light" width="655" height="auto">
-  </picture>
-</a>
-
-<!-- Made with [OSS Insight](https://ossinsight.io/) -->
+Si ShadowsManager resulta útil en el trabajo diario, una estrella en GitHub es una forma directa de apoyar el proyecto y ayudar a que más personas lo descubran.
 
 <a id="license"></a>
 
 ## 📄 Licencia
 
-Argus es software libre distribuido bajo la [Licencia Pública General Affero de GNU](../LICENSE), versión 3 o, a elección del usuario, cualquier versión posterior (`AGPL-3.0-or-later`).
+ShadowsManager es software libre distribuido bajo la [Licencia Pública General Affero de GNU](../LICENSE), versión 3 o, a elección del usuario, cualquier versión posterior (`AGPL-3.0-or-later`).
 
 <div align="center">
 <br>
-<sub>Argus · Administrador de tareas para Windows · © 2026 Argus contributors</sub>
+<sub>ShadowsManager · Administrador de tareas para Windows · © 2026 ShadowsManager contributors</sub>
 </div>

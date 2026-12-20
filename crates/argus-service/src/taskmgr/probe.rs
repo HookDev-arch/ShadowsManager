@@ -17,7 +17,7 @@ pub const RECORD: &str = "taskmgr-probe.txt";
 /// The test program, a copy of the launcher. Argus 0.5 and earlier gave each
 /// one a name of its own, `ArgusTaskmgrProbe-<GUID>.exe`, which a record left
 /// by an interrupted self-test may still name.
-pub const PROGRAM: &str = "argus-taskmgr-probe.exe";
+pub const PROGRAM: &str = "shadowsmanager-taskmgr-probe.exe";
 
 /// What the self-test touches.
 pub trait Probe {
@@ -350,11 +350,13 @@ mod tests {
         assert!(valid(m.record.as_deref().unwrap()));
         run(&mut m).unwrap();
         assert!(!m.left_anything());
-        assert!(!valid("argus-taskmgr-probe.old.exe") && !valid("ArgusTaskmgrProbe-x.exe"));
+        assert!(
+            !valid("shadowsmanager-taskmgr-probe.old.exe") && !valid("ArgusTaskmgrProbe-x.exe")
+        );
 
         // A corrupt or path-traversal record fails at ProbeLeftover.
         let mut m = Memory {
-            record: Some(r"..\argus.exe".into()),
+            record: Some(r"..\shadowsmanager.exe".into()),
             ..Default::default()
         };
         assert_eq!(run(&mut m).unwrap_err().step, Step::ProbeLeftover);

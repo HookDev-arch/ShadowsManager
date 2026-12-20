@@ -56,7 +56,7 @@ import {
   wontfixMessage,
 } from "../lib/issue-triage.mjs";
 
-const REPO = "Ray-lea/Argus";
+const REPO = "HookDev-arch/ShadowsManager";
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 
 test("roles distinguish maintainers, contributors, authors, and bots", () => {
@@ -80,8 +80,8 @@ test("roles distinguish maintainers, contributors, authors, and bots", () => {
 test("parses maintainer commands across lines while ignoring code blocks, quotes, and unknown commands", () => {
   assert.equal(parseIssueRef("123", REPO), 123);
   assert.equal(parseIssueRef("#456", REPO), 456);
-  assert.equal(parseIssueRef("https://github.com/Ray-lea/Argus/issues/789", REPO), 789);
-  assert.equal(parseIssueRef("https://github.com/ray-lea/argus/pull/321#issuecomment-99", REPO), 321);
+  assert.equal(parseIssueRef("https://github.com/HookDev-arch/ShadowsManager/issues/789", REPO), 789);
+  assert.equal(parseIssueRef("https://github.com/hookdev-arch/shadowsmanager/pull/321#issuecomment-99", REPO), 321);
   assert.equal(parseIssueRef("https://github.com/other/repo/issues/789", REPO), null);
   assert.equal(parseIssueRef("0", REPO), null);
   assert.equal(parseIssueRef("abc", REPO), null);
@@ -102,7 +102,7 @@ test("parses maintainer commands across lines while ignoring code blocks, quotes
     "-->",
     "/unknown-command something",
     "/plan",
-    "/dup https://github.com/Ray-lea/Argus/issues/42",
+    "/dup https://github.com/HookDev-arch/ShadowsManager/issues/42",
   ].join("\n");
 
   const parsed = parseCommands(comment, { repo: REPO });
@@ -118,7 +118,7 @@ test("parses maintainer commands across lines while ignoring code blocks, quotes
     {
       command: "dup",
       ok: true,
-      raw: "/dup https://github.com/Ray-lea/Argus/issues/42",
+      raw: "/dup https://github.com/HookDev-arch/ShadowsManager/issues/42",
       targetNumber: 42,
     },
   ]);

@@ -169,7 +169,7 @@ mod tests {
             Self(root)
         }
         fn dir(&self) -> PathBuf {
-            self.0.join("Argus Privileged")
+            self.0.join("ShadowsManager Privileged")
         }
         fn image(&self) -> PathBuf {
             self.dir().join(IMAGE)
@@ -309,9 +309,9 @@ mod tests {
         let mut children = Vec::new();
         for (name, ours) in [
             (IMAGE, true),
-            ("argus-service-1234-5678.exe", true),
-            ("argus-service.old.exe", true),
-            ("argus.exe", false),
+            ("shadowsmanager-service-1234-5678.exe", true),
+            ("shadowsmanager-service.old.exe", true),
+            ("shadowsmanager.exe", false),
         ] {
             let child = spawn(name);
             assert_eq!(runs_image_in(child.id(), &dir), ours, "{name}");
@@ -356,14 +356,19 @@ mod tests {
 
         // What damage reads as there, with nothing touched: an image and a
         // folder that do not exist beside the real ones.
-        let absent = dir.join("argus-service-0-0.exe");
+        let absent = dir.join("shadowsmanager-service-0-0.exe");
         assert_eq!(
             examine(&dir, &absent, &check).1,
             damaged(Damage::Image, 2, Some(&account))
         );
         let absent = dir.with_file_name(format!("Argus {}", crate::taskmgr::id().unwrap()));
         assert_eq!(
-            examine(&absent, &absent.join("argus-service-0-0.exe"), &check).1,
+            examine(
+                &absent,
+                &absent.join("shadowsmanager-service-0-0.exe"),
+                &check
+            )
+            .1,
             damaged(Damage::Directory, 2, None)
         );
     }
@@ -558,30 +563,30 @@ mod tests {
     #[test]
     fn only_copies_of_the_service_executable_are_swept() {
         for name in [
-            "argus-service.exe",
+            "shadowsmanager-service.exe",
             "Argus-Service.EXE",
-            "argus-service.new.exe",
-            "argus-service.old.exe",
-            "argus-service.old-2.exe",
-            "argus-service-4242-1.exe",
-            "argus-service-1-18446744073709551615.exe",
+            "shadowsmanager-service.new.exe",
+            "shadowsmanager-service.old.exe",
+            "shadowsmanager-service.old-2.exe",
+            "shadowsmanager-service-4242-1.exe",
+            "shadowsmanager-service-1-18446744073709551615.exe",
         ] {
             assert!(image_name(name), "{name}");
         }
         for name in [
-            "argus-service.exe.bak",
-            "argus-service.new",
-            "argus-service.old-0.exe",
-            "argus-service-.exe",
-            "argus-service--1.exe",
-            "argus-service-1-.exe",
-            "argus-service-1.exe",
-            "argus-service-1-2-3.exe",
-            "argus-service-a-1.exe",
-            "argus-service-1-2.exe.bak",
-            "argus-service-1-2.dll",
-            "argus-taskmgr-launcher.exe",
-            "argus-taskmgr-ui-01234567-89ab-cdef-0123-456789abcdef.exe",
+            "shadowsmanager-service.exe.bak",
+            "shadowsmanager-service.new",
+            "shadowsmanager-service.old-0.exe",
+            "shadowsmanager-service-.exe",
+            "shadowsmanager-service--1.exe",
+            "shadowsmanager-service-1-.exe",
+            "shadowsmanager-service-1.exe",
+            "shadowsmanager-service-1-2-3.exe",
+            "shadowsmanager-service-a-1.exe",
+            "shadowsmanager-service-1-2.exe.bak",
+            "shadowsmanager-service-1-2.dll",
+            "shadowsmanager-taskmgr-launcher.exe",
+            "shadowsmanager-taskmgr-ui-01234567-89ab-cdef-0123-456789abcdef.exe",
             "owner.sid",
             "install.lock",
             "",
@@ -719,7 +724,7 @@ mod tests {
 
     const REFUSED: u32 = 0x00c0_ffee;
     /// Where `swap` keeps the image it replaces, unless something holds it.
-    const BACKUP: &str = "argus-service.old.exe";
+    const BACKUP: &str = "shadowsmanager-service.old.exe";
 
     impl World {
         /// A service registered with `image`, for `ACCOUNT`.
@@ -973,9 +978,9 @@ mod tests {
             world.steps(),
             [
                 "registered",
-                "write argus-service.new.exe",
-                "rename argus-service.new.exe argus-service.exe",
-                "point argus-service.exe",
+                "write shadowsmanager-service.new.exe",
+                "rename shadowsmanager-service.new.exe shadowsmanager-service.exe",
+                "point shadowsmanager-service.exe",
                 "stop",
                 "start",
                 "registered",
@@ -1013,15 +1018,15 @@ mod tests {
             world.steps(),
             [
                 "registered",
-                "write argus-service.new.exe",
+                "write shadowsmanager-service.new.exe",
                 "stop",
-                "link argus-service.exe argus-service.old.exe",
-                "rename argus-service.new.exe argus-service.exe",
+                "link shadowsmanager-service.exe shadowsmanager-service.old.exe",
+                "rename shadowsmanager-service.new.exe shadowsmanager-service.exe",
                 "stop",
                 "start",
                 "registered",
                 "flush",
-                "remove argus-service.old.exe",
+                "remove shadowsmanager-service.old.exe",
             ]
         );
         assert_eq!(world.files(), [IMAGE]);
@@ -1064,14 +1069,14 @@ mod tests {
             world.steps(),
             [
                 "registered",
-                "write argus-service.new.exe",
+                "write shadowsmanager-service.new.exe",
                 "stop",
-                "link argus-service.exe argus-service.old.exe",
-                "rename argus-service.new.exe argus-service.exe",
+                "link shadowsmanager-service.exe shadowsmanager-service.old.exe",
+                "rename shadowsmanager-service.new.exe shadowsmanager-service.exe",
                 "stop",
                 "start",
                 "stop",
-                "rename argus-service.old.exe argus-service.exe",
+                "rename shadowsmanager-service.old.exe shadowsmanager-service.exe",
                 "start",
                 "registered",
                 "flush",
@@ -1217,9 +1222,9 @@ mod tests {
             world.steps(),
             [
                 "registered",
-                "write argus-service.new.exe",
-                "rename argus-service.new.exe argus-service.exe",
-                "point argus-service.exe",
+                "write shadowsmanager-service.new.exe",
+                "rename shadowsmanager-service.new.exe shadowsmanager-service.exe",
+                "point shadowsmanager-service.exe",
                 "stop",
                 "start",
                 "point old.exe",
@@ -1227,7 +1232,7 @@ mod tests {
                 "start",
                 "registered",
                 "flush",
-                "remove argus-service.exe",
+                "remove shadowsmanager-service.exe",
             ]
         );
         assert_eq!(world.files(), ["old.exe"]);
@@ -1251,7 +1256,10 @@ mod tests {
         // Nothing could be copied: nothing changed.
         let mut world = World::installed("old.exe", true).refusing("write", 1);
         assert_eq!(install_or_update(&mut world, ACCOUNT), Err(REFUSED));
-        assert_eq!(world.steps(), ["registered", "write argus-service.new.exe"]);
+        assert_eq!(
+            world.steps(),
+            ["registered", "write shadowsmanager-service.new.exe"]
+        );
     }
 
     #[test]
@@ -1307,10 +1315,10 @@ mod tests {
             world.steps(),
             [
                 "registered",
-                "write argus-service.new.exe",
-                "rename argus-service.new.exe argus-service.exe",
+                "write shadowsmanager-service.new.exe",
+                "rename shadowsmanager-service.new.exe shadowsmanager-service.exe",
                 "authorize",
-                "create argus-service.exe",
+                "create shadowsmanager-service.exe",
                 "start",
                 "registered",
                 "flush",
@@ -1345,16 +1353,16 @@ mod tests {
             world.steps(),
             [
                 "registered",
-                "write argus-service.new.exe",
-                "rename argus-service.new.exe argus-service.exe",
+                "write shadowsmanager-service.new.exe",
+                "rename shadowsmanager-service.new.exe shadowsmanager-service.exe",
                 "authorize",
-                "create argus-service.exe",
+                "create shadowsmanager-service.exe",
                 "start",
                 "stop",
                 "delete",
                 "registered",
                 "flush",
-                "remove argus-service.exe",
+                "remove shadowsmanager-service.exe",
                 "forget",
             ]
         );
@@ -1415,8 +1423,8 @@ mod tests {
         let dir = folder.dir();
         fs::create_dir(&dir).unwrap();
         let recovery_files = [
-            "argus-taskmgr-launcher.exe",
-            "argus-taskmgr-recover.exe",
+            "shadowsmanager-taskmgr-launcher.exe",
+            "shadowsmanager-taskmgr-recover.exe",
             "taskmgr-recovery.json",
             "taskmgr-recovery.txt",
         ];
@@ -1463,8 +1471,8 @@ mod tests {
         let dir = folder.dir();
         fs::create_dir(&dir).unwrap();
         let kept = [
-            "argus-taskmgr-launcher.exe",
-            "argus-taskmgr-recover.exe",
+            "shadowsmanager-taskmgr-launcher.exe",
+            "shadowsmanager-taskmgr-recover.exe",
             "taskmgr-recovery.json",
             "taskmgr-recovery.txt",
             LOCK_FILE,
@@ -1474,8 +1482,8 @@ mod tests {
             IMAGE,
             STAGED,
             BACKUP,
-            "argus-service-4242-1.exe",
-            "argus-service-4242-2.exe",
+            "shadowsmanager-service-4242-1.exe",
+            "shadowsmanager-service-4242-2.exe",
         ];
         for name in kept.iter().chain(&removed) {
             fs::write(dir.join(name), b"file").unwrap();
@@ -1499,11 +1507,11 @@ mod tests {
 
         // What cannot be deleted is reported, after everything else went.
         fs::write(dir.join(OWNER_FILE), ACCOUNT).unwrap();
-        fs::create_dir(dir.join("argus-service-1-1.exe")).unwrap();
-        fs::write(dir.join("argus-service-2-2.exe"), b"file").unwrap();
+        fs::create_dir(dir.join("shadowsmanager-service-1-1.exe")).unwrap();
+        fs::write(dir.join("shadowsmanager-service-2-2.exe"), b"file").unwrap();
         assert!(clean(&directory, false).is_err());
         let mut expected = kept.map(str::to_owned).to_vec();
-        expected.push("argus-service-1-1.exe".into());
+        expected.push("shadowsmanager-service-1-1.exe".into());
         expected.sort();
         assert_eq!(names(&dir), expected);
         drop(directory);
@@ -1520,9 +1528,9 @@ mod tests {
         let kept = [
             "taskmgr-recovery.json",
             "taskmgr-recovery.txt",
-            "argus-taskmgr-launcher.exe",
-            "argus-taskmgr-recover.exe",
-            "argus-taskmgr-ui.exe",
+            "shadowsmanager-taskmgr-launcher.exe",
+            "shadowsmanager-taskmgr-recover.exe",
+            "shadowsmanager-taskmgr-ui.exe",
         ];
         for name in kept {
             fs::write(dir.join(name), b"preserved").unwrap();

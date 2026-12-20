@@ -1,4 +1,4 @@
-//! `argus.exe --argus-verify-update <manifest> <folder>`: checks a release's
+//! `shadowsmanager.exe --shadowsmanager-verify-update <manifest> <folder>`: checks a release's
 //! update manifest and the files it names (by the last part of their address,
 //! in `folder`) with the keys built into this program, the way an installed
 //! copy checks them before installing. The release workflow runs it with the
@@ -16,7 +16,7 @@ use argus_update_signature::{Arch, Artifact};
 use serde_json::{Value, json};
 use std::path::Path;
 
-const FLAG: &str = "--argus-verify-update";
+const FLAG: &str = "--shadowsmanager-verify-update";
 /// As much as the updater reads of a manifest.
 const MAX_MANIFEST_BYTES: u64 = 2 * 1024 * 1024;
 
@@ -155,7 +155,7 @@ mod tests {
         let entry = |arch: &str| {
             let mut fields = json!({
                 "signature": DATA_SIG,
-                "url": format!("https://example.invalid/v1.2.3/Argus_1.2.3_{arch}-setup.exe"),
+                "url": format!("https://example.invalid/v1.2.3/ShadowsManager_1.2.3_{arch}-setup.exe"),
             });
             if let Some(pq) = pq {
                 fields["pqSignature"] = json!(pq);
@@ -175,7 +175,7 @@ mod tests {
     }
 
     fn read(name: &str) -> Result<Vec<u8>, String> {
-        assert!(name.starts_with("Argus_1.2.3_"), "{name}");
+        assert!(name.starts_with("ShadowsManager_1.2.3_"), "{name}");
         Ok(DATA.to_vec())
     }
 
@@ -197,7 +197,8 @@ mod tests {
     fn entries_must_name_their_own_installer() {
         let mut raw = manifest(None);
         let [platform, _] = crate::platform::update_targets();
-        raw["platforms"][&platform]["url"] = json!("https://example.invalid/Argus_1.2.3_x64.exe");
+        raw["platforms"][&platform]["url"] =
+            json!("https://example.invalid/ShadowsManager_1.2.3_x64.exe");
         assert!(check_manifest(&raw, read, &keys(None, false)).is_err());
         let mut other = manifest(None);
         other["platforms"]

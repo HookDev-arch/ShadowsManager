@@ -31,7 +31,7 @@ The table below lists commands used in daily development, all run from the repos
 | `start.bat check` | Full check: locales, formatting, docs, script tests, Clippy, and Rust tests |
 | `pnpm verify [files...]` | Run only checks affected by changes; see [Running Checks by Changed Files](#running-checks-by-changed-files) |
 | `pnpm docs:lint [files...]` | Lint documentation; see [Linting Tools](docs-style.md#linting-tools) |
-| `start.bat build` | Build the native release executable `target/release/argus.exe` with embedded Task Manager helpers |
+| `start.bat build` | Build the native release executable `target/release/shadowsmanager.exe` with embedded Task Manager helpers |
 | `start.bat build installer` | Build the native release executable and generate the NSIS installer |
 | `start.bat clean` | Clean application outputs while keeping the dependency cache |
 | `start.bat clean all` | Clear the entire Cargo build cache |
@@ -199,7 +199,7 @@ Coverage differs across the three paths:
 
 Each path's capability is determined from actual call outcomes, preserving raw error codes when an API is unsupported.
 
-`node scripts/test-process-roster.mjs <tag> target/debug/argus.exe` launches an isolated, non-activated development test window and delays full-counter replies. It creates and terminates only its own idle Node child processes to verify prompt roster additions and removals, selection persistence once counters arrive, that late replies never resurrect exited processes, and that system curves keep updating. The test-delay hook is exposed only in debug `--test` instances; window captures and results go to `target/native-validation/<tag>`, and test config is cleaned up on exit.
+`node scripts/test-process-roster.mjs <tag> target/debug/shadowsmanager.exe` launches an isolated, non-activated development test window and delays full-counter replies. It creates and terminates only its own idle Node child processes to verify prompt roster additions and removals, selection persistence once counters arrive, that late replies never resurrect exited processes, and that system curves keep updating. The test-delay hook is exposed only in debug `--test` instances; window captures and results go to `target/native-validation/<tag>`, and test config is cleaned up on exit.
 
 ### Disks and Sessions
 

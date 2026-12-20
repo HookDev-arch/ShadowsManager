@@ -4,7 +4,7 @@
 //! only as ordinal 411 (version 6 exports the same ordinal by name too). The
 //! `windows` crate imports it by name, and an executable that does so fails to
 //! load in such a process ("entry point GetWindowSubclass not found"), as the
-//! copy of argus.exe that the installer runs from its temporary folder did on
+//! copy of shadowsmanager.exe that the installer runs from its temporary folder did on
 //! a user's machine.
 use windows::{
     Win32::{Foundation::HWND, UI::Shell::SUBCLASSPROC},

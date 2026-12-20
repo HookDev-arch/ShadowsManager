@@ -1,4 +1,4 @@
-// Collects the license texts of the third-party code shipped in argus.exe:
+// Collects the license texts of the third-party code shipped in shadowsmanager.exe:
 // the Rust crates linked into it and the vendored components.
 // Writes THIRD-PARTY-NOTICES.txt; `--check` only reports whether it is current.
 // Needs the crate sources locally (any build or `cargo fetch` downloads them).
@@ -39,7 +39,7 @@ function licenseTexts(dir) {
     .filter(Boolean);
 }
 
-/** Crates linked into argus.exe: normal dependencies across supported Windows targets, without proc macros. */
+/** Crates linked into shadowsmanager.exe: normal dependencies across supported Windows targets, without proc macros. */
 function crates() {
   const byId = new Map();
   for (const target of TARGETS) {
@@ -103,7 +103,7 @@ function vendored() {
   });
 }
 
-/** Pictures bundled into argus.exe, with the license that covers them. */
+/** Pictures bundled into shadowsmanager.exe, with the license that covers them. */
 function bundled() {
   return [join(root, "resources/tray/runner")].map((dir) => {
     const manifest = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8"));

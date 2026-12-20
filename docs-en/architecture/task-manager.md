@@ -22,11 +22,11 @@ Diagnostic logs record only categories, never raw values:
 
 ### Launcher and UI Copy
 
-The launcher and standalone recovery tool are extracted from the Argus release binary and installed into `Argus Privileged`, writable only by Administrators and SYSTEM. After passing the IFEO self-test, the UI executable is copied to `argus-taskmgr-ui.exe` in the same directory. On enable failure, that copy is removed; later maintenance removes only exited copies not referenced by the recovery record. For file locations, see [Protected Directory](privileged-service.md#protected-directory).
+The launcher and standalone recovery tool are extracted from the Argus release binary and installed into `ShadowsManager Privileged`, writable only by Administrators and SYSTEM. After passing the IFEO self-test, the UI executable is copied to `shadowsmanager-taskmgr-ui.exe` in the same directory. On enable failure, that copy is removed; later maintenance removes only exited copies not referenced by the recovery record. For file locations, see [Protected Directory](privileged-service.md#protected-directory).
 
 At entry, the launcher raises its own process priority to `HIGH_PRIORITY_CLASS` so it responds promptly under high CPU load. When Windows is running in Safe Mode (`GetSystemMetrics(SM_CLEANBOOT) != 0`), the launcher does not invoke Argus and falls back directly to native Task Manager.
 
-The sign-in startup entry continues pointing to the installed `argus.exe`.
+The sign-in startup entry continues pointing to the installed `shadowsmanager.exe`.
 
 ### UI Process Token
 
@@ -65,7 +65,7 @@ Enabling follows this sequence:
 
 1. Lock the dedicated install directory and verify the authorized account and current IFEO state.
 2. Delete unused UI copies and prepare the launcher and recovery tool.
-3. Inside the administrator maintenance helper, create a windowless launcher copy `argus-taskmgr-probe.exe` and verify both normal launch and launching with debug flags, detaching, and resuming to clean exit.
+3. Inside the administrator maintenance helper, create a windowless launcher copy `shadowsmanager-taskmgr-probe.exe` and verify both normal launch and launching with debug flags, detaching, and resuming to clean exit.
 4. Once cleanup finishes, copy the UI binary and the `taskmgr-recovery.txt` emergency guide, then run the UI readiness check under the initiator's standard permissions.
 5. Write the `Prepared` record for `taskmgr-recovery.json` to a new protected file, sync, and rename into place. It records whether an original value existed, its type and raw bytes, the value being written, the account, and the UI copy name. Version 1 refuses to take over an existing `Debugger`, so the valid original value is absent.
 6. Re-read current state, write `Debugger`, flush the registry and read back to verify, and finally update the record to `Active`.
@@ -128,11 +128,11 @@ Any process in the session could create an event with that name, but its only ef
 
 On Windows 10, `taskmgr.exe`'s manifest specifies `highestAvailable` with `autoElevate`. Calling `CreateProcessW` directly with a restricted token returns `ERROR_ELEVATION_REQUIRED` (740).
 
-If no IFEO debugger is set, Argus launches `taskmgr.exe` via the shell's default open verb so system `autoElevate` applies. If IFEO is active or execution is in the launcher fallback path, Argus elevates itself via UAC (`--argus-taskmgr-native` for the UI, `--native` for the launcher) so the elevated child can bypass IFEO with debug flags and start native Task Manager. If the user cancels UAC (`ERROR_CANCELLED`) or the elevated child launcher already reported an error, the launcher does not show a second dialog.
+If no IFEO debugger is set, Argus launches `taskmgr.exe` via the shell's default open verb so system `autoElevate` applies. If IFEO is active or execution is in the launcher fallback path, Argus elevates itself via UAC (`--shadowsmanager-taskmgr-native` for the UI, `--native` for the launcher) so the elevated child can bypass IFEO with debug flags and start native Task Manager. If the user cancels UAC (`ERROR_CANCELLED`) or the elevated child launcher already reported an error, the launcher does not show a second dialog.
 
 ### Standalone Recovery Tool
 
-If the launcher itself is damaged or deleted, follow the emergency instructions to recover. The standalone recovery tool is `argus-taskmgr-recover.exe` in the protected directory; running it directly requests administrator permission and requires neither the Argus UI nor the service to work.
+If the launcher itself is damaged or deleted, follow the emergency instructions to recover. The standalone recovery tool is `shadowsmanager-taskmgr-recover.exe` in the protected directory; running it directly requests administrator permission and requires neither the Argus UI nor the service to work.
 
 ### Manually Deleting the Debugger Value
 
@@ -147,7 +147,7 @@ If the standalone recovery tool is also damaged, recover manually:
 
 ## Updates and Uninstallation
 
-Before uninstalling the privileged service, any Task Manager replacement written by Argus must be undone while leaving other programs' configurations intact. The uninstall check runs via the currently installed `argus.exe`, falling back to the standalone recovery path if the directory or recovery record is damaged; if registry deletion or verification fails, uninstallation stops.
+Before uninstalling the privileged service, any Task Manager replacement written by Argus must be undone while leaving other programs' configurations intact. The uninstall check runs via the currently installed `shadowsmanager.exe`, falling back to the standalone recovery path if the directory or recovery record is damaged; if registry deletion or verification fails, uninstallation stops.
 
 After unregistering the service, uninstallation still holds the install lock and re-reads the recovery record and IFEO state. When the record is `Restored` or confirmed absent and IFEO has no `Debugger`, `UseFilter`, or subkeys, it deletes the launcher, recovery tool, and emergency guide, and finally `taskmgr-recovery.json`. If another program took over the entry point, recovery is incomplete, or state cannot be verified, all of these files are preserved. If any file is in use, uninstallation reports an error and keeps the recovery record.
 
@@ -167,18 +167,18 @@ Initial service installation still rejects third-party conflicts; only updating 
 
 ### Keeping Replacement Up to Date
 
-When the installer updates Argus, the newly installed `argus.exe --argus-close-copies` first closes any running Task Manager replacement UI copy, then updates the service the same way (post-install hook; see [Privileged Service](privileged-service.md)). These copies are closed even if the service has been uninstalled so post-upgrade launches do not hand off to an older version.
+When the installer updates Argus, the newly installed `shadowsmanager.exe --shadowsmanager-close-copies` first closes any running Task Manager replacement UI copy, then updates the service the same way (post-install hook; see [Privileged Service](privileged-service.md)). These copies are closed even if the service has been uninstalled so post-upgrade launches do not hand off to an older version.
 
 Replacement updates to the new version in this order:
 
-1. Write the initiating `argus.exe` to `argus-taskmgr-ui.exe` (during an installer upgrade, this is the newly installed binary).
+1. Write the initiating `shadowsmanager.exe` to `shadowsmanager-taskmgr-ui.exe` (during an installer upgrade, this is the newly installed binary).
 2. Replace the launcher and recovery tool in place.
-3. If the recovery record still points to a 0.5 or earlier copy (`argus-taskmgr-ui-<GUID>.exe`), update it to `argus-taskmgr-ui.exe`.
+3. If the recovery record still points to a 0.5 or earlier copy (`shadowsmanager-taskmgr-ui-<GUID>.exe`), update it to `shadowsmanager-taskmgr-ui.exe`.
 4. Update the emergency guide and delete unused copies.
 
 Because the IFEO value points only to the launcher, it stays unchanged—neither touching the system entry point nor re-running the self-test. The UI readiness check is not re-run either: if the new UI fails to become ready, the launcher falls back to Windows Task Manager as usual and logs the reason in `taskmgr.log`.
 
-A running UI copy cannot be overwritten or deleted: the existing file steps aside as `argus-taskmgr-ui.old.exe` (see [Protected Directory](privileged-service.md#protected-directory)), continues running until it exits, and is deleted on the next cleanup pass.
+A running UI copy cannot be overwritten or deleted: the existing file steps aside as `shadowsmanager-taskmgr-ui.old.exe` (see [Protected Directory](privileged-service.md#protected-directory)), continues running until it exits, and is deleted on the next cleanup pass.
 
 If the launcher itself is running, replacement fails: the UI copy is swapped back to the original file, records stay unchanged, the service is not updated, and the user is prompted to retry later or restore before updating.
 
@@ -190,7 +190,7 @@ If a portable executable is replaced directly or service update fails during ins
 
 ### Uninstalling Argus
 
-[`installer-hooks.nsh`](../../packaging/windows/installer-hooks.nsh) runs `argus.exe --argus-close-copies` before uninstalling to release UI copies, revokes administrator startup authorization, and asks whether to uninstall the privileged service as well. It then invokes the currently installed `argus.exe --argus-taskmgr-uninstall` for the recovery check so it never runs a recovery tool from an older or permission-compromised directory. Canceling authorization or failing recovery stops uninstallation.
+[`installer-hooks.nsh`](../../packaging/windows/installer-hooks.nsh) runs `shadowsmanager.exe --shadowsmanager-close-copies` before uninstalling to release UI copies, revokes administrator startup authorization, and asks whether to uninstall the privileged service as well. It then invokes the currently installed `shadowsmanager.exe --shadowsmanager-taskmgr-uninstall` for the recovery check so it never runs a recovery tool from an older or permission-compromised directory. Canceling authorization or failing recovery stops uninstallation.
 
 The hook detects in-place uninstalls during upgrades and keeps replacement files in the service directory. Cleanup removes only exited UI copies while keeping the recovery tool and backup.
 
@@ -204,7 +204,7 @@ The hook detects in-place uninstalls during upgrades and keeps replacement files
 - `errors.rs`: `TaskmgrState`, `ManageTaskmgrAction`, `TaskmgrDetail`, and `TaskmgrError`, translated to UI copy by `src-gpui/src/errors.rs`.
 - `state.rs`, `registry.rs`, `probe.rs`, `launch.rs`, `ready.rs`: recovery record state machine, registry adapter, self-test, launcher, and UI handshake.
 
-Release builds compile the two `argus-taskmgr-*` helper binaries first and embed them into Argus. Replacement entry points are enabled in release builds only.
+Release builds compile the two `shadowsmanager-taskmgr-*` helper binaries first and embed them into Argus. Replacement entry points are enabled in release builds only.
 
 The service protocol (currently `PROTOCOL = 14`, introduced in version 4) exposes only the parameterless `RestoreTaskManager` action—no generic registry writes, arbitrary commands, or paths. Enabling always goes through the explicitly authorized administrator maintenance helper. If restoration fails, the standalone helper can re-verify and retry; restoration is idempotent against the record.
 

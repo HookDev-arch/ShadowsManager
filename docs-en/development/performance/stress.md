@@ -138,4 +138,4 @@ Additional arguments for `pressure-native.mjs`:
 | --- | --- |
 | `--probe` | Specify the window probe path (defaults to the debug probe) |
 | `--observe <pid-list>` | Add read-only resource observation for additional processes |
-| `--service-test <argus-service-test-exe>` | Run four rounds of read-only stress tests against an existing service during the combined phase, recording timeouts, sensor state, and service resource counters |
+| `--service-test <shadowsmanager-service-test-exe>` | Run four rounds of read-only stress tests against an existing service during the combined phase, recording timeouts, sensor state, and service resource counters |

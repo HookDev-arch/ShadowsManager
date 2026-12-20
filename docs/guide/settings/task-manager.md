@@ -27,7 +27,7 @@
 
 **恢复 Windows 任务管理器**优先通过特权服务还原，服务不可用时请求管理员授权。
 
-界面无法运行时，使用卡片底部给出的路径中的 `argus-taskmgr-recover.exe`，它不依赖 Argus 界面或后台服务。独立恢复程序也损坏时，参照其同目录的 `taskmgr-recovery.txt`，核对归属后只还原 `Debugger` 值，不删除整个键。
+界面无法运行时，使用卡片底部给出的路径中的 `shadowsmanager-taskmgr-recover.exe`，它不依赖 Argus 界面或后台服务。独立恢复程序也损坏时，参照其同目录的 `taskmgr-recovery.txt`，核对归属后只还原 `Debugger` 值，不删除整个键。
 
 ## 安全软件的拦截
 
@@ -62,13 +62,13 @@ Argus 不自动添加安全软件信任规则、不关闭防护，也不强制�
 
 ### 信任列表的路径
 
-Argus 以管理员或 SYSTEM 身份运行的程序都位于 `C:\Program Files\Argus Privileged`，文件名固定，不随更新或自检变化：
+Argus 以管理员或 SYSTEM 身份运行的程序都位于 `C:\Program Files\ShadowsManager Privileged`，文件名固定，不随更新或自检变化：
 
-- `argus-service.exe`：特权服务
-- `argus-taskmgr-launcher.exe`：启动器
-- `argus-taskmgr-ui.exe`：替换打开的界面
-- `argus-taskmgr-probe.exe`：开启替换时的自检
-- `runtime\<应用标识>\<账户 SID>\argus-admin.exe`：管理员运行
+- `shadowsmanager-service.exe`：特权服务
+- `shadowsmanager-taskmgr-launcher.exe`：启动器
+- `shadowsmanager-taskmgr-ui.exe`：替换打开的界面
+- `shadowsmanager-taskmgr-probe.exe`：开启替换时的自检
+- `runtime\<应用标识>\<账户 SID>\shadowsmanager-admin.exe`：管理员运行
 
 可按这些路径或整个文件夹加入安全软件的信任列表。
 

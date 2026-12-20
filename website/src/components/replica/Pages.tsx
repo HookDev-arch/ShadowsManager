@@ -1615,7 +1615,7 @@ export function Settings({
             }
             footer={
               values.taskManager
-                ? "界面无法打开时，可运行独立恢复程序：C:\\Program Files\\Argus Privileged\\argus-taskmgr-recover.exe"
+                ? "界面无法打开时，可运行独立恢复程序：C:\\Program Files\\ShadowsManager Privileged\\shadowsmanager-taskmgr-recover.exe"
                 : undefined
             }
           />
@@ -2069,18 +2069,18 @@ export function About({
           />
           <LinkCard
             repo
-            href="https://github.com/Ray-lea/Argus"
+            href="https://github.com/HookDev-arch/ShadowsManager"
             mark={
               <span className="a-link-mark">
                 <Icon name="github" size={24} />
               </span>
             }
             title="GitHub 仓库"
-            address="github.com/Ray-lea/Argus"
+            address="github.com/HookDev-arch/ShadowsManager"
             pages={[
-              ["issue", "问题反馈", "https://github.com/Ray-lea/Argus/issues/new/choose"],
-              ["discussion", "讨论区", "https://github.com/Ray-lea/Argus/discussions"],
-              ["release", "发行版", "https://github.com/Ray-lea/Argus/releases"],
+              ["issue", "问题反馈", "https://github.com/HookDev-arch/ShadowsManager/issues/new/choose"],
+              ["discussion", "讨论区", "https://github.com/HookDev-arch/ShadowsManager/discussions"],
+              ["release", "发行版", "https://github.com/HookDev-arch/ShadowsManager/releases"],
             ]}
           />
         </div>

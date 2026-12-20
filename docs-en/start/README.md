@@ -38,7 +38,7 @@ Both options can be enabled during the welcome guide on first launch or in **Set
 
 Reading internal CPU sensors (such as per-core temperatures and voltages) requires enabling **Kernel sensors**, which relies on the privileged service and the signed PawnIO driver. See [Hardware data sources and limits](../guide/hardware-data.md) for data sources and limitations.
 
-Settings are stored in `%APPDATA%\dev.argus.taskmanager`, and history records and diagnostic logs are stored in `%LOCALAPPDATA%\dev.argus.taskmanager`. See the [Privacy Policy](../../PRIVACY.md) for when Argus connects to the network and how data is handled.
+Settings are stored in `%APPDATA%\dev.hookdev.shadowsmanager`, and history records and diagnostic logs are stored in `%LOCALAPPDATA%\dev.hookdev.shadowsmanager`. See the [Privacy Policy](../../PRIVACY.md) for when Argus connects to the network and how data is handled.
 
 ## License and name
 

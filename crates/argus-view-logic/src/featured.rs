@@ -5,7 +5,7 @@
 //! process page can show only the processes they name.
 //!
 //! An entry names a process by its executable name or a part of it: `argus`
-//! features `argus.exe` and `argus-helper.exe`, `argus.exe` only that one.
+//! features `shadowsmanager.exe` and `argus-helper.exe`, `shadowsmanager.exe` only that one.
 //! Case does not matter.
 
 use argus_core::ProcessRow;
@@ -147,7 +147,7 @@ mod tests {
     fn a_text_box_may_name_several_entries() {
         assert_eq!(entries(" pobt | noop |"), ["pobt", "noop"]);
         assert_eq!(entries("a.exe, b.exe；c"), ["a.exe", "b.exe", "c"]);
-        assert_eq!(entries("argus.exe"), ["argus.exe"]);
+        assert_eq!(entries("shadowsmanager.exe"), ["shadowsmanager.exe"]);
         assert!(entries(" | , ").is_empty());
     }
 
@@ -158,7 +158,7 @@ mod tests {
             ..Default::default()
         };
         let processes = [
-            process("argus.exe"),
+            process("shadowsmanager.exe"),
             process("Argus-Helper.exe"),
             process("code.exe"),
         ];
@@ -219,11 +219,11 @@ mod tests {
     #[test]
     fn an_entry_names_executables_that_contain_it() {
         let featured = Featured::new(vec!["argus".into(), "Code.exe".into()]);
-        assert!(featured.names_executable("argus.exe"));
+        assert!(featured.names_executable("shadowsmanager.exe"));
         assert!(featured.names_executable("Argus-Helper.exe"));
         assert!(featured.names_executable("code.exe"));
         assert!(!featured.names_executable("code-tunnel.exe"));
         assert!(!featured.names_executable("svchost.exe"));
-        assert!(!Featured::default().names_executable("argus.exe"));
+        assert!(!Featured::default().names_executable("shadowsmanager.exe"));
     }
 }

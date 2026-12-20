@@ -174,7 +174,7 @@ pub fn validate_directory(current: &Path, destination: &Path) -> io::Result<()> 
     let probe = destination.join(format!(".argus-write-{id}"));
     let mut file = fs::File::create_new(&probe)?;
     let result = file
-        .write_all(b"Argus")
+        .write_all(b"ShadowsManager")
         .and_then(|()| file.sync_all())
         .and_then(|()| super::standard_access::check(destination, &file));
     drop(file);

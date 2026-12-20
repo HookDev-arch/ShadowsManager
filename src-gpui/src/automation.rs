@@ -149,7 +149,7 @@ enum Running {
 
 /// The program an AI client is to start for the running image `exe`: a
 /// copy's original, which lasts (an administrator copy's `source`, the
-/// `installed` argus.exe for an interface copy), or `exe` itself, as well
+/// `installed` shadowsmanager.exe for an interface copy), or `exe` itself, as well
 /// where the original is not known.
 fn program(
     exe: PathBuf,
@@ -322,13 +322,15 @@ pub fn run_mode(identifier: &str) -> Option<i32> {
     // A client that starts the bridge again as soon as the installer ends it
     // would keep the installer from replacing this file (GitHub issue 699).
     if std::env::current_exe().is_ok_and(|exe| argus_app::installing::underway(&exe)) {
-        eprintln!("argus --mcp: Argus is being updated; connect again once the update is done");
+        eprintln!(
+            "shadowsmanager --mcp: ShadowsManager is being updated; connect again once the update is done"
+        );
         return Some(1);
     }
     let name = match user_pipe::name(identifier) {
         Ok(name) => name,
         Err(code) => {
-            eprintln!("argus --mcp: the pipe could not be named (error {code})");
+            eprintln!("shadowsmanager --mcp: the pipe could not be named (error {code})");
             return Some(1);
         }
     };
@@ -348,7 +350,10 @@ pub fn run_mode(identifier: &str) -> Option<i32> {
 }
 
 fn bridge_failure(error: &std::io::Error) -> String {
-    format!("argus --mcp: stdio: {}", argus_core::diagnostics::io(error))
+    format!(
+        "shadowsmanager --mcp: stdio: {}",
+        argus_core::diagnostics::io(error)
+    )
 }
 
 struct Bridge {
@@ -375,7 +380,7 @@ impl mcp::Backend for Bridge {
             Ok(Reply::Answer(answer)) => Ok(answer),
             Ok(Reply::Refused { message, .. }) => Err(message),
             Err(_) => Err(
-                "Argus answered in a form this program cannot read: the two are different versions. Restart Argus."
+                "ShadowsManager answered in a form this program cannot read: the two are different versions. Restart ShadowsManager."
                     .to_owned(),
             ),
         }
@@ -394,12 +399,12 @@ impl mcp::Backend for Bridge {
 fn unreachable_reason(identifier: &str, code: u32) -> String {
     match code {
         2 if crate::instance::running(identifier) => {
-            "AI access is turned off in Argus. Turn it on in Argus under Settings > AI access, then try again.".to_owned()
+            "AI access is turned off in ShadowsManager. Turn it on under Settings > AI access, then try again.".to_owned()
         }
-        2 => "Argus is not running. Start Argus, then try again.".to_owned(),
-        121 | 231 | 1460 => "Argus is busy answering another request. Try again.".to_owned(),
-        5 | 109 | 232 | 233 => "Argus did not answer: it answers only programs of the same Windows user that are not sandboxed. Start the AI client as that user, outside any sandbox.".to_owned(),
-        code => format!("Argus could not be reached (system error {code})."),
+        2 => "ShadowsManager is not running. Start ShadowsManager, then try again.".to_owned(),
+        121 | 231 | 1460 => "ShadowsManager is busy answering another request. Try again.".to_owned(),
+        5 | 109 | 232 | 233 => "ShadowsManager did not answer: it answers only programs of the same Windows user that are not sandboxed. Start the AI client as that user, outside any sandbox.".to_owned(),
+        code => format!("ShadowsManager could not be reached (system error {code})."),
     }
 }
 
@@ -412,10 +417,12 @@ mod tests {
 
     #[test]
     fn a_copy_names_the_program_it_was_made_from() {
-        let installed = PathBuf::from(r"C:\Program Files\Argus\argus.exe");
-        let portable = PathBuf::from(r"D:\Contoso\Argus\argus.exe");
-        let interface = PathBuf::from(r"C:\Program Files\Argus Privileged\argus-taskmgr-ui.exe");
-        let admin = PathBuf::from(r"D:\Contoso\Copies\argus-admin.exe");
+        let installed = PathBuf::from(r"C:\Program Files\Argus\shadowsmanager.exe");
+        let portable = PathBuf::from(r"D:\Contoso\Argus\shadowsmanager.exe");
+        let interface = PathBuf::from(
+            r"C:\Program Files\ShadowsManager Privileged\shadowsmanager-taskmgr-ui.exe",
+        );
+        let admin = PathBuf::from(r"D:\Contoso\Copies\shadowsmanager-admin.exe");
         let found = |path: &PathBuf| {
             let path = path.clone();
             move || Some(path)
@@ -477,7 +484,7 @@ mod tests {
         let at = |ms| Some(ProcessBirthMs(ms));
         let earlier = sample(vec![
             row(10, 0, 1, "Contoso.exe"),
-            row(20, 10, 2, "argus.exe"),
+            row(20, 10, 2, "shadowsmanager.exe"),
         ]);
         let mut cache = None;
         assert_eq!(
@@ -491,7 +498,7 @@ mod tests {
         assert_eq!(cached_client(&mut cache, &earlier, 20, None), None);
         let later = sample(vec![
             row(11, 0, 3, "Contoso2.exe"),
-            row(20, 11, 4, "argus.exe"),
+            row(20, 11, 4, "shadowsmanager.exe"),
         ]);
         assert_eq!(
             cached_client(&mut cache, &later, 20, at(4)).as_deref(),

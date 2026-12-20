@@ -67,12 +67,12 @@ writeFileSync(
   JSON.stringify({ language, theme: option("--theme", "dark"), closeToTray: false, updateCheck: false, ...needs.settings }),
 );
 // The development build is enough to look at the interface; measure with --release.
-const source = option("--executable", flag("--release") ? "target/release/argus.exe" : "target/debug/argus.exe");
+const source = option("--executable", flag("--release") ? "target/release/shadowsmanager.exe" : "target/debug/shadowsmanager.exe");
 assert(existsSync(source), `${source} is missing: build it first`);
 // The instance runs a copy, so that a rebuild meanwhile neither waits on nor
 // replaces it. The copy is removed afterwards (it is the bulk of the output)
 // unless --keep-executable keeps it as the program of a later comparison.
-const executable = resolve(output, "argus.exe");
+const executable = resolve(output, "shadowsmanager.exe");
 copyFileSync(source, executable);
 const found = windowProbe(option("--probe"));
 const probe = found.path;

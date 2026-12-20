@@ -1,5 +1,5 @@
 //! Where Argus keeps what runs with elevated rights: one folder in Program
-//! Files, `Argus Privileged` (`Argus Privileged Dev` for a development build),
+//! Files, `ShadowsManager Privileged` (`ShadowsManager Privileged Dev` for a development build),
 //! whose programs have fixed names. The service and the task manager
 //! replacement live at its top, administrator startup in `runtime`, and the
 //! sensor driver's setup in `setup`.
@@ -40,7 +40,7 @@ pub(crate) const LEGACY_SETUP: &str = "Argus Sensor Setup";
 /// How many replaced programs of one name may still be running.
 const ASIDE_LIMIT: u32 = 9;
 
-/// The folder itself: `Argus Privileged` in Program Files, or `Argus
+/// The folder itself: `ShadowsManager Privileged` in Program Files, or `Argus
 /// Privileged Dev` for a development build.
 pub(crate) fn root() -> Result<PathBuf> {
     let raw = unsafe { SHGetKnownFolderPath(&FOLDERID_ProgramFiles, KF_FLAG_DEFAULT, None) }
@@ -50,9 +50,9 @@ pub(crate) fn root() -> Result<PathBuf> {
         CoTaskMemFree(Some(raw.0.cast()));
     }
     Ok(PathBuf::from(base?).join(if cfg!(debug_assertions) {
-        "Argus Privileged Dev"
+        "ShadowsManager Privileged Dev"
     } else {
-        "Argus Privileged"
+        "ShadowsManager Privileged"
     }))
 }
 
@@ -347,24 +347,33 @@ mod tests {
 
     #[test]
     fn aside_names_are_numbered_and_recognized() {
-        assert_eq!(aside("argus-taskmgr-ui", 1), "argus-taskmgr-ui.old.exe");
-        assert_eq!(aside("argus-taskmgr-ui", 3), "argus-taskmgr-ui.old-3.exe");
+        assert_eq!(
+            aside("shadowsmanager-taskmgr-ui", 1),
+            "shadowsmanager-taskmgr-ui.old.exe"
+        );
+        assert_eq!(
+            aside("shadowsmanager-taskmgr-ui", 3),
+            "shadowsmanager-taskmgr-ui.old-3.exe"
+        );
         for nth in 1..=ASIDE_LIMIT {
-            assert!(is_aside("argus-admin", &aside("argus-admin", nth)));
+            assert!(is_aside(
+                "shadowsmanager-admin",
+                &aside("shadowsmanager-admin", nth)
+            ));
         }
-        assert!(is_aside("argus-admin", "ARGUS-ADMIN.OLD.EXE"));
+        assert!(is_aside("shadowsmanager-admin", "ARGUS-ADMIN.OLD.EXE"));
         for name in [
-            "argus-admin.exe",
-            "argus-admin.old",
-            "argus-admin.old-1.exe",
-            "argus-admin.old-02.exe",
-            "argus-admin.old-10.exe",
-            "argus-admin.old-x.exe",
-            "argus-admin.old.exe.tmp",
-            "argus-service.old.exe",
-            "other-argus-admin.old.exe",
+            "shadowsmanager-admin.exe",
+            "shadowsmanager-admin.old",
+            "shadowsmanager-admin.old-1.exe",
+            "shadowsmanager-admin.old-02.exe",
+            "shadowsmanager-admin.old-10.exe",
+            "shadowsmanager-admin.old-x.exe",
+            "shadowsmanager-admin.old.exe.tmp",
+            "shadowsmanager-service.old.exe",
+            "other-shadowsmanager-admin.old.exe",
         ] {
-            assert!(!is_aside("argus-admin", name), "{name}");
+            assert!(!is_aside("shadowsmanager-admin", name), "{name}");
         }
     }
 

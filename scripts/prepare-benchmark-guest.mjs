@@ -4,7 +4,7 @@ import { spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
 const root = resolve(import.meta.dirname, "..");
 const payload = join(root, "target/pve-benchmark/payload");
-for (const name of ["resources/app.json", "scripts/measure-windows-interaction.mjs", "scripts/vm-desktop-agent.mjs", "scripts/register-vm-desktop-agent.ps1", "scripts/configure-vm-ssh.ps1", "scripts/lib/owned-test.mjs", "target/release/argus.exe", "target/interaction-tools/interaction.exe", "target/interaction-tools/idle-worker.exe"]) {
+for (const name of ["resources/app.json", "scripts/measure-windows-interaction.mjs", "scripts/vm-desktop-agent.mjs", "scripts/register-vm-desktop-agent.ps1", "scripts/configure-vm-ssh.ps1", "scripts/lib/owned-test.mjs", "target/release/shadowsmanager.exe", "target/interaction-tools/interaction.exe", "target/interaction-tools/idle-worker.exe"]) {
   const destination = join(payload, name);
   mkdirSync(resolve(destination, ".."), { recursive: true });
   copyFileSync(join(root, name), destination);

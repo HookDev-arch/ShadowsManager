@@ -11,7 +11,7 @@ fn main() {
     println!("cargo:rustc-env=ARGUS_VERSION={}", version.full);
     println!("cargo:rustc-env=ARGUS_BUILD_NUMBER={}", version.build);
     app_resource::configure(&app_resource::Program {
-        bin: "argus",
+        bin: "shadowsmanager",
         description: None,
         icon: true,
         version: &version.full,
@@ -35,8 +35,8 @@ fn main() {
             })
         });
     let code = if let Some(path) = assets {
-        let launcher = path.join("argus-taskmgr-launcher.exe");
-        let recover = path.join("argus-taskmgr-recover.exe");
+        let launcher = path.join("shadowsmanager-taskmgr-launcher.exe");
+        let recover = path.join("shadowsmanager-taskmgr-recover.exe");
         assert!(
             launcher.is_file() && recover.is_file(),
             "task manager helpers must be built first"

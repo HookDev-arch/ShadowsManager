@@ -699,7 +699,8 @@ mod tests {
     fn recovery_revokes_only_the_exact_argus_value_without_runtime_records() {
         let scratch = Scratch::new();
         let path = format!(r"{}\taskmgr.exe", scratch.0);
-        let expected = super::super::replacement(Path::new(r"C:\Program Files\Argus Privileged"));
+        let expected =
+            super::super::replacement(Path::new(r"C:\Program Files\ShadowsManager Privileged"));
         // An absent key stays absent, including repeated recovery attempts.
         remove_owned_in(HKEY_CURRENT_USER, &path, &expected).unwrap();
         assert!(
@@ -710,7 +711,7 @@ mod tests {
         let key = create_in(HKEY_CURRENT_USER, &path).unwrap();
         for foreign in [
             Value::string("other.exe"),
-            Value::string(r#""C:\other\argus-taskmgr-launcher.exe" --task-manager"#),
+            Value::string(r#""C:\other\shadowsmanager-taskmgr-launcher.exe" --task-manager"#),
             Value {
                 kind: REG_EXPAND_SZ.0,
                 bytes: expected.bytes.clone(),
@@ -747,7 +748,7 @@ mod tests {
     #[test]
     fn recovery_preserves_read_only_foreign_values_and_reports_own_write_failures() {
         let scratch = Scratch::new();
-        let expected = Value::string("argus-launcher --task-manager");
+        let expected = Value::string("shadowsmanager-launcher --task-manager");
         let foreign = Value::string("another-debugger");
         let key = create_in(HKEY_CURRENT_USER, &scratch.0).unwrap();
         let sid = security::current_sid().unwrap();

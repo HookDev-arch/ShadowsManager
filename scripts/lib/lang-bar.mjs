@@ -51,7 +51,7 @@ const n = (v) => Math.round(v * 100) / 100;
 // Relative link from one README to another; the current README links to its
 // own heading so GitHub does not auto-wrap the active <img> in a raw SVG link.
 export function readmeHref(fromFile, targetFile) {
-  if (fromFile === targetFile) return "#argus";
+  if (fromFile === targetFile) return "#shadowsmanager";
   const fromDir = fromFile.includes("/") ? fromFile.slice(0, fromFile.lastIndexOf("/")) : "";
   const targetDir = targetFile.includes("/") ? targetFile.slice(0, targetFile.lastIndexOf("/")) : "";
   if (fromDir === targetDir) return targetFile.slice(targetDir ? targetDir.length + 1 : 0);

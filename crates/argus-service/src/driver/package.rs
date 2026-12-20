@@ -97,7 +97,7 @@ pub(super) fn download(expected: &Manifest) -> Result<Vec<u8>> {
                 attempt.error("unexpected download host")
             }
         }))
-        .user_agent(concat!("Argus/", env!("CARGO_PKG_VERSION")))
+        .user_agent(concat!("ShadowsManager/", env!("CARGO_PKG_VERSION")))
         .build()
         .map_err(|error| download_error("PawnIO HTTP client", &error))?;
     let response = client

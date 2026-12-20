@@ -57,7 +57,7 @@ pub fn follow_layout_once(id: &str) {
     }
     let id = id.to_owned();
     let spawned = std::thread::Builder::new()
-        .name("argus-admin-layout".into())
+        .name("shadowsmanager-admin-layout".into())
         .spawn(move || argus_service::admin::follow_layout(&id));
     if let Err(error) = spawned {
         argus_core::diagnostics::warn(

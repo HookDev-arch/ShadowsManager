@@ -12,7 +12,7 @@
 
 ### 核心运行时与端口
 
-`admin.rs` 在创建窗口前处理管理员启动和权限交接。设置页立即应用切换，引导在结束时应用，详见[管理员启动](administrator-startup.md)。安装和卸载前，`argus.exe --argus-close-copies` 结束管理员启动和任务管理器替换目录中的界面副本，释放单实例锁和待替换的文件。
+`admin.rs` 在创建窗口前处理管理员启动和权限交接。设置页立即应用切换，引导在结束时应用，详见[管理员启动](administrator-startup.md)。安装和卸载前，`shadowsmanager.exe --shadowsmanager-close-copies` 结束管理员启动和任务管理器替换目录中的界面副本，释放单实例锁和待替换的文件。
 
 `native_runtime.rs` 提供静态类型的 `HostServices`（`Host`）、合并的 `HostEvent` 队列及主线程调度，不使用动态服务定位器。`Host` 持有的状态定义在不引用它的模块中：快捷键的规则与状态机在 `hotkey.rs`，更新的状态在 `update_state.rs`，托盘锚点的几何在 `tray_anchor.rs`。
 
@@ -439,11 +439,11 @@ v0.5.0 及更早版本写下的完整文件在下次保存时精简；新版本�
 
 ## AI 访问
 
-设置 `aiAccess` 开启期间，`src-gpui/src/automation.rs` 在后台线程运行只读的管道服务；AI 客户端启动的 `argus.exe --mcp` 是 stdio 桥接进程，把 MCP 工具调用转成管道请求。查询的种类、回答与 MCP 协议在 `argus_app::automation`，管道在 `argus_service::user_pipe`。用户说明见[AI 访问](../guide/settings/ai-access.md)。
+设置 `aiAccess` 开启期间，`src-gpui/src/automation.rs` 在后台线程运行只读的管道服务；AI 客户端启动的 `shadowsmanager.exe --mcp` 是 stdio 桥接进程，把 MCP 工具调用转成管道请求。查询的种类、回答与 MCP 协议在 `argus_app::automation`，管道在 `argus_service::user_pipe`。用户说明见[AI 访问](../guide/settings/ai-access.md)。
 
 ### 管道与身份核对
 
-管道为 `\\.\pipe\Argus.Automation.<标识>.<会话>.<用户 SID>`，以 `FILE_FLAG_FIRST_PIPE_INSTANCE` 独占创建，只有一个实例，拒绝远程连接。DACL 只允许当前用户读写，完整性标签为中等，低完整性进程无法写入。
+管道为 `\\.\pipe\ShadowsManager.Automation.<标识>.<会话>.<用户 SID>`，以 `FILE_FLAG_FIRST_PIPE_INSTANCE` 独占创建，只有一个实例，拒绝远程连接。DACL 只允许当前用户读写，完整性标签为中等，低完整性进程无法写入。
 
 服务端按客户端令牌核对：同一用户、不在 AppContainer 中、完整性不低于中等。桥接按同样的条件核对服务端的令牌；Argus 以管理员身份运行时，中等完整性的桥接同样可以读取其令牌，无法读取时拒绝连接。
 
@@ -558,7 +558,7 @@ v0.5.0 及更早版本写下的完整文件在下次保存时精简；新版本�
 
 ### 经桌面外壳启动
 
-管理员权限的进程以普通权限启动程序时，辅助进程 `argus.exe --argus-run-task` 作为桌面外壳进程的子进程创建，继承外壳的令牌。这是账户原有的标准令牌，属于交互登录会话，盘符映射和设备命名空间与桌面一致。
+管理员权限的进程以普通权限启动程序时，辅助进程 `shadowsmanager.exe --shadowsmanager-run-task` 作为桌面外壳进程的子进程创建，继承外壳的令牌。这是账户原有的标准令牌，属于交互登录会话，盘符映射和设备命名空间与桌面一致。
 
 以父进程方式创建的子进程沿用创建者的环境变量，辅助进程因此在启动目标之前按自身账户重建环境。
 
@@ -574,7 +574,7 @@ v0.5.0 及更早版本写下的完整文件在下次保存时精简；新版本�
 
 **运行新任务**只使用与 Argus 同一账户且未提升的外壳，其余情况使用过滤令牌，任务保持 Argus 所在的账户。
 
-安装程序完成页的**启动 Argus** 与应用内更新后的重新启动（`argus.exe --argus-launch-installed`）交给桌面账户的外壳。UAC 采用其他管理员的凭据时，Argus 仍以桌面账户运行，令牌和登录会话与之后从快捷方式启动时相同。外壳自身已提升（关闭 UAC 或内置 Administrator 账户）时直接启动，结果与该环境下的其他启动方式一致。
+安装程序完成页的**启动 Argus** 与应用内更新后的重新启动（`shadowsmanager.exe --shadowsmanager-launch-installed`）交给桌面账户的外壳。UAC 采用其他管理员的凭据时，Argus 仍以桌面账户运行，令牌和登录会话与之后从快捷方式启动时相同。外壳自身已提升（关闭 UAC 或内置 Administrator 账户）时直接启动，结果与该环境下的其他启动方式一致。
 
 ### 多身份启动与一次性提权助手
 
@@ -584,7 +584,7 @@ v0.5.0 及更早版本写下的完整文件在下次保存时精简；新版本�
   打开文档或链接时，工作线程以已验证的目标账户身份读取用户环境，随后恢复调用者身份并启动关联程序。尚未加载账户配置时的环境差异见[已知问题](../known-issues.md)。
 - **SYSTEM 与 TrustedInstaller**：在管理员工作线程中复制 `winlogon.exe` 的 SYSTEM 令牌并用 `ImpersonationScope` RAII 守卫管理临时模拟（离开作用域自动 `RevertToSelf`）。选择 TrustedInstaller 时按需启动该服务并校验固定服务 SID，复制主令牌后设置交互会话 ID 与对应环境块。
 - **其他用户（管理员）与启用全部特权**：通过 `LogonUserW` 与 `TokenLinkedToken` 取得提升令牌，由 Secondary Logon 配置窗口站与桌面访问控制。勾选**启用全部特权**时，通过 `AdjustTokenPrivileges` 启用目标主令牌中的全部特权。
-- **一次性 UAC 助手**：常驻特权服务 `ArgusPrivileged` 不开放任意程序启动接口。标准权限下需要管理员能力时，宿主创建单实例本机命名管道，以 `runas` 拉起 `argus.exe --argus-run-task-elevated` 并核对子进程 PID。命令行与诊断日志均不写入命令、用户名或密码，由 `tasks/command_line.rs` 负责环境展开与命令行构造。
+- **一次性 UAC 助手**：特权服务 `ShadowsManagerPrivileged` 不开放程序启动。需要管理员能力时，宿主通过单实例命名管道，以 `runas` 启动 `shadowsmanager.exe --shadowsmanager-run-task-elevated` 并核对 PID。命令行和日志不含命令、用户名或密码；环境与命令行由 `tasks/command_line.rs` 构造。
 
 ### 按运行身份打开文档与链接
 
@@ -608,7 +608,7 @@ v0.5.0 及更早版本写下的完整文件在下次保存时精简；新版本�
 
 `SHOpenFolderAndSelectItems` 以文件夹的默认动词打开文件夹，与双击文件夹相同，再在外壳登记的窗口中选中文件。文件管理器没有向外壳登记窗口时只打开文件夹，外壳等待约 20 秒后返回 `E_ABORT`。登记的程序不存在时，外壳显示错误对话框并等待关闭。
 
-因此该调用放在辅助进程 `argus.exe --argus-reveal` 中，Argus 不等待它结束，辅助进程最多停留 60 秒。调用以 `E_ABORT` 与取消之外的错误结束时，辅助进程改用资源管理器。路径以 UTF-8 的十六进制传递，避开命令行的引号与环境变量展开。
+因此该调用放在辅助进程 `shadowsmanager.exe --shadowsmanager-reveal` 中，Argus 不等待它结束，辅助进程最多停留 60 秒。调用以 `E_ABORT` 与取消之外的错误结束时，辅助进程改用资源管理器。路径以 UTF-8 的十六进制传递，避开命令行的引号与环境变量展开。
 
 管理员权限的进程调用该接口时，文件管理器同样以管理员权限启动。管理员权限的 Argus 因此经桌面外壳以普通权限启动辅助进程，见[以普通权限启动程序](#以普通权限启动程序)；无法启动时改用资源管理器。
 
@@ -618,7 +618,7 @@ v0.5.0 及更早版本写下的完整文件在下次保存时精简；新版本�
 
 安装程序退出运行中的界面副本，更新已有管理员启动记录并刷新特权服务。通过管理员启动或任务管理器替换运行的安装版仍可应用内更新，免安装版提供下载入口。
 
-`--argus-updater-check` 在启动界面前返回安装类型，供打包流程检查。
+`--shadowsmanager-updater-check` 在启动界面前返回安装类型，供打包流程检查。
 
 ## 新版本通知
 

@@ -202,7 +202,7 @@ mod native {
     use super::uac_pipe;
     use super::{ErrorKind, Existing, TaskError, quote, split_command, valid, wide};
 
-    const HELPER_ARG_PREFIX: &str = "--argus-run-task";
+    const HELPER_ARG_PREFIX: &str = "--shadowsmanager-run-task";
     pub(super) const HELPER_ARG: &str = HELPER_ARG_PREFIX;
     /// Helper exit codes about the helper itself, never a Win32 error from the
     /// launch it was asked for. Bit 29 marks application-defined codes; the values
@@ -1148,7 +1148,7 @@ mod tests {
 
     #[cfg(windows)]
     #[test]
-    #[ignore = "needs ARGUS_TASKS_HOST=<built argus.exe>: its helper starts dllhost.exe under the desktop shell, which exits at once without a window"]
+    #[ignore = "needs ARGUS_TASKS_HOST=<built shadowsmanager.exe>: its helper starts dllhost.exe under the desktop shell, which exits at once without a window"]
     fn live_shell_helper() {
         let host = std::env::var("ARGUS_TASKS_HOST").expect("ARGUS_TASKS_HOST");
         let (shell, _) = shell();

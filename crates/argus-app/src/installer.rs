@@ -53,9 +53,9 @@ mod native {
 
     use crate::tasks::{Handle, token_buffer};
 
-    const ARG: &str = "--argus-installer-copy";
-    /// `--argus-installer-folder <folder> <window> <LANGID>`, from the install page.
-    const FOLDER_ARG: &str = "--argus-installer-folder";
+    const ARG: &str = "--shadowsmanager-installer-copy";
+    /// `--shadowsmanager-installer-folder <folder> <window> <LANGID>`, from the install page.
+    const FOLDER_ARG: &str = "--shadowsmanager-installer-folder";
     const MAX_LOCKERS: usize = 4096;
 
     fn native_code(code: u32) -> String {
@@ -397,7 +397,7 @@ mod native {
         info.Process.dwProcessId != std::process::id()
             && target
                 .file_name()
-                .is_some_and(|name| name.eq_ignore_ascii_case("argus.exe"))
+                .is_some_and(|name| name.eq_ignore_ascii_case("shadowsmanager.exe"))
             && info.Process.ProcessStartTime != FILETIME::default()
             && ![RmService, RmCritical, RmExplorer].contains(&info.ApplicationType)
             && image.is_some_and(|path| names_target(path, target))
@@ -405,7 +405,7 @@ mod native {
 
     /// Whether a process's image path names `target`, which `canonicalize`
     /// resolved. A process started through a short (8.3) name reports its
-    /// image by it, as `C:\PROGRA~1\Argus\argus.exe`: resolved as the target
+    /// image by it, as `C:\PROGRA~1\Argus\shadowsmanager.exe`: resolved as the target
     /// was, it names the installed file by its long names.
     fn names_target(image: &Path, target: &Path) -> bool {
         same_path(image, target)
@@ -910,7 +910,7 @@ mod native {
         text.push_str(&tr!("installer.locationEffect"));
         let default = argus_service::folder::program_files()
             .unwrap_or_else(|| PathBuf::from(r"C:\Program Files"))
-            .join("Argus");
+            .join("ShadowsManager");
         // The same name directly below this drive's root, unless that is it.
         let example = dir
             .to_str()
@@ -1027,7 +1027,7 @@ mod native {
         if !target.is_absolute()
             || !target
                 .file_name()
-                .is_some_and(|name| name.eq_ignore_ascii_case("argus.exe"))
+                .is_some_and(|name| name.eq_ignore_ascii_case("shadowsmanager.exe"))
         {
             return Some(87);
         }
@@ -1208,7 +1208,7 @@ mod native {
                 unsafe { CoCreateGuid() }.unwrap()
             ));
             std::fs::create_dir(&directory).unwrap();
-            let target = directory.join("argus.exe");
+            let target = directory.join("shadowsmanager.exe");
             let source = directory.join("replacement.exe");
             std::fs::write(&source, b"replacement program").unwrap();
             std::fs::write(&target, b"unchanged program").unwrap();
@@ -1317,8 +1317,8 @@ mod native {
                 LOCKFILE_EXCLUSIVE_LOCK, LOCKFILE_FAIL_IMMEDIATELY, LockFileEx,
             };
             use windows::Win32::System::IO::OVERLAPPED;
-            let directory = scratch("argus-installer-copy-test");
-            let target = directory.join("argus.exe");
+            let directory = scratch("shadowsmanager-installer-copy-test");
+            let target = directory.join("shadowsmanager.exe");
             let source = directory.join("replacement.exe");
             let original = b"the installed program, which must stay whole".to_vec();
             std::fs::write(&target, &original).unwrap();
@@ -1346,13 +1346,17 @@ mod native {
             };
             assert_eq!(blocked.failure.unwrap().stage, "copy program bytes");
             assert_eq!(std::fs::read(&target).unwrap(), original);
-            assert_eq!(names(&directory), ["argus.exe", "replacement.exe"]);
+            assert_eq!(names(&directory), ["shadowsmanager.exe", "replacement.exe"]);
             drop(lock);
             // What a power cut during an earlier copy leaves is replaced.
-            std::fs::write(directory.join("argus.exe.partial"), b"part of a program").unwrap();
+            std::fs::write(
+                directory.join("shadowsmanager.exe.partial"),
+                b"part of a program",
+            )
+            .unwrap();
             assert!(copy_main(&source, &target, &mut log).is_ok());
             assert_eq!(std::fs::read(&target).unwrap(), replacement);
-            assert_eq!(names(&directory), ["argus.exe", "replacement.exe"]);
+            assert_eq!(names(&directory), ["shadowsmanager.exe", "replacement.exe"]);
             let path = log.path.clone();
             drop(log);
             if let Some(path) = path {
@@ -1363,8 +1367,8 @@ mod native {
 
         #[test]
         fn a_program_that_cannot_be_replaced_stays_and_the_copy_is_removed() {
-            let directory = scratch("argus-installer-replace-test");
-            let target = directory.join("argus.exe");
+            let directory = scratch("shadowsmanager-installer-replace-test");
+            let target = directory.join("shadowsmanager.exe");
             let source = directory.join("replacement.exe");
             std::fs::write(&target, b"installed program").unwrap();
             std::fs::write(&source, b"replacement program").unwrap();
@@ -1383,7 +1387,7 @@ mod native {
                 })
             );
             assert_eq!(std::fs::read(&target).unwrap(), b"installed program");
-            assert_eq!(names(&directory), ["argus.exe", "replacement.exe"]);
+            assert_eq!(names(&directory), ["shadowsmanager.exe", "replacement.exe"]);
             drop(held);
             assert!(copy_main(&source, &target, &mut log).is_ok());
             assert_eq!(std::fs::read(&target).unwrap(), b"replacement program");
@@ -1397,18 +1401,18 @@ mod native {
 
         #[test]
         fn shutdown_requires_the_exact_image_and_a_non_service_process() {
-            let target = Path::new(r"C:\Program Files\Argus\argus.exe");
+            let target = Path::new(r"C:\Program Files\Argus\shadowsmanager.exe");
             let mut info = RM_PROCESS_INFO::default();
             info.Process.dwProcessId = 10;
             info.Process.ProcessStartTime.dwLowDateTime = 42;
             assert!(may_close(
                 &info,
-                Some(Path::new(r"\\?\C:\PROGRAM FILES\Argus\argus.exe")),
+                Some(Path::new(r"\\?\C:\PROGRAM FILES\Argus\shadowsmanager.exe")),
                 target
             ));
             for image in [
                 None,
-                Some(Path::new(r"C:\Other\argus.exe")),
+                Some(Path::new(r"C:\Other\shadowsmanager.exe")),
                 Some(Path::new(r"C:\Guard\SGuard64.exe")),
             ] {
                 assert!(!may_close(&info, image, target));
@@ -1423,7 +1427,7 @@ mod native {
         #[ignore = "subprocess fixture, run by a parent test"]
         fn running_instance_fixture() {
             // The running program holds its own image, as an Argus in the
-            // tray holds the installed argus.exe.
+            // tray holds the installed shadowsmanager.exe.
             let directory = PathBuf::from(std::env::var_os("ARGUS_INSTALLER_TEST_DIR").unwrap());
             std::fs::write(directory.join("ready"), b"").unwrap();
             std::thread::sleep(Duration::from_secs(60));
@@ -1443,10 +1447,10 @@ mod native {
         #[test]
         fn an_instance_started_through_a_short_name_is_closed() {
             // Started through a short name, a process reports its image by
-            // it, as `C:\PROGRA~1\Argus\argus.exe`: it is still the installed
+            // it, as `C:\PROGRA~1\Argus\shadowsmanager.exe`: it is still the installed
             // program. A folder name with spaces has a short name.
             let directory = scratch("argus installer short name test");
-            let target = directory.join("argus.exe");
+            let target = directory.join("shadowsmanager.exe");
             std::fs::copy(std::env::current_exe().unwrap(), &target).unwrap();
             let Some(short) = short_name(&target) else {
                 eprintln!("skipped: this volume makes no short names");
@@ -1499,12 +1503,12 @@ mod native {
         #[test]
         fn path_identity_preserves_windows_unicode_and_unc_names() {
             assert!(same_path(
-                Path::new(r"\\?\UNC\server\share\argus.exe"),
+                Path::new(r"\\?\UNC\server\share\shadowsmanager.exe"),
                 Path::new(r"\\SERVER\share\ARGUS.EXE")
             ));
             let mut left: Vec<u16> = r"C:\".encode_utf16().collect();
             left.push(0xd800);
-            left.extend(r"\argus.exe".encode_utf16());
+            left.extend(r"\shadowsmanager.exe".encode_utf16());
             let mut right = left.clone();
             right[3] = 0xd801;
             assert!(!same_path(
@@ -1516,11 +1520,11 @@ mod native {
         #[test]
         fn write_probe_preserves_bytes_and_reports_sharing_violations() {
             let directory = std::env::temp_dir().join(format!(
-                "argus-installer-test-{:?}",
+                "shadowsmanager-installer-test-{:?}",
                 unsafe { CoCreateGuid() }.unwrap()
             ));
             std::fs::create_dir(&directory).unwrap();
-            let target = directory.join("argus.exe");
+            let target = directory.join("shadowsmanager.exe");
             let original = b"installer preflight must not change this file";
             std::fs::write(&target, original).unwrap();
             let mut log = Journal::new();

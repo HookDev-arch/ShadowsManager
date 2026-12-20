@@ -13,7 +13,6 @@
 | [`signing.yml`](signing.md#验证工作流) | 手动运行 | 构建双架构产物、执行 `evsign` 签名并验证安装与全部特权副本 |
 | [`nightly.yml`](#nightly) | 每天 18:23 UTC（北京时间 02:23）、手动运行 | 对 `main` 运行开发机上不能运行的检查 |
 | [`release.yml`](#release) | 推送 `v*` 标签 | 核对标签，构建、签名并发布 GitHub Release |
-| [`website.yml`](#website) | 手动运行、发布完成后调用 | 以已发布的稳定版构建并部署官网 |
 | [`winget.yml`](#winget) | 手动运行、稳定版发布完成后调用 | 生成、校验并向 `microsoft/winget-pkgs` 提交 WinGet 清单 |
 | [`comment-guard.yml`](#comment-guard) | 发表或编辑 issue、拉取请求与讨论的评论 | 折叠要求运行“下载并直接执行”命令的评论，并在该处警告 |
 | [`issue-triage.yml`](#issue-triage) | 打开、编辑、标记或关闭 issue 与拉取请求，以及发表评论 | 维护状态标签、执行评论指令、提示缺截图与重复新增的文件 |
@@ -105,7 +104,7 @@ nightly 的任务如下：
 
 ```powershell
 node scripts/upgrade-smoke.mjs <旧安装包> <新安装包>
-node scripts/privileged-smoke.mjs <已安装的 argus.exe>
+node scripts/privileged-smoke.mjs <已安装的 shadowsmanager.exe>
 node scripts/live-tests.mjs [组名…]   # --list 列出各组
 ```
 
@@ -124,7 +123,7 @@ node scripts/live-tests.mjs [组名…]   # --list 列出各组
 
 ### website
 
-[`website.yml`](../../.github/workflows/website.yml) 可对 `main` 手动运行，也在发布完成后由 `release.yml` 调用。工作流以已发布的稳定版构建文档和下载页，同步两条更新清单，再逐项校验公网下载、更新清单、官网页面和域名跳转。配置见[官网与发行镜像](website.md)。
+ShadowsManager 目前不部署独立网站。发布文件、更新清单和项目文档由 GitHub 仓库与 GitHub Releases 提供。旧版网站源码的说明见[官网与发行镜像](website.md)。
 
 ### WinGet
 
@@ -283,7 +282,7 @@ pnpm commitlint --message "feat(ui): 新功能"  # 检查一条信息
 
 发布工作流把 `ARGUS_BUILD_METADATA` 置空后构建，并在静默安装后核对 EXE 的版本。本地构建也可用这个变量指定元数据，置空则不附加。
 
-打包脚本通过无窗口的 `--argus-build-info` 模式读取实际 EXE 的版本与构建类型，拒绝开发配置的程序或与包版本不一致的程序。
+打包脚本通过无窗口的 `--shadowsmanager-build-info` 模式读取实际 EXE 的版本与构建类型，拒绝开发配置的程序或与包版本不一致的程序。
 
 ## 更新日志的内容
 
@@ -386,7 +385,7 @@ pnpm commitlint --message "feat(ui): 新功能"  # 检查一条信息
 6. 把本地标签移到最终提交：
 
    ```bash
-   git tag -fa vX.Y.Z -m "Argus vX.Y.Z"
+   git tag -fa vX.Y.Z -m "ShadowsManager vX.Y.Z"
    ```
 
 7. 在本地核对标签与各语言的更新日志，核对的内容见[本地核对的内容](#本地核对的内容)：
@@ -461,7 +460,7 @@ git reset --hard HEAD~1
 4. 把标签移到修复后的提交。当前提交须包含发布提交。
 
    ```bash
-   git tag -fa vX.Y.Z -m "Argus vX.Y.Z"
+   git tag -fa vX.Y.Z -m "ShadowsManager vX.Y.Z"
    ```
 
 5. 在本地核对：
@@ -486,8 +485,8 @@ GitHub Release 包含以下文件：
 
 | 文件 | 说明 |
 | --- | --- |
-| `Argus_<版本>_x64-setup.exe`、`Argus_<版本>_arm64-setup.exe` | x64 与 ARM64 的 NSIS 安装程序，见[安装程序](#安装程序) |
-| `Argus_<版本>_x64.exe`、`Argus_<版本>_arm64.exe` | x64 与 ARM64 的免安装版主程序，即对应架构的 `argus.exe` |
+| `ShadowsManager_<版本>_x64-setup.exe`、`ShadowsManager_<版本>_arm64-setup.exe` | x64 与 ARM64 的 NSIS 安装程序，见[安装程序](#安装程序) |
+| `ShadowsManager_<版本>_x64.exe`、`ShadowsManager_<版本>_arm64.exe` | x64 与 ARM64 的免安装版主程序，即对应架构的 `shadowsmanager.exe` |
 | `SHA256SUMS.txt` | 上述安装程序、免安装版与下面各语言更新内容文件的 SHA-256，可用 `sha256sum -c SHA256SUMS.txt` 校验 |
 | `release-notes.<语言>.json` | 各语言签名的更新内容，0.9.0 及之后的应用按界面语言下载其一，见[更新内容的签名](#更新内容的签名) |
 | `latest.json`、`beta.json` | 应用内更新的双架构清单（含 `windows-x86_64` 与 `windows-aarch64`），附带更新内容，供 0.8.0 及之前的应用读取；只在稳定版上，见[更新通道](#更新通道) |
@@ -610,7 +609,7 @@ ML-DSA 的实现 `ml-dsa` 尚未经过审计，固定在确切的版本号上。
 
 ### 发布前的接受检查
 
-发布工作流在上传 Release 之前运行 `node scripts/update-acceptance.mjs`（`accept` 任务，x64 与 ARM64 各一次）。脚本先运行新构建的 `argus.exe --argus-verify-update <清单> <文件夹>`，按程序内置的公钥核对清单中的每个安装包与更新内容。列有后量子公钥时，这项检查要求 ML-DSA 签名通过，与客户端是否只记录结果无关。
+发布工作流在上传 Release 之前运行 `node scripts/update-acceptance.mjs`（`accept` 任务，x64 与 ARM64 各一次）。脚本先运行新构建的 `shadowsmanager.exe --shadowsmanager-verify-update <清单> <文件夹>`，按程序内置的公钥核对清单中的每个安装包与更新内容。列有后量子公钥时，这项检查要求 ML-DSA 签名通过，与客户端是否只记录结果无关。
 
 `--split <清单>` 另给出 `latest-v2.json`，新构建同样核对它及其列出的每个 `release-notes.<语言>.json`。
 
@@ -619,7 +618,7 @@ ML-DSA 的实现 `ml-dsa` 尚未经过审计，固定在确切的版本号上。
 `SHA256SUMS.txt` 与 EXE 来自同一个 Release，能替换 EXE 的人也能替换它。因此运行已发布的 EXE 之前，脚本还要求以下各项全部成立，否则该版本记为失败，不运行它：
 
 - 同一版本的安装包按 `resources/app.json` 中的公钥通过 `release.mjs check-signature`，签名取自通道清单，绑定版本号。
-- 用 7-Zip 从安装包中取出的 `$PLUGINSDIR\argus-installer.exe` 与 EXE 逐字节相同。
+- 用 7-Zip 从安装包中取出的 `$PLUGINSDIR\shadowsmanager-installer.exe` 与 EXE 逐字节相同。
 - EXE 的 PE 机器类型与架构相符。
 
 ## 更新通道
@@ -709,7 +708,7 @@ GitHub 的最新稳定版不包括 Pre-release，`releases/latest/download/` 随
 > 仅在情况严重时删除安装包。删除后，GitHub 随即对它返回 404，但代理同样可能缓存了安装包。
 
 ```bash
-gh release delete-asset vX.Y.Z Argus_X.Y.Z_x64-setup.exe
+gh release delete-asset vX.Y.Z ShadowsManager_X.Y.Z_x64-setup.exe
 ```
 
 ### 发布修订版本
@@ -760,13 +759,13 @@ NSIS 的 `SetCtlColors` 只接受编译时的颜色，因此界面使用 Argus �
 
 ### 安装位置的权限
 
-安装器写入前经 `argus_service::folder` 核对目标目录及其上层目录权限（含 Program Files 子目录）。新建目录及缺失上层目录设 Administrators 所有且不继承（仅 SYSTEM/Administrators 可写，Users 与应用包可读执行）。仅含旧版 `argus.exe` 与 `uninstall.exe` 的目录先移开重建，或就地加固权限并防目录联接删除。
+安装器写入前经 `argus_service::folder` 核对目标目录及其上层目录权限（含 Program Files 子目录）。新建目录及缺失上层目录设 Administrators 所有且不继承（仅 SYSTEM/Administrators 可写，Users 与应用包可读执行）。仅含旧版 `shadowsmanager.exe` 与 `uninstall.exe` 的目录先移开重建，或就地加固权限并防目录联接删除。
 
 非本机固定 NTFS 卷、上层目录所有者或权限不受控、或含其他文件且权限不安全的目录无法自动加固：新安装弹窗说明并提供更改位置选项，升级/被动/静默模式照常安装并将判断写入[安装检查日志](#安装检查日志)，安装器不修改上层目录权限。
 
 ### 覆盖程序与文件占用
 
-安装器解出新版程序后以内部模式按路径与创建时间退出当前目录中的旧实例；无需重设目录权限时先写入 `argus.exe.partial` 再原子替换，失败或取消时保留原程序。遇其他进程（如杀毒扫描）占用会在 1 秒内重试，仍失败则弹窗列出占用进程与错误码供重试或取消（静默模式返回非零退出码）。
+安装器解出新版程序后以内部模式按路径与创建时间退出当前目录中的旧实例；无需重设目录权限时先写入 `shadowsmanager.exe.partial` 再原子替换，失败或取消时保留原程序。遇其他进程（如杀毒扫描）占用会在 1 秒内重试，仍失败则弹窗列出占用进程与错误码供重试或取消（静默模式返回非零退出码）。
 
 ### 安装检查日志
 
@@ -794,6 +793,6 @@ node scripts/packages.mjs validate target/packages/v<版本号>/manifests/r/Ray-
 
 ## 发布到 Scoop
 
-Scoop 以官方社区桶 `ScoopInstaller/Extras` 为主渠道，分发双架构免安装单文件（`Argus_<版本>_x64.exe` 与 `Argus_<版本>_arm64.exe`）。按 Scoop 社区规范，仓库工作流不向 `ScoopInstaller/Extras` 提交仅更新版本号的拉取请求。清单通过 `checkver` 与 `autoupdate`（指向 GitHub Releases 与 `SHA256SUMS.txt`），由上游 Excavator 定时自动更新。
+Scoop 以官方社区桶 `ScoopInstaller/Extras` 为主渠道，分发双架构免安装单文件（`ShadowsManager_<版本>_x64.exe` 与 `ShadowsManager_<版本>_arm64.exe`）。按 Scoop 社区规范，仓库工作流不向 `ScoopInstaller/Extras` 提交仅更新版本号的拉取请求。清单通过 `checkver` 与 `autoupdate`（指向 GitHub Releases 与 `SHA256SUMS.txt`），由上游 Excavator 定时自动更新。
 
 `scripts/packages.mjs generate` 同步生成参考清单 `scoop/argus.json`，符合 `ScoopInstaller/Extras` 规范（4 空格缩进、标准字段顺序、SPDX 许可证与权限说明 `notes`）。`scripts/tests/packages.test.mjs` 核对发布产物命名与 `SHA256SUMS.txt` 格式，防止改动破坏上游自动更新。

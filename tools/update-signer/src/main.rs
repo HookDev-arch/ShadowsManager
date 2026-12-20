@@ -132,7 +132,7 @@ mod tests {
         let key = SecretKey::from_seed([9; 32]);
         let trusted = [PublicKey::decode(&key.public_key()).unwrap()];
         let payload = b"native installer test payload";
-        let installer = Path::new("bundle/Argus_1.2.3_arm64-setup.exe");
+        let installer = Path::new("bundle/ShadowsManager_1.2.3_arm64-setup.exe");
         let signature = pq_signed(payload, &key, "1.2.3", installer).unwrap();
         let arm64 = Artifact::Installer(Arch::Arm64);
         assert!(verify(&trusted, arm64, "1.2.3", payload, &signature).is_ok());
@@ -143,7 +143,15 @@ mod tests {
             assert!(verify(&trusted, Artifact::ReleaseNotes, "1.2.3", payload, &notes).is_ok());
         }
         // Only files the updater reads get one, and only for a release version.
-        assert!(pq_signed(payload, &key, "1.2.3", Path::new("Argus_1.2.3_x64.exe")).is_err());
+        assert!(
+            pq_signed(
+                payload,
+                &key,
+                "1.2.3",
+                Path::new("ShadowsManager_1.2.3_x64.exe")
+            )
+            .is_err()
+        );
         assert!(pq_signed(payload, &key, "latest", installer).is_err());
     }
 }

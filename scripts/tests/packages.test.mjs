@@ -46,17 +46,17 @@ function sampleWingetFiles(version = "0.8.0") {
     version,
     releaseDate: "2026-12-07",
     metadata: {
-      productName: "Argus",
-      publisher: "Argus contributors",
-      copyright: "© 2026 Argus contributors",
+      productName: "ShadowsManager",
+      publisher: "ShadowsManager contributors",
+      copyright: "© 2026 ShadowsManager contributors and Argus contributors",
     },
     installers: {
       x64: { url: assets.installer.upstream, sha256: assets.installer.sha256 },
       arm64: { url: assets.installerArm64.upstream, sha256: assets.installerArm64.sha256 },
     },
     releaseNotes: {
-      "en-US": "### Features\n\n- **Per-GPU history**: Added [history](https://argustask.com/docs/) support with `argus.exe`.",
-      "zh-CN": "### 新功能\n\n- **分显卡历史**：支持在[文档](https://argustask.com/docs/)中查看 `argus.exe` 记录。",
+      "en-US": "### Features\n\n- **Per-GPU history**: Added [history](https://argustask.com/docs/) support with `shadowsmanager.exe`.",
+      "zh-CN": "### 新功能\n\n- **分显卡历史**：支持在[文档](https://argustask.com/docs/)中查看 `shadowsmanager.exe` 记录。",
     },
   });
 }
@@ -64,7 +64,7 @@ function sampleWingetFiles(version = "0.8.0") {
 test("WinGet manifests render complete multi-file metadata with en-US defaultLocale and dual arch", () => {
   const files = sampleWingetFiles("0.8.0");
   const dir = wingetManifestDir("0.8.0");
-  assert.equal(dir, "manifests/r/Ray-lea/Argus/0.8.0");
+  assert.equal(dir, "manifests/h/HookDevArch/ShadowsManager/0.8.0");
   assert.deepEqual(Object.keys(files).sort(), [
     `${dir}/${WINGET_ID}.installer.yaml`,
     `${dir}/${WINGET_ID}.locale.en-US.yaml`,
@@ -95,35 +95,35 @@ test("WinGet manifests render complete multi-file metadata with en-US defaultLoc
   assert.match(installerYaml, /^  Silent: \/S$/m);
   assert.match(installerYaml, /^  SilentWithProgress: \/S$/m);
   assert.match(installerYaml, /^UpgradeBehavior: install$/m);
-  assert.match(installerYaml, /^ProductCode: Argus$/m);
+  assert.match(installerYaml, /^ProductCode: ShadowsManager$/m);
   assert.match(installerYaml, /^ReleaseDate: 2026-12-07$/m);
   assert.match(installerYaml, /^ElevationRequirement: elevationRequired$/m);
-  assert.match(installerYaml, /^  DefaultInstallLocation: '%ProgramFiles%\\Argus'$/m);
-  assert.match(installerYaml, /Architecture: x64\n  InstallerUrl: https:\/\/github\.com\/Ray-lea\/Argus\/releases\/download\/v0\.8\.0\/Argus_0\.8\.0_x64-setup\.exe\n  InstallerSha256: 1{64}/);
-  assert.match(installerYaml, /Architecture: arm64\n  InstallerUrl: https:\/\/github\.com\/Ray-lea\/Argus\/releases\/download\/v0\.8\.0\/Argus_0\.8\.0_arm64-setup\.exe\n  InstallerSha256: 2{64}/);
+  assert.match(installerYaml, /^  DefaultInstallLocation: '%ProgramFiles%\\ShadowsManager'$/m);
+  assert.match(installerYaml, /Architecture: x64\n  InstallerUrl: https:\/\/github\.com\/HookDev-arch\/ShadowsManager\/releases\/download\/v0\.8\.0\/ShadowsManager_0\.8\.0_x64-setup\.exe\n  InstallerSha256: 1{64}/);
+  assert.match(installerYaml, /Architecture: arm64\n  InstallerUrl: https:\/\/github\.com\/HookDev-arch\/ShadowsManager\/releases\/download\/v0\.8\.0\/ShadowsManager_0\.8\.0_arm64-setup\.exe\n  InstallerSha256: 2{64}/);
 
   const enYaml = files[`${dir}/${WINGET_ID}.locale.en-US.yaml`];
   assert.match(enYaml, /^ManifestType: defaultLocale$/m);
   assert.match(enYaml, /^PackageLocale: en-US$/m);
-  assert.match(enYaml, /^PackageUrl: https:\/\/argustask\.com\/en\/$/m);
-  assert.match(enYaml, /^PrivacyUrl: https:\/\/argustask\.com\/en\/privacy\/$/m);
+  assert.match(enYaml, /^PackageUrl: https:\/\/github\.com\/HookDev-arch\/ShadowsManager$/m);
+  assert.match(enYaml, /^PrivacyUrl: https:\/\/github\.com\/HookDev-arch\/ShadowsManager\/blob\/main\/PRIVACY\.md#english$/m);
   assert.match(enYaml, /^License: AGPL-3\.0-or-later$/m);
-  assert.match(enYaml, /^LicenseUrl: https:\/\/github\.com\/Ray-lea\/Argus\/blob\/v0\.8\.0\/LICENSE$/m);
+  assert.match(enYaml, /^LicenseUrl: https:\/\/github\.com\/HookDev-arch\/ShadowsManager\/blob\/v0\.8\.0\/LICENSE$/m);
   assert.match(enYaml, /GPUI Kit/);
   assert.match(enYaml, /14 interface languages/);
-  assert.match(enYaml, /^  DocumentUrl: https:\/\/argustask\.com\/en\/docs\/$/m);
+  assert.match(enYaml, /^  DocumentUrl: https:\/\/github\.com\/HookDev-arch\/ShadowsManager\/blob\/main\/docs-en\/guide\/README\.md$/m);
   assert.doesNotMatch(enYaml, /Tauri|SolidJS/);
-  assert.match(enYaml, /  - Per-GPU history: Added history support with argus\.exe\./);
+  assert.match(enYaml, /  - Per-GPU history: Added history support with shadowsmanager\.exe\./);
 
   const zhYaml = files[`${dir}/${WINGET_ID}.locale.zh-CN.yaml`];
   assert.match(zhYaml, /^ManifestType: locale$/m);
   assert.match(zhYaml, /^PackageLocale: zh-CN$/m);
-  assert.match(zhYaml, /^PackageUrl: https:\/\/argustask\.com\/$/m);
-  assert.match(zhYaml, /^PrivacyUrl: https:\/\/argustask\.com\/privacy\/$/m);
+  assert.match(zhYaml, /^PackageUrl: https:\/\/github\.com\/HookDev-arch\/ShadowsManager$/m);
+  assert.match(zhYaml, /^PrivacyUrl: https:\/\/github\.com\/HookDev-arch\/ShadowsManager\/blob\/main\/PRIVACY\.md#简体中文$/m);
   assert.match(zhYaml, /GPUI Kit/);
   assert.match(zhYaml, /14 种界面语言/);
-  assert.match(zhYaml, /^  DocumentUrl: https:\/\/argustask\.com\/docs\/$/m);
-  assert.match(zhYaml, /  - 分显卡历史：支持在文档中查看 argus\.exe 记录。/);
+  assert.match(zhYaml, /^  DocumentUrl: https:\/\/github\.com\/HookDev-arch\/ShadowsManager\/blob\/main\/docs\/guide\/README\.md$/m);
+  assert.match(zhYaml, /  - 分显卡历史：支持在文档中查看 shadowsmanager\.exe 记录。/);
 });
 
 test("prereleases and invalid hashes/URLs are rejected by package manifest renderers", () => {
@@ -193,17 +193,17 @@ test("Scoop manifest follows ScoopInstaller/Extras formatting, field order, and 
   assert.equal(parsed.homepage, PACKAGE_ORIGIN);
   assert.equal(parsed.license, "AGPL-3.0-or-later");
   assert.deepEqual(parsed.checkver, { github: PACKAGE_REPO });
-  assert.equal(parsed.architecture["64bit"].url, `${PACKAGE_REPO}/releases/download/v0.8.0/Argus_0.8.0_x64.exe#/argus.exe`);
-  assert.equal(parsed.architecture.arm64.url, `${PACKAGE_REPO}/releases/download/v0.8.0/Argus_0.8.0_arm64.exe#/argus.exe`);
+  assert.equal(parsed.architecture["64bit"].url, `${PACKAGE_REPO}/releases/download/v0.8.0/ShadowsManager_0.8.0_x64.exe#/shadowsmanager.exe`);
+  assert.equal(parsed.architecture.arm64.url, `${PACKAGE_REPO}/releases/download/v0.8.0/ShadowsManager_0.8.0_arm64.exe#/shadowsmanager.exe`);
   assert.equal(parsed.architecture["64bit"].hash, sha("3"));
   assert.equal(parsed.architecture.arm64.hash, sha("4"));
   assert.deepEqual(parsed.autoupdate, {
     architecture: {
       "64bit": {
-        url: `${PACKAGE_REPO}/releases/download/v$version/Argus_$version_x64.exe#/argus.exe`,
+        url: `${PACKAGE_REPO}/releases/download/v$version/ShadowsManager_$version_x64.exe#/shadowsmanager.exe`,
       },
       arm64: {
-        url: `${PACKAGE_REPO}/releases/download/v$version/Argus_$version_arm64.exe#/argus.exe`,
+        url: `${PACKAGE_REPO}/releases/download/v$version/ShadowsManager_$version_arm64.exe#/shadowsmanager.exe`,
       },
     },
     hash: {
@@ -222,15 +222,15 @@ test("release workflow, website release helper, and Scoop/WinGet contracts agree
   assert.equal(names.portableArm64, web.portableArm64);
 
   const releaseWorkflow = await readFile(join(repoRoot, ".github/workflows/release.yml"), "utf8");
-  assert.match(releaseWorkflow, /Argus_\$\{VERSION\}_\$\{\{ matrix\.arch \}\}-setup\.exe/);
-  assert.match(releaseWorkflow, /Argus_\$\{VERSION\}_\$\{\{ matrix\.arch \}\}\.exe/);
+  assert.match(releaseWorkflow, /ShadowsManager_\$\{VERSION\}_\$\{\{ matrix\.arch \}\}-setup\.exe/);
+  assert.match(releaseWorkflow, /ShadowsManager_\$\{VERSION\}_\$\{\{ matrix\.arch \}\}\.exe/);
   assert.match(releaseWorkflow, /sha256sum -- \* > SHA256SUMS\.txt/);
 
   // Verify Scoop's default $basename matching works against our SHA256SUMS.txt format.
   const checksumText = sampleChecksums("1.2.3");
   const parsed = parseChecksums(checksumText);
-  assert.equal(parsed.get("Argus_1.2.3_x64.exe"), sha("3"));
-  assert.equal(parsed.get("Argus_1.2.3_arm64.exe"), sha("4"));
+  assert.equal(parsed.get("ShadowsManager_1.2.3_x64.exe"), sha("3"));
+  assert.equal(parsed.get("ShadowsManager_1.2.3_arm64.exe"), sha("4"));
   for (const name of [names.portableX64, names.portableArm64]) {
     const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const scoopRegex = new RegExp(`([a-fA-F0-9]{64})[ \\t]+.*${escaped}(?:\\s|$)`);
@@ -247,7 +247,7 @@ test("formatReleaseNotes cleans Markdown and bounds length to WinGet limit", () 
   assert(!formatted.includes("`"));
   assert(!formatted.includes("https://example.com"));
 
-  assert.equal(yamlScalar("Argus"), "Argus");
+  assert.equal(yamlScalar("ShadowsManager"), "ShadowsManager");
   assert.equal(yamlScalar("true"), "'true'");
   assert.equal(yamlScalar("a: b"), "'a: b'");
   assert.equal(yamlScalar("%ProgramFiles%\\Argus"), "'%ProgramFiles%\\Argus'");
@@ -275,8 +275,8 @@ test("submitWingetManifests creates a PR via Git Data API, updates existing PRs,
     token: "test-token",
     request: async (url, init) => {
       assert.equal(init.method, "GET");
-      assert(url.endsWith("/repos/microsoft/winget-pkgs/contents/manifests/r/Ray-lea/Argus/0.8.0"));
-      return jsonResponse([{ name: "Ray-lea.Argus.yaml" }], 200);
+      assert(url.endsWith("/repos/microsoft/winget-pkgs/contents/manifests/h/HookDevArch/ShadowsManager/0.8.0"));
+      return jsonResponse([{ name: "HookDevArch.ShadowsManager.yaml" }], 200);
     },
   });
   assert.equal(published.status, "already-published");
@@ -288,7 +288,7 @@ test("submitWingetManifests creates a PR via Git Data API, updates existing PRs,
     async (url, init) => {
       const path = url.replace("https://api.github.com", "");
       calls.push(`${init.method} ${path}`);
-      if (init.method === "GET" && path === "/repos/microsoft/winget-pkgs/contents/manifests/r/Ray-lea/Argus/0.8.0")
+      if (init.method === "GET" && path === "/repos/microsoft/winget-pkgs/contents/manifests/h/HookDevArch/ShadowsManager/0.8.0")
         return jsonResponse({ message: "Not Found" }, 404);
       if (init.method === "GET" && path === "/user") return jsonResponse({ login: "argus-bot" });
       if (init.method === "GET" && path === "/repos/microsoft/winget-pkgs") return jsonResponse({ default_branch: "master" });
@@ -310,21 +310,21 @@ test("submitWingetManifests creates a PR via Git Data API, updates existing PRs,
       }
       if (init.method === "POST" && path === "/repos/argus-bot/winget-pkgs/git/commits") {
         const body = JSON.parse(init.body);
-        assert.equal(body.message, "New version: Ray-lea.Argus version 0.8.0");
+        assert.equal(body.message, "New version: HookDevArch.ShadowsManager version 0.8.0");
         assert.deepEqual(body.parents, ["base-commit-sha"]);
         return jsonResponse({ sha: "new-commit-sha" }, 201);
       }
-      if (init.method === "GET" && path === "/repos/argus-bot/winget-pkgs/git/ref/heads/ray-lea-argus-0.8.0")
+      if (init.method === "GET" && path === "/repos/argus-bot/winget-pkgs/git/ref/heads/hookdevarch-shadowsmanager-0.8.0")
         return existingBranch ? jsonResponse({ object: { sha: "old-sha" } }) : jsonResponse({ message: "Not Found" }, 404);
       if (init.method === "POST" && path === "/repos/argus-bot/winget-pkgs/git/refs")
-        return jsonResponse({ ref: "refs/heads/ray-lea-argus-0.8.0" }, 201);
-      if (init.method === "PATCH" && path === "/repos/argus-bot/winget-pkgs/git/refs/heads/ray-lea-argus-0.8.0")
-        return jsonResponse({ ref: "refs/heads/ray-lea-argus-0.8.0" });
+        return jsonResponse({ ref: "refs/heads/hookdevarch-shadowsmanager-0.8.0" }, 201);
+      if (init.method === "PATCH" && path === "/repos/argus-bot/winget-pkgs/git/refs/heads/hookdevarch-shadowsmanager-0.8.0")
+        return jsonResponse({ ref: "refs/heads/hookdevarch-shadowsmanager-0.8.0" });
       if (init.method === "GET" && path.startsWith("/repos/microsoft/winget-pkgs/pulls?"))
         return jsonResponse(existingPr ? [existingPr] : []);
       if (init.method === "POST" && path === "/repos/microsoft/winget-pkgs/pulls") {
         const body = JSON.parse(init.body);
-        assert.equal(body.head, "argus-bot:ray-lea-argus-0.8.0");
+        assert.equal(body.head, "argus-bot:hookdevarch-shadowsmanager-0.8.0");
         assert.equal(body.base, "master");
         return jsonResponse({ number: 500001, html_url: "https://github.com/microsoft/winget-pkgs/pull/500001" }, 201);
       }

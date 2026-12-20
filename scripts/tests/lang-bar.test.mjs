@@ -45,11 +45,11 @@ test("tiles adapt to label width and keep active and inactive geometry distinct"
 
 test("readmeBlock lays out two rows with valid relative links and no whitespace inside anchors", () => {
   assert.ok(Math.abs(ROW_SIZE - (readmes.length - ROW_SIZE)) <= 1);
-  assert.equal(readmeHref("README.md", "README.md"), "#argus");
+  assert.equal(readmeHref("README.md", "README.md"), "#shadowsmanager");
   assert.equal(readmeHref("README.md", "readme/README.en.md"), "readme/README.en.md");
   assert.equal(readmeHref("readme/README.en.md", "README.md"), "../README.md");
   assert.equal(readmeHref("readme/README.en.md", "readme/README.ja.md"), "README.ja.md");
-  assert.equal(readmeHref("readme/README.en.md", "readme/README.en.md"), "#argus");
+  assert.equal(readmeHref("readme/README.en.md", "readme/README.en.md"), "#shadowsmanager");
 
   for (const { lang } of readmes) {
     const block = readmeBlock(lang);
@@ -58,7 +58,7 @@ test("readmeBlock lays out two rows with valid relative links and no whitespace 
     assert.equal((block.match(/<br>/g) || []).length, 1);
     const links = [...block.matchAll(/<a href="([^"]+)">([\s\S]*?)<\/a>/g)];
     assert.equal(links.length, readmes.length, lang);
-    assert.equal(links.filter(([, href]) => href === "#argus").length, 1, lang);
+    assert.equal(links.filter(([, href]) => href === "#shadowsmanager").length, 1, lang);
     for (const [, , body] of links) {
       assert.doesNotMatch(body, /\n/, "white space inside <a> is underlined on GitHub");
     }

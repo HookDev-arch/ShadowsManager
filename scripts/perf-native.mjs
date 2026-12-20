@@ -22,12 +22,12 @@ const flag = (name, fallback) => {
 const output = resolve("target/native-validation", label);
 const logs = [];
 mkdirSync(output, { recursive: true });
-const executable = resolve(output, "argus.exe");
-const sourceExecutable = resolve(input ?? "target/release/argus.exe");
+const executable = resolve(output, "shadowsmanager.exe");
+const sourceExecutable = resolve(input ?? "target/release/shadowsmanager.exe");
 copyFileSync(sourceExecutable, executable);
 if (process.env.ARGUS_PROBE_STACK_FILE && existsSync(resolve(dirname(sourceExecutable), "argus.pdb")))
   copyFileSync(resolve(dirname(sourceExecutable), "argus.pdb"), resolve(output, "argus.pdb"));
-const identifier = flag("--identifier", `dev.argus.taskmanager.test.${label}`);
+const identifier = flag("--identifier", `dev.hookdev.shadowsmanager.test.${label}`);
 const backgroundInterval = Number(flag("--background-interval", 5000));
 assert([500, 1000, 2000, 5000, 10000, 30000].includes(backgroundInterval), "invalid background interval");
 const recordHistory = process.argv.includes("--history");

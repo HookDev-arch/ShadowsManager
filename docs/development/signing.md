@@ -34,19 +34,19 @@ GitHub Actions 通过 `evsign` 命令行客户端完成 Windows Authenticode 签
 
 | 文件 | 来源 | 说明 |
 | --- | --- | --- |
-| `argus-taskmgr-launcher.exe` | `crates/argus-service` | 阶段 1 签名，随后编译嵌入 `argus.exe` |
-| `argus-taskmgr-recover.exe` | `crates/argus-service` | 阶段 1 签名，随后编译嵌入 `argus.exe` |
-| `argus.exe` | `src-gpui` | 阶段 2 签名一次，同时供安装包与免安装版复用 |
+| `shadowsmanager-taskmgr-launcher.exe` | `crates/argus-service` | 阶段 1 签名，随后编译嵌入 `shadowsmanager.exe` |
+| `shadowsmanager-taskmgr-recover.exe` | `crates/argus-service` | 阶段 1 签名，随后编译嵌入 `shadowsmanager.exe` |
+| `shadowsmanager.exe` | `src-gpui` | 阶段 2 签名一次，同时供安装包与免安装版复用 |
 | `uninstall.exe` | NSIS 动态生成 | 阶段 2 以固定文件名签名后回填至安装包 |
-| `Argus_<版本>_<架构>-setup.exe` | NSIS 最终输出 | 阶段 3 签名，完成后再生成应用内更新签名 |
+| `ShadowsManager_<版本>_<架构>-setup.exe` | NSIS 最终输出 | 阶段 3 签名，完成后再生成应用内更新签名 |
 
 运行期落盘的其余可执行文件均由上述已签文件按原字节复制或释放，完整保留嵌入式 Authenticode 签名：
 
-- **特权服务程序**：`C:\Program Files\Argus Privileged\argus-service.exe` 由已签名的 `argus.exe` 整文件流式复制生成。
-- **管理员专用副本**：`runtime\dev.argus.taskmanager\<账户 SID>\argus-admin.exe` 由已签名的 `argus.exe` 整文件复制生成，并按整文件 SHA-256 与源程序核对一致性。
-- **管理员普通权限引导器**：同目录下的 `argus-launcher.exe` 从 `argus.exe` 内嵌的已签名 `argus-taskmgr-launcher.exe` 原字节写出。
-- **任务管理器替换组件**：启动器、恢复程序与自检临时文件 `argus-taskmgr-probe.exe` 取自阶段 1 已签资产；界面副本 `argus-taskmgr-ui.exe` 整文件复制自 `argus.exe`。
-- **免安装版与安装临时程序**：免安装版 `Argus_<版本>_<架构>.exe` 及安装期释放到 `%TEMP%` 的 `argus-version.exe`、`argus-installer.exe` 均取自同一份已签名的 `argus.exe`，不得二次重签。
+- **特权服务程序**：`C:\Program Files\ShadowsManager Privileged\shadowsmanager-service.exe` 由已签名的 `shadowsmanager.exe` 整文件流式复制生成。
+- **管理员专用副本**：`runtime\dev.hookdev.shadowsmanager\<账户 SID>\shadowsmanager-admin.exe` 由已签名的 `shadowsmanager.exe` 整文件复制。副本的 SHA-256 必须与源程序一致。
+- **管理员普通权限引导器**：同目录下的 `shadowsmanager-launcher.exe` 从 `shadowsmanager.exe` 内嵌的已签名 `shadowsmanager-taskmgr-launcher.exe` 原字节写出。
+- **任务管理器替换组件**：启动器、恢复程序与自检文件 `shadowsmanager-taskmgr-probe.exe` 取自阶段 1 已签资产。界面副本 `shadowsmanager-taskmgr-ui.exe` 整文件复制自 `shadowsmanager.exe`。
+- **免安装版与安装临时程序**：免安装版 `ShadowsManager_<版本>_<架构>.exe` 取自已签名的 `shadowsmanager.exe`。安装时释放到 `%TEMP%` 的 `shadowsmanager-version.exe`、`shadowsmanager-installer.exe` 也取自同一文件，均不得二次重签。
 - **第三方组件**：按需下载的 `PawnIO_setup.exe`、内嵌的 PawnIO 模块与 NSIS 标准插件 DLL 保持上游原有状态，不予重签。
 
 ## 验证工作流
@@ -58,8 +58,8 @@ GitHub Actions 通过 `evsign` 命令行客户端完成 Windows Authenticode 签
 工作流在隔离的 Windows 运行器上按以下顺序构建并签署产物：
 
 1. 编译并签署两个任务管理器辅助程序。
-2. 核对辅助程序签名，将其嵌入并编译主程序 `argus.exe`，再生成 NSIS 脚本并第一遍捕获未签名的 `uninstall.exe`。
-3. 批量签署 `argus.exe` 与固定文件名的 `uninstall.exe`。
+2. 核对辅助程序签名，将其嵌入并编译主程序 `shadowsmanager.exe`，再生成 NSIS 脚本并第一遍捕获未签名的 `uninstall.exe`。
+3. 批量签署 `shadowsmanager.exe` 与固定文件名的 `uninstall.exe`。
 4. 核对两者签名，第二遍调用 NSIS 校验卸载器字节未变后回填已签卸载器，生成最终安装包并完成安装包签名。
 
 每次签名返回后，`scripts/evsign.mjs` 逐字节比对未签名原件与签名后文件，只允许 PE 校验和、安全目录、8 字节对齐零填充与末尾追加的证书表变化。随后 `scripts/verify-authenticode.ps1` 在未导入额外根证书的系统环境中校验公信链状态为 `Valid`、证书非自签名、含时间戳签名且摘要算法属于 SHA-2。
@@ -70,10 +70,10 @@ GitHub Actions 通过 `evsign` 命令行客户端完成 Windows Authenticode 签
 
 脚本逐一核对以下 8 个落盘文件的 SHA-256 与对应已签输入一致，且 `Get-AuthenticodeSignature` 状态均为 `Valid`：
 
-- 安装目录中的 `argus.exe` 与 `uninstall.exe`
-- 特权目录中的 `argus-service.exe`
-- 管理员运行目录中的 `argus-admin.exe` 与 `argus-launcher.exe`
-- 任务管理器替换组件 `argus-taskmgr-launcher.exe`、`argus-taskmgr-recover.exe` 与 `argus-taskmgr-ui.exe`
+- 安装目录中的 `shadowsmanager.exe` 与 `uninstall.exe`
+- 特权目录中的 `shadowsmanager-service.exe`
+- 管理员运行目录中的 `shadowsmanager-admin.exe` 与 `shadowsmanager-launcher.exe`
+- 任务管理器替换组件 `shadowsmanager-taskmgr-launcher.exe`、`shadowsmanager-taskmgr-recover.exe` 与 `shadowsmanager-taskmgr-ui.exe`
 
 核对通过后，脚本依次恢复任务管理器、撤销管理员授权、移除服务，并调用 `scripts/uninstall-smoke.mjs` 验证静默卸载。
 

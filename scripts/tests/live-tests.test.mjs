@@ -71,7 +71,7 @@ test("every listed live test is an ignored test at its full path in its group's 
 test("a group runs only its ignored tests, exactly and one at a time", () => {
   const group = { name: "g", cargo: ["-p", "argus-core", "--lib"], tests: ["a::b", "c"], env: { X: "{argus}", Y: "plain" } };
   assert.deepEqual(cargoArgs(group), ["test", "--locked", "-p", "argus-core", "--lib", "--", "--ignored", "--exact", "--test-threads=1", "a::b", "c"]);
-  assert.deepEqual(environmentOf(group, { argus: "D:\\a\\argus.exe" }), { X: "D:\\a\\argus.exe", Y: "plain" });
+  assert.deepEqual(environmentOf(group, { argus: "D:\\a\\shadowsmanager.exe" }), { X: "D:\\a\\shadowsmanager.exe", Y: "plain" });
   assert.throws(() => environmentOf(group, {}), /no value for \{argus\}/);
   assert.deepEqual([...placeholders(GROUPS)].sort(), ["account", "argus", "secondVolume"]);
 });

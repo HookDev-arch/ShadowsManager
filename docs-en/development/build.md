@@ -19,7 +19,7 @@ CI's `check.yml` runs the same check; `pnpm verify` runs it whenever any of thes
 
 ## Build Scripts
 
-`scripts/build.mjs` builds the Task Manager launcher and recovery helpers first, then embeds them into `argus.exe`. `scripts/bundle.mjs` invokes NSIS to produce the installer and verifies the main binary's PE architecture and that all functions imported from `comctl32.dll` exist in the system's built-in version 5.82 (see [Application Resources and Icons](#application-resources-and-icons)).
+`scripts/build.mjs` builds the Task Manager launcher and recovery helpers first, then embeds them into `shadowsmanager.exe`. `scripts/bundle.mjs` invokes NSIS to produce the installer and verifies the main binary's PE architecture and that all functions imported from `comctl32.dll` exist in the system's built-in version 5.82 (see [Application Resources and Icons](#application-resources-and-icons)).
 
 Arguments for both scripts:
 
@@ -33,9 +33,9 @@ When cross-compiling for another architecture, `build.mjs` outputs to `target/<t
 
 ## Application Resources and Icons
 
-GPUI provides the application's Windows manifest, declaring standard privileges, PerMonitorV2 DPI awareness, and Common Controls. The application build script embeds icons and version resources; the Task Manager launcher and recovery helpers embed version resources only, and `argus-launcher.exe` used for administrator startup is a copy of that launcher.
+GPUI provides the application's Windows manifest, declaring standard privileges, PerMonitorV2 DPI awareness, and Common Controls. The application build script embeds icons and version resources; the Task Manager launcher and recovery helpers embed version resources only, and `shadowsmanager-launcher.exe` used for administrator startup is a copy of that launcher.
 
-The main executable does not rely on Common Controls 6 from the manifest to start. The installer runs a copy of the main executable (`argus-version.exe`) from a temporary directory to compare versions, and on some machines that process loads `comctl32.dll` 5.82 from `System32`. Importing a function missing from 5.82 causes the executable to fail at startup with a missing entry point error.
+The main executable does not rely on Common Controls 6 from the manifest to start. The installer runs a copy of the main executable (`shadowsmanager-version.exe`) from a temporary directory to compare versions, and on some machines that process loads `comctl32.dll` 5.82 from `System32`. Importing a function missing from 5.82 causes the executable to fail at startup with a missing entry point error.
 
 `GetWindowSubclass` is therefore imported by ordinal 411, matching the Windows SDK import library (see `src-gpui/src/subclass.rs`). `TaskDialogIndirect`, which exists only in 6.0, is looked up dynamically when showing a dialog (see `src/task_dialog.rs` in vendored GPUI).
 
@@ -50,9 +50,9 @@ In-app logos select from the same set by device pixel size: below 64 px, the lar
 
 ### Refreshing the Icon Cache
 
-File Explorer caches icons by path and index. When an update replaces `argus.exe` and the administrator-launch `argus.ico` in place, File Explorer does not automatically switch to the new icons.
+File Explorer caches icons by path and index. When an update replaces `shadowsmanager.exe` and the administrator-launch `argus.ico` in place, File Explorer does not automatically switch to the new icons.
 
-At the end of installation and updates, the installer runs the new `argus.exe --argus-refresh-icons`. It notifies the shell to discard its icon cache, then instructs the taskbar to reload each shortcut pinned by the current account. Desktop shortcuts, Start menu entries, and pinned taskbar items (including running buttons merged into pinned items) then pick up the new version's icon.
+At the end of installation and updates, the installer runs the new `shadowsmanager.exe --shadowsmanager-refresh-icons`. It notifies the shell to discard its icon cache, then instructs the taskbar to reload each shortcut pinned by the current account. Desktop shortcuts, Start menu entries, and pinned taskbar items (including running buttons merged into pinned items) then pick up the new version's icon.
 
 This notification must be sent by a process matching File Explorer's bitness; sending it from the 32-bit installer has no effect. The tray icon is loaded directly from the running executable's own resources and bypasses this cache.
 
@@ -60,7 +60,7 @@ This notification must be sent by a process matching File Explorer's bitness; se
 
 The development profile compiles dependencies, `argus`, `argus-view-logic`, and `argus-core` with `opt-level = 2` to maintain table scrolling and sampling performance. Project crates retain line tables for backtraces.
 
-`cargo test` inherits the development profile, compiling `argus`, `argus-core`, and `argus-view-logic` at `opt-level = 0` under the test profile while third-party dependencies still use the development profile. Running a development instance uses the binary produced by `cargo build -p argus --bin argus`.
+`cargo test` inherits the development profile, compiling `argus`, `argus-core`, and `argus-view-logic` at `opt-level = 0` under the test profile while third-party dependencies still use the development profile. Running a development instance uses the binary produced by `cargo build -p argus --bin shadowsmanager`.
 
 DirectX shaders in development builds enable optimization while retaining debug info. Performance comparisons use release builds with consistent window size, visual settings, and display conditions.
 
@@ -96,7 +96,7 @@ Directories currently in use or missing Cargo markers or lockfiles are skipped. 
 
 ## Quick Builds
 
-`node scripts/build.mjs --quick` builds `target/quick/argus.exe` with the `quick` profile, also building and embedding the helper binaries. `target/quick` maintains its own full dependency cache.
+`node scripts/build.mjs --quick` builds `target/quick/shadowsmanager.exe` with the `quick` profile, also building and embedding the helper binaries. `target/quick` maintains its own full dependency cache.
 
 ### Profile and Compile Times
 

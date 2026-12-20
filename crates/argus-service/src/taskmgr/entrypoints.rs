@@ -213,7 +213,7 @@ fn finish_enable(
     Ok(())
 }
 
-const NATIVE_MODE: &str = "--argus-taskmgr-native";
+const NATIVE_MODE: &str = "--shadowsmanager-taskmgr-native";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum NativeFallbackPlan {
@@ -321,7 +321,7 @@ fn classify_elevated_native(result: Result<u32>) -> LauncherNativeOutcome {
     }
 }
 
-/// Runs native Task Manager from `argus-taskmgr-launcher.exe`, elevating
+/// Runs native Task Manager from `shadowsmanager-taskmgr-launcher.exe`, elevating
 /// `--native` when Windows 10 rejects a limited-token `CreateProcessW` with
 /// `ERROR_ELEVATION_REQUIRED` (740).
 fn run_launcher_native() -> i32 {
@@ -541,9 +541,9 @@ fn log_dir() -> Option<std::path::PathBuf> {
     let base = unsafe { raw.to_string() };
     unsafe { CoTaskMemFree(Some(raw.0.cast())) };
     let identifier = if cfg!(debug_assertions) {
-        "dev.argus.taskmanager.devbuild"
+        "dev.hookdev.shadowsmanager.devbuild"
     } else {
-        "dev.argus.taskmanager"
+        "dev.hookdev.shadowsmanager"
     };
     Some(
         std::path::PathBuf::from(base.ok()?)
@@ -579,7 +579,7 @@ pub fn run_mode(assets: Option<Assets>) -> Option<i32> {
                 Box::new(Failure::new(Step::Restore, error))
             })))
         }
-        [mode] if mode == "--argus-taskmgr-uninstall" => Some(code(uninstall_guard())),
+        [mode] if mode == "--shadowsmanager-taskmgr-uninstall" => Some(code(uninstall_guard())),
         [mode] if mode == NATIVE_MODE => Some(match launch_native() {
             Ok(()) => 0,
             Err(error) => {

@@ -27,7 +27,7 @@ Click **Open Windows Task Manager once** to launch the built-in Windows Task Man
 
 **Restore Windows Task Manager** restores the entry point through the privileged service first, and requests administrator permission if the service is unavailable.
 
-If the Argus interface cannot run, launch `argus-taskmgr-recover.exe` at the path shown at the bottom of the card; it does not depend on the Argus UI or background service. If the standalone recovery tool itself is damaged, follow `taskmgr-recovery.txt` in the same folder: verify ownership and remove only the `Debugger` value without deleting the entire key.
+If the Argus interface cannot run, launch `shadowsmanager-taskmgr-recover.exe` at the path shown at the bottom of the card; it does not depend on the Argus UI or background service. If the standalone recovery tool itself is damaged, follow `taskmgr-recovery.txt` in the same folder: verify ownership and remove only the `Debugger` value without deleting the entire key.
 
 ## Antivirus interference
 
@@ -62,13 +62,13 @@ When the maintenance helper leaves no error report behind, Argus displays the ac
 
 ### Allowlist paths
 
-All Argus binaries that run as administrator or SYSTEM reside under `C:\Program Files\Argus Privileged` with fixed filenames that do not change across updates or self-tests:
+All Argus binaries that run as administrator or SYSTEM reside under `C:\Program Files\ShadowsManager Privileged` with fixed filenames that do not change across updates or self-tests:
 
-- `argus-service.exe`: privileged service
-- `argus-taskmgr-launcher.exe`: launcher
-- `argus-taskmgr-ui.exe`: UI opened by replacement
-- `argus-taskmgr-probe.exe`: self-test run when enabling replacement
-- `runtime\<app-id>\<account-SID>\argus-admin.exe`: Run as administrator
+- `shadowsmanager-service.exe`: privileged service
+- `shadowsmanager-taskmgr-launcher.exe`: launcher
+- `shadowsmanager-taskmgr-ui.exe`: UI opened by replacement
+- `shadowsmanager-taskmgr-probe.exe`: self-test run when enabling replacement
+- `runtime\<app-id>\<account-SID>\shadowsmanager-admin.exe`: Run as administrator
 
 You can add these individual paths or the entire folder to your security software's allowlist.
 

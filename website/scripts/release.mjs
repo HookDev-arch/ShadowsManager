@@ -8,7 +8,7 @@ import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { setTimeout as delay } from "node:timers/promises";
 
-export const repo = "https://github.com/Ray-lea/Argus";
+export const repo = "https://github.com/HookDev-arch/ShadowsManager";
 export const origin = "https://argustask.com";
 export const downloadOrigin = "https://dl.argustask.com";
 export const feedOrigin = "https://update.argustask.com";
@@ -21,14 +21,14 @@ export function filenames(version, hasArm64 = false) {
   if (!versionPattern.test(version))
     throw Error(`Invalid release version: ${version}`);
   const base = {
-    installer: `Argus_${version}_x64-setup.exe`,
-    portable: `Argus_${version}_x64.exe`,
+    installer: `ShadowsManager_${version}_x64-setup.exe`,
+    portable: `ShadowsManager_${version}_x64.exe`,
   };
   if (!hasArm64) return base;
   return {
     ...base,
-    installerArm64: `Argus_${version}_arm64-setup.exe`,
-    portableArm64: `Argus_${version}_arm64.exe`,
+    installerArm64: `ShadowsManager_${version}_arm64-setup.exe`,
+    portableArm64: `ShadowsManager_${version}_arm64.exe`,
   };
 }
 
@@ -147,7 +147,7 @@ function verify(root, version, path, signature) {
 export async function repositoryStats() {
   const [info, releases] = await Promise.all(
     ["", "/releases?per_page=100"].map(async (path) =>
-      JSON.parse(await smallText("https://api.github.com/repos/Ray-lea/Argus" + path)),
+      JSON.parse(await smallText("https://api.github.com/repos/HookDev-arch/ShadowsManager" + path)),
     ),
   );
   const published = releases.filter((r) => !r.draft);
@@ -169,7 +169,7 @@ export async function repositoryStats() {
 export async function buildRelease(root, cache, downloads, feeds) {
   const release = JSON.parse(
     await smallText(
-      "https://api.github.com/repos/Ray-lea/Argus/releases/latest",
+      "https://api.github.com/repos/HookDev-arch/ShadowsManager/releases/latest",
     ),
   );
   const tag = release.tag_name;

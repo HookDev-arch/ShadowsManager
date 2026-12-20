@@ -41,7 +41,7 @@ for (const s of shown) {
 }
 
 // Prepare README updates before writing anything to disk.
-const ANCHOR = "https://upstar.dev/r/Ray-lea/Argus";
+const ANCHOR = "https://upstar.dev/r/HookDev-arch/ShadowsManager";
 const edits = [];
 for (const { lang, file } of readmes) {
   const path = join(root, file);

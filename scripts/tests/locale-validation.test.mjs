@@ -33,11 +33,11 @@ test("Arabic may spell out the counts one, zero and two but no other form", () =
 });
 
 test("recovery instructions preserve registry values, JSON literals, paths and switches", () => {
-  const source = "Debugger: argus-taskmgr-launcher.exe --task-manager; before.debugger in taskmgr-recovery.json is null";
+  const source = "Debugger: shadowsmanager-taskmgr-launcher.exe --task-manager; before.debugger in taskmgr-recovery.json is null";
   assert.deepEqual(textErrors(source, `説明：${source}`), []);
   for (const token of ["Debugger", "--task-manager", "before.debugger", "taskmgr-recovery.json", "null"]) {
     assert.ok(textErrors(source, source.replace(token, "translated")).some(error => error.includes(token)));
   }
-  const path = "Program Files\\Argus Privileged\\setup";
-  assert.ok(textErrors(path, "Programme\\Argus Privileged\\setup").some(error => error.includes(path)));
+  const path = "Program Files\\ShadowsManager Privileged\\setup";
+  assert.ok(textErrors(path, "Programme\\ShadowsManager Privileged\\setup").some(error => error.includes(path)));
 });

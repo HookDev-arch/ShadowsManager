@@ -23,7 +23,7 @@ interface Props {
 const text = {
   zh: {
     machines: "测量环境",
-    argus: "Argus",
+    argus: "ShadowsManager",
     native: "任务管理器",
     replay: "按实测耗时重放",
     saved: (ms: number) => (ms >= 1000 ? `少等 ${(ms / 1000).toFixed(2)} 秒` : `少等 ${ms} 毫秒`),
@@ -33,7 +33,7 @@ const text = {
   },
   en: {
     machines: "Test machine",
-    argus: "Argus",
+    argus: "ShadowsManager",
     native: "Task Manager",
     replay: "Replay at measured speed",
     saved: (ms: number) => (ms >= 1000 ? `${(ms / 1000).toFixed(2)} s sooner` : `${ms} ms sooner`),

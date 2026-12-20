@@ -51,7 +51,7 @@ function cleanSnippet(raw: string): string {
       .join(" · ");
   else if (text.startsWith(">")) text = text.replace(/^>\s*(?:\[![A-Za-z]+\]\s*)?(?:>\s*)?/, "").replace(/\s>(?:\s+|$)/g, " ");
   text = text.replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1");
-  // Code spans keep what they say (`Argus_<版本>_x64.exe`); the rest loses its markup.
+  // Code spans keep what they say (`ShadowsManager_<版本>_x64.exe`); the rest loses its markup.
   return text
     .split(/(`+)([^`]*?)\1/)
     .map((part, i) => (i % 3 === 0 ? plainInline(part) : i % 3 === 2 ? part : ""))

@@ -72,7 +72,7 @@ const MAX_NOTES_BYTES = 4 * 1024 * 1024;
 /** The sections a summarized translation keeps besides the introduction (summarized in release-notes.ts). */
 const SUMMARY_KINDS = ["breaking", "upgrade", "known"];
 /** Links in the notes when the repository's own address is unknown (no `origin` remote). */
-const UPSTREAM_REPO = "https://github.com/Ray-lea/Argus";
+const UPSTREAM_REPO = "https://github.com/HookDev-arch/ShadowsManager";
 
 /**
  * The line that links the editions, as at the top of the READMEs: `shown`
@@ -184,6 +184,7 @@ function git(...args) {
     cwd: root,
     encoding: "utf8",
     stdio: ["ignore", "pipe", "pipe"],
+    maxBuffer: 16 * 1024 * 1024,
   }).trimEnd();
 }
 
@@ -634,7 +635,7 @@ function cmdBump(args) {
   for (const translation of translations) write(translation.file, translation.text);
   try {
     // Cargo.lock was edited by hand above; make sure Cargo agrees with it.
-    execFileSync("cargo", ["metadata", "--locked", "--offline", "--format-version", "1"], {
+    execFileSync("cargo", ["metadata", "--locked", "--offline", "--no-deps", "--format-version", "1"], {
       cwd: root,
       stdio: ["ignore", "ignore", "inherit"],
     });
@@ -650,7 +651,7 @@ function cmdBump(args) {
   // Empty when nothing changed: a first release of the current version with
   // its notes written ahead of time on the same day.
   git("commit", "--quiet", "--allow-empty", "-m", `chore(release): ${tag}`);
-  git("tag", "-a", tag, "-m", `Argus ${tag}`);
+  git("tag", "-a", tag, "-m", `ShadowsManager ${tag}`);
   const list = pending.join("\n  ");
   const translate = pending.length
     ? t(
@@ -661,7 +662,7 @@ function cmdBump(args) {
   console.log(
     t(
       `已提交 chore(release): ${tag} 并创建标签 ${tag}。检查 changelog/ 下的各语言更新日志，修改后用
-git commit --amend 提交、git tag -fa ${tag} -m "Argus ${tag}" 移动标签。${translate}
+git commit --amend 提交、git tag -fa ${tag} -m "ShadowsManager ${tag}" 移动标签。${translate}
 推送前核对，推送标签即开始发布：
 
   node scripts/release.mjs verify ${tag}
@@ -669,7 +670,7 @@ git commit --amend 提交、git tag -fa ${tag} -m "Argus ${tag}" 移动标签。
 
 推送前撤销：git tag -d ${tag} && git reset --hard HEAD~1`,
       `Committed chore(release): ${tag} and created tag ${tag}. Check the changelogs under changelog/; after editing,
-commit with git commit --amend and move the tag with git tag -fa ${tag} -m "Argus ${tag}".${translate}
+commit with git commit --amend and move the tag with git tag -fa ${tag} -m "ShadowsManager ${tag}".${translate}
 Check before pushing; pushing the tag starts the release:
 
   node scripts/release.mjs verify ${tag}
@@ -743,8 +744,8 @@ function cmdVerify([tag]) {
   if (tagged !== requiredGit(["rev-parse", "HEAD"])) {
     fail(
       t(
-        `标签 ${tag} 没有指向当前提交。修改发布提交后用 git tag -fa ${tag} -m "Argus ${tag}" 移动标签`,
-        `Tag ${tag} does not point at the current commit. After changing the release commit, move the tag with git tag -fa ${tag} -m "Argus ${tag}"`,
+        `标签 ${tag} 没有指向当前提交。修改发布提交后用 git tag -fa ${tag} -m "ShadowsManager ${tag}" 移动标签`,
+        `Tag ${tag} does not point at the current commit. After changing the release commit, move the tag with git tag -fa ${tag} -m "ShadowsManager ${tag}"`,
       ),
     );
   }

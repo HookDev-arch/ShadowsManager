@@ -8,7 +8,7 @@
 //! replacement that registers its windows with the shell gets the file
 //! selected too. While File Explorer opens folders, `explorer /select` stays.
 //!
-//! The shell call runs in a helper process (`--argus-reveal`):
+//! The shell call runs in a helper process (`--shadowsmanager-reveal`):
 //! - With a replacement that registers no window with the shell, it can wait
 //!   about 20 s and then return `E_ABORT`. Selection is then unconfirmed,
 //!   even if a folder window opened.
@@ -21,11 +21,11 @@
 #[cfg(any(windows, test))]
 use std::ffi::OsString;
 
-/// `argus.exe --argus-reveal <path as hex UTF-8>`. Hex keeps the path clear
+/// `shadowsmanager.exe --shadowsmanager-reveal <path as hex UTF-8>`. Hex keeps the path clear
 /// of the quoting and environment expansion of `tasks::launch`: a file name
 /// may contain `%`.
 #[cfg(any(windows, test))]
-const HELPER_ARG: &str = "--argus-reveal";
+const HELPER_ARG: &str = "--shadowsmanager-reveal";
 
 /// The delegate of File Explorer's own `open` verb on `Folder`.
 #[cfg(any(windows, test))]
@@ -576,11 +576,11 @@ mod native {
         }
 
         /// Opens a folder window: for a lab machine whose folder handler the
-        /// run sets up, with `ARGUS_REVEAL_PROGRAM` naming an `argus.exe` to
+        /// run sets up, with `ARGUS_REVEAL_PROGRAM` naming an `shadowsmanager.exe` to
         /// run as the helper and `ARGUS_REVEAL_PATH` the file to show.
         /// Elevated, `tasks::launch` runs this test program as its own
         /// helper, which refuses the arguments, so File Explorer opens: check
-        /// that path with `argus.exe --argus-run-task` instead.
+        /// that path with `shadowsmanager.exe --shadowsmanager-run-task` instead.
         #[test]
         #[ignore = "opens a folder window on the desktop"]
         fn lab_open_file_location() {
@@ -700,7 +700,7 @@ mod tests {
     fn other_or_malformed_arguments_are_not_a_path() {
         let parse = |args: &[&str]| helper_path(args.iter().map(OsString::from));
         assert_eq!(parse(&[]), None);
-        assert_eq!(parse(&["--argus-run-task", "41"]), None);
+        assert_eq!(parse(&["--shadowsmanager-run-task", "41"]), None);
         for malformed in [
             &[HELPER_ARG][..],
             &[HELPER_ARG, ""],

@@ -31,7 +31,7 @@ pub fn configure() {
     }
     // LOAD_LIBRARY_SEARCH_SYSTEM32 for the imports the loader resolves before
     // any code runs (version.dll, dwmapi.dll, dxgi.dll and others outside
-    // KnownDLLs). Elevated steps run argus.exe from wherever it was put,
+    // KnownDLLs). Elevated steps run shadowsmanager.exe from wherever it was put,
     // a portable copy in Downloads or an install folder others could write
     // to: a DLL of the same name beside it would otherwise run elevated.
     println!("cargo:rustc-link-arg=/DEPENDENTLOADFLAG:0x800");

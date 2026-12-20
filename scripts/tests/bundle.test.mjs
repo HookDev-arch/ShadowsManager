@@ -7,7 +7,7 @@ import { parseArchFlag, resolveWindowsTarget, verifyPeArchitecture } from "../li
 test("installer escapes paths and carries native updater restart flags", () => {
   const text = renderInstaller(
     {
-      productName: "Argus",
+      productName: "ShadowsManager",
       publisher: "Test",
       version: "1.2.3-beta.1",
       homepage: "https://example.com",
@@ -15,16 +15,16 @@ test("installer escapes paths and carries native updater restart flags", () => {
       copyright: "Test",
     },
     {
-      binary: "C:\\a $b\\argus.exe",
+      binary: "C:\\a $b\\shadowsmanager.exe",
       output: "C:\\out\\setup.exe",
       icon: "C:\\app.ico",
       hooks: "C:\\hooks.nsh",
       sizeKiB: 10,
     },
   );
-  assert.ok(text.includes("C:\\a $$b\\argus.exe"));
+  assert.ok(text.includes("C:\\a $$b\\shadowsmanager.exe"));
   assert.ok(text.includes('!define VERSIONWITHBUILD "1.2.3.0"'));
-  assert.ok(text.includes("--argus-launch-installed $R0"));
+  assert.ok(text.includes("--shadowsmanager-launch-installed $R0"));
   assert.ok(!text.includes("WebView"));
   assert.ok(!text.includes("{{"));
 });
@@ -32,8 +32,8 @@ test("installer escapes paths and carries native updater restart flags", () => {
 test("installer keeps artifact metadata visible and package precedence separate", () => {
   const build = { version: "1.2.3", build: "1.2.3+672.g1234567", buildKind: "test", fileVersion: "1.2.3.672" };
   assert.equal(validateBuildInfo(build, "1.2.3"), build);
-  const text = renderInstaller({ productName: "Argus", publisher: "Test", version: "1.2.3", homepage: "https://example.com", identifier: "dev.argus.test", copyright: "Test" },
-    { build, binary: "C:/test/argus.exe", output: "C:/test/setup.exe", icon: "C:/test/icon.ico", hooks: "C:/test/hooks.nsh", sizeKiB: 10 });
+  const text = renderInstaller({ productName: "ShadowsManager", publisher: "Test", version: "1.2.3", homepage: "https://example.com", identifier: "dev.argus.test", copyright: "Test" },
+    { build, binary: "C:/test/shadowsmanager.exe", output: "C:/test/setup.exe", icon: "C:/test/icon.ico", hooks: "C:/test/hooks.nsh", sizeKiB: 10 });
   assert.ok(text.includes('!define VERSION "1.2.3"'));
   assert.ok(text.includes('!define DISPLAYVERSION "1.2.3+672.g1234567"'));
   assert.ok(text.includes('!define VERSIONWITHBUILD "1.2.3.672"'));
@@ -62,8 +62,8 @@ test("installer supports native arm64 target metadata and PE machine checks", ()
     cross: false,
   });
   const text = renderInstaller(
-    { productName: "Argus", publisher: "Test", version: "1.2.3", homepage: "https://example.com", identifier: "dev.argus.test", copyright: "Test" },
-    { arch: "arm64", binary: "C:/test/argus.exe", output: "C:/test/Argus_1.2.3_arm64-setup.exe", icon: "C:/test/icon.ico", hooks: "C:/test/hooks.nsh", sizeKiB: 10 },
+    { productName: "ShadowsManager", publisher: "Test", version: "1.2.3", homepage: "https://example.com", identifier: "dev.argus.test", copyright: "Test" },
+    { arch: "arm64", binary: "C:/test/shadowsmanager.exe", output: "C:/test/ShadowsManager_1.2.3_arm64-setup.exe", icon: "C:/test/icon.ico", hooks: "C:/test/hooks.nsh", sizeKiB: 10 },
   );
   assert.ok(text.includes('!define ARCH "arm64"'));
   assert.ok(text.includes("${IfNot} ${IsNativeARM64}"));

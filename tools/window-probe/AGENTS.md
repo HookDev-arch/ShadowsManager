@@ -9,7 +9,7 @@
 - 带 `--hidden` 启动，主窗口创建后用 `SetWindowPos(..., HWND_BOTTOM, ..., SWP_SHOWWINDOW | SWP_NOACTIVATE | SWP_NOMOVE | SWP_NOSIZE)` 显示在最底层并每 50 ms 监视前台。不要正常显示后再置底：激活后的前台无法交还。
 - 查找主窗口同时核对 PID、窗口类 `Zed::Window` 与标题，避免误拿到消息框或 `<标识>-sic` 辅助窗口。
 - 验证系统焦点时用 `CreateDesktop` 创建独立桌面（不调用 `SwitchDesktop`），通过 `GetGUIThreadInfo` 与窗口消息核对。
-- 测试标识目录只经 `scripts/lib/owned-test.mjs` 取得和清理（仅限 `dev.argus.taskmanager.test.<标签>`）。
+- 测试标识目录只经 `scripts/lib/owned-test.mjs` 取得和清理（仅限 `dev.hookdev.shadowsmanager.test.<标签>`）。
 
 ## 步骤文件、模拟快照与审计
 
@@ -28,5 +28,5 @@
 - 判断画面是否变化用 `node scripts/compare-shots.mjs` 对照多次旧运行，排除模拟快照曲线随真实时间移动的噪声。
 - 探针报告 `owned test became foreground` 即应用自身取得前台（`--test` 忽略系统指针，见 `docs/development/gpui/verification.md`），不必重跑确认。
 - 高磁盘或编译负载下开发构建首帧着色器编译可能超时，负载过去后重跑确认，不要据此加长等待。`0xc0000409` 为 panic，查输出目录 `logs/argus.log` 的 `panic at`。
-- `cargo test -p argus` 会覆盖 `target/debug/argus.exe`；需留作基准副本时加 `--keep-executable`。读 `results.json` 按字段名取（`inspections[label]`、`captures`，见 `docs/development/gpui/verification.md#输出与结果`）；沙箱写不了 `%APPDATA%` 时设 `ARGUS_TEST_DATA_ROOT`。
+- `cargo test -p argus` 会覆盖 `target/debug/shadowsmanager.exe`；需留作基准副本时加 `--keep-executable`。读 `results.json` 按字段名取（`inspections[label]`、`captures`，见 `docs/development/gpui/verification.md#输出与结果`）；沙箱写不了 `%APPDATA%` 时设 `ARGUS_TEST_DATA_ROOT`。
 - 性能对照与 quick/release 选用规则见 `docs/development/performance.md`。结论须以 `perf-ab.mjs` 各对方向一致且帧率匹配为准；编译基准期间不改源文件；验证环境为 165 Hz，实际呈现帧率以探针 QPC/WGC 为准；详细测量数据按需留在回复中，不追加到 `docs/`。

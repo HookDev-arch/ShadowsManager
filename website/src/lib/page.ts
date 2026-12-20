@@ -45,7 +45,7 @@ export function pageMetadata({
     // A page's openGraph replaces the layout's, so the shared fields repeat here.
     openGraph: {
       type: "website",
-      siteName: "Argus",
+      siteName: "ShadowsManager",
       title,
       description,
       url,
@@ -74,7 +74,7 @@ export function pageGraph({
           {
             "@type": "ListItem",
             position: 1,
-            name: "Argus",
+            name: "ShadowsManager",
             item: origin + localized(lang),
           },
           { "@type": "ListItem", position: 2, name: title, item: url },

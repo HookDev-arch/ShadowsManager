@@ -307,7 +307,7 @@ export const processes: Process[] = [
   p(12880, 6120, "终端", "WindowsTerminal.exe", "app", "terminal", 96, { cpu: 0.3, gpu: 0.4, path: terminalPackage + "WindowsTerminal.exe", threads: 44, handles: 980 }),
   p(14868, 6120, "画图", "mspaint.exe", "app", "paint", 134.2, { cpu: 0.2, path: "C:\\Program Files\\WindowsApps\\Microsoft.Paint_11.2410.28.0_x64__8wekyb3d8bbwe\\PaintApp\\mspaint.exe" }),
   p(15204, 6120, "记事本", "Notepad.exe", "app", "note", 48, { cpu: 0.1, path: "C:\\Program Files\\WindowsApps\\Microsoft.WindowsNotepad_11.2410.21.0_x64__8wekyb3d8bbwe\\Notepad\\Notepad.exe" }),
-  p(16072, 6120, "Argus", "argus.exe", "app", "argus", 17.8, { cpu: 0.4, gpu: 0.6, path: "C:\\Program Files\\Argus\\argus.exe", threads: 28, handles: 610 }),
+  p(16072, 6120, "ShadowsManager", "shadowsmanager.exe", "app", "argus", 17.8, { cpu: 0.4, gpu: 0.6, path: "C:\\Program Files\\Argus\\shadowsmanager.exe", threads: 28, handles: 610 }),
   p(17320, 1196, "设置", "SystemSettings.exe", "app", "gear", 31, { suspended: true, path: "C:\\Windows\\ImmersiveControlPanel\\SystemSettings.exe", integrity: "低" }),
   p(16800, 6120, "Microsoft Teams", "ms-teams.exe", "app", "app", 118, { cpu: 0.3, net: 0.6, path: teams, threads: 58, handles: 1840 }),
   p(16840, 16800, "WebView2：Microsoft Teams", "msedgewebview2.exe", "app", "browser", 92, { cpu: 0.2, net: 1.8, path: webview, args: "--embedded-browser-webview=1 --webview-exe-name=ms-teams.exe", threads: 46, handles: 1320 }),
@@ -361,7 +361,7 @@ export const processes: Process[] = [
   p(4128, 1068, "Intel(R) Dynamic Application Loader Host Interface", "jhi_service.exe", "background", "app", 1.4, { path: driverStore + "dal.inf_amd64_3c9e1f7a2b4d6e85\\jhi_service.exe", user: sys }),
   p(4392, 1068, "Intel(R) Content Protection HDCP Service", "IntelCpHDCPSvc.exe", "background", "app", 1.8, { path: driverStore + "iigd_dch.inf_amd64_6b2e9d4f1a7c3e58\\IntelCpHDCPSvc.exe", user: sys }),
   p(4480, 1068, "Intel(R) Management Engine WMI Provider Registration", "WMIRegistrationService.exe", "background", "app", 2.1, { path: driverStore + "mewmiprov.inf_amd64_4f7a1c3e9b2d6a05\\WMIRegistrationService.exe", user: sys }),
-  p(5128, 1068, "Argus", "argus-service-4812-1762127411.exe", "background", "argus", 6.4, { cpu: 0.1, path: "C:\\Program Files\\Argus Privileged\\argus-service-4812-1762127411.exe", args: "--argus-service", user: sys, threads: 12, handles: 260 }),
+  p(5128, 1068, "ShadowsManager", "shadowsmanager-service-4812-1762127411.exe", "background", "argus", 6.4, { cpu: 0.1, path: "C:\\Program Files\\ShadowsManager Privileged\\shadowsmanager-service-4812-1762127411.exe", args: "--shadowsmanager-service", user: sys, threads: 12, handles: 260 }),
   p(8204, 1068, "WSL Service", "wslservice.exe", "background", "app", 12.6, { path: "C:\\Program Files\\WSL\\wslservice.exe", user: sys }),
   p(8248, 1068, "Hyper-V Host Compute Service", "vmcompute.exe", "background", "app", 9.1, { path: win + "vmcompute.exe", user: sys }),
   p(8312, 8248, "VmmemWSL", "vmmemWSL", "background", "kernel", 1280, { cpu: 1.6, disk: 1.1, net: 0.3, path: "vmmemWSL", user: sys, threads: 20, handles: 0 }),
@@ -699,7 +699,7 @@ export const servicePath = (s: Service) => s.path ?? "C:\\WINDOWS\\system32\\svc
 // Windows' own services, as a Windows 11 laptop lists them: those running name
 // their service host or program above; a share are stopped, manual or disabled.
 export const services: Service[] = [
-  { display: "Argus 特权服务", name: "ArgusPrivileged", pid: 5128, start: "auto", description: "为授权的本机账户提供 Argus 进程和服务管理操作。", path: '"C:\\Program Files\\Argus Privileged\\argus-service-4812-1762127411.exe" --argus-service' },
+  { display: "Argus 特权服务", name: "ShadowsManagerPrivileged", pid: 5128, start: "auto", description: "为授权的本机账户提供 Argus 进程和服务管理操作。", path: '"C:\\Program Files\\ShadowsManager Privileged\\shadowsmanager-service-4812-1762127411.exe" --shadowsmanager-service' },
   { display: "Background Intelligent Transfer Service", name: "BITS", start: "manual", description: "利用空闲网络带宽在后台传输文件。" },
   { display: "Base Filtering Engine", name: "BFE", pid: 2208, start: "auto", description: "管理防火墙和 Internet 协议安全（IPsec）策略，并实施用户模式筛选。", path: "C:\\WINDOWS\\system32\\svchost.exe -k LocalServiceNoNetworkFirewall -p" },
   { display: "Bluetooth Support Service", name: "bthserv", pid: 3020, start: "manual", description: "支持发现和关联远程蓝牙设备。", path: "C:\\WINDOWS\\system32\\svchost.exe -k LocalService -p" },
@@ -790,7 +790,7 @@ export interface StartupItem {
   blocked?: "managed" | "unavailable";
 }
 export const startupItems: StartupItem[] = [
-  { name: "Argus", publisher: "Argus contributors", enabled: true, location: "注册表（当前用户）", command: '"C:\\Program Files\\Argus\\argus.exe" --hidden', glyph: "argus" },
+  { name: "ShadowsManager", publisher: "Argus contributors", enabled: true, location: "注册表（当前用户）", command: '"C:\\Program Files\\Argus\\shadowsmanager.exe" --hidden', glyph: "argus" },
   { name: "Contoso Updater", publisher: "—", enabled: true, location: "注册表（所有用户，32 位）", command: '"C:\\Program Files (x86)\\Contoso\\updater.exe" /silent', missing: true, glyph: "app" },
   { name: "OneDrive", publisher: "Microsoft Corporation", enabled: true, location: "注册表（当前用户）", command: '"C:\\Users\\demo\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe" /background', glyph: "cloud" },
   { name: "SecurityHealth", publisher: "Microsoft Corporation", enabled: true, location: "注册表（所有用户）", command: "C:\\WINDOWS\\system32\\SecurityHealthSystray.exe", glyph: "shield" },

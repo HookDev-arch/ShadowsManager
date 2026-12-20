@@ -90,7 +90,7 @@
 - `ARGUS_TEST_TRAY_DELAY_MS`：仅限带 `--test` 与独立测试标识的实例；`resilience-native.mjs --tray-delay` 自动设置。
 - `ARGUS_TEST_BACKDROP_BUILD`：`backdrop-fallback.json` 自带此设置。
 
-`ARGUS_TEST_DATA_ROOT` 用于无法写入用户目录的沙箱，例如设为 `target\test-profiles`。独立测试标识（`dev.argus.taskmanager.test.<标签>`）的配置与本地数据改放在 `<路径>\APPDATA\<标识>` 与 `<路径>\LOCALAPPDATA\<标识>`。
+`ARGUS_TEST_DATA_ROOT` 用于无法写入用户目录的沙箱，例如设为 `target\test-profiles`。独立测试标识（`dev.hookdev.shadowsmanager.test.<标签>`）的配置与本地数据改放在 `<路径>\APPDATA\<标识>` 与 `<路径>\LOCALAPPDATA\<标识>`。
 
 这些数据不写入真实的 `%APPDATA%`、`%LOCALAPPDATA%`，其他标识不受影响。在启动测试脚本前设置 `ARGUS_TEST_DATA_ROOT`，脚本据此写入设置、清理目录并传给实例。
 
@@ -113,7 +113,7 @@
 | `ARGUS_CACHE_AUTO` | `0` | 关闭本地[旧构建缓存自动回收](build.md#回收旧缓存)，仍可手动预览和执行 |
 | `ARGUS_CACHE_DEBUG_GIB`、`ARGUS_CACHE_CHECK_GIB` | 1 到 8192 的整数 | 分别设置开发和检查目录的缓存预算，单位为 GiB |
 | `ARGUS_CACHE_QUICK_GIB`、`ARGUS_CACHE_RELEASE_GIB` | 1 到 8192 的整数 | 分别设置快速和发行构建目录的缓存预算，单位为 GiB |
-| `ARGUS_BUILD_ASSETS` | 含 `argus-taskmgr-launcher.exe` 与 `argus-taskmgr-recover.exe` 的目录 | 构建脚本从该目录把任务管理器辅助程序嵌入 `argus.exe` |
+| `ARGUS_BUILD_ASSETS` | 含 `shadowsmanager-taskmgr-launcher.exe` 与 `shadowsmanager-taskmgr-recover.exe` 的目录 | 构建脚本从该目录把任务管理器辅助程序嵌入 `shadowsmanager.exe` |
 | `ARGUS_NSIS` | `makensis.exe` 的路径 | 优先使用该 NSIS 编译器 |
 | `ARGUS_SIGNING_PRIVATE_KEY`、`ARGUS_SIGNING_PRIVATE_KEY_PASSWORD` | 更新签名私钥及其密码 | 仅发布工作流设置，见[提交与发布](release.md) |
 | `ARGUS_LAB_CONFIG` | `config.json` 的路径 | 虚拟机实验环境的配置位置，见[管理实验虚拟机](performance/vm.md#管理实验虚拟机) |
@@ -142,7 +142,7 @@
 | `ARGUS_SERVICE_SOAK_SECONDS` | 5–300 的整数 | `argus-service` | `slow_native_reads_leave_the_pipe_responsive_and_keep_recent_snapshots` |
 | `ARGUS_TASKBAR_SAMPLES` | PNG 输出路径 | `argus` | `cargo test -p argus --lib taskbar_samples -- --ignored` |
 | `ARGUS_TASKBAR_PARTS` | 正整数（采样次数） | `argus` | `cargo test -p argus --lib read_this_desktops_taskbars -- --ignored` |
-| `ARGUS_TASKS_HOST` | 已构建的 `argus.exe` | `argus-app` | `live_shell_helper` |
+| `ARGUS_TASKS_HOST` | 已构建的 `shadowsmanager.exe` | `argus-app` | `live_shell_helper` |
 | `ARGUS_TEST_LAUNCHER` | 已构建的发布版启动器 | `argus-service` | `release_launcher_runs_normally_and_after_debug_detachment` |
 | `ARGUS_PAWNIO_SAMPLES` | 解压后的官方安装包样本目录 | `argus-service` | `official_driver_samples` |
 | `ARGUS_VM_TEST` | `1` | `argus-service`、`argus-core`、`argus-app` | 计划任务、进程转储及跨账户环境测试 |

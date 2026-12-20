@@ -97,9 +97,9 @@ export const FULL_NOTES_LABEL: Record<string, string> = {
   "ar-SA": "ملاحظات الإصدار الكاملة:",
 };
 
-/** The website's changelog, at the entry of `version`, in `locale` or else in English. */
-export function changelogUrl(locale: string, version: string): string {
-  return `https://argustask.com${SITE_PATHS[locale] ?? SITE_PATHS["en-US"]}/changelog/#v${version}`;
+/** Release notes hosted by this fork on GitHub. */
+export function changelogUrl(_locale: string, version: string): string {
+  return `https://github.com/HookDev-arch/ShadowsManager/releases/tag/v${version}`;
 }
 
 /**
@@ -128,7 +128,7 @@ export function summarized(locale: string, notes: string, version: string, repo:
   const head = summary(notes, kept);
   if (!head) return null;
   const label = FULL_NOTES_LABEL[locale] ?? "Full release notes:";
-  const links = `[argustask.com](${changelogUrl(locale, version)}) · [GitHub](${repo}/releases/tag/v${version})`;
+  const links = `[GitHub](${repo}/releases/tag/v${version})`;
   return `${head}\n\n${label} ${links}`;
 }
 

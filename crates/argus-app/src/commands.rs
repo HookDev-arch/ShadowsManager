@@ -1389,6 +1389,12 @@ pub fn quit(shell: &dyn ShellPort) {
 /// The website's page at `path` in the language `locale`: Simplified Chinese
 /// at the root and every other language in its own folder.
 pub fn website_page(homepage: &str, locale: Locale, path: &str) -> String {
+    if homepage.starts_with("https://github.com/") {
+        return match path {
+            "/download/" | "/changelog/" => format!("{}/releases", homepage.trim_end_matches('/')),
+            _ => homepage.trim_end_matches('/').to_owned(),
+        };
+    }
     let folder = match locale {
         Locale::ZhCn => "",
         Locale::ZhTw => "/zh-TW",
@@ -1418,6 +1424,22 @@ pub fn project_page(
     locale: Locale,
     page: &str,
 ) -> Option<String> {
+    if homepage.starts_with("https://github.com/") {
+        let repository = repository.trim_end_matches('/');
+        let docs = if matches!(locale, Locale::ZhCn | Locale::ZhTw) {
+            "docs"
+        } else {
+            "docs-en"
+        };
+        return Some(match page {
+            "download" | "changelog" | "releases" => format!("{repository}/releases"),
+            "guide" => format!("{repository}/blob/main/{docs}/guide/README.md"),
+            "aiAccess" => format!("{repository}/blob/main/{docs}/guide/settings/ai-access.md"),
+            "issues" => format!("{repository}/issues/new/choose"),
+            "discussions" | "discord" => format!("{repository}/discussions"),
+            _ => return None,
+        });
+    }
     let docs = if matches!(locale, Locale::ZhCn | Locale::ZhTw) {
         "/docs"
     } else {

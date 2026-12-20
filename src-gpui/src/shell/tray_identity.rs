@@ -45,8 +45,11 @@ mod tests {
 
     #[test]
     fn the_same_installation_uses_one_guid_across_path_spellings() {
-        let identifier = "dev.argus.taskmanager";
-        let expected = guid(identifier, Path::new(r"C:\Program Files\Argus\argus.exe"));
+        let identifier = "dev.hookdev.shadowsmanager";
+        let expected = guid(
+            identifier,
+            Path::new(r"C:\Program Files\Argus\shadowsmanager.exe"),
+        );
         // Freeze the identity format so a later release cannot silently reset it.
         assert_eq!(
             expected,
@@ -54,44 +57,47 @@ mod tests {
         );
         for path in [
             r"c:\program files\argus\ARGUS.EXE",
-            "C:/Program Files/Argus/argus.exe",
-            r"\\?\C:\Program Files\Argus\argus.exe",
+            "C:/Program Files/ShadowsManager/shadowsmanager.exe",
+            r"\\?\C:\Program Files\Argus\shadowsmanager.exe",
         ] {
             assert_eq!(guid(identifier, Path::new(path)), expected);
         }
         assert_eq!(
             guid(
                 identifier,
-                Path::new(r"\\?\UNC\SERVER\share\Argus\argus.exe")
+                Path::new(r"\\?\UNC\SERVER\share\Argus\shadowsmanager.exe")
             ),
-            guid(identifier, Path::new(r"\\server\share\argus\argus.exe"))
+            guid(
+                identifier,
+                Path::new(r"\\server\share\argus\shadowsmanager.exe")
+            )
         );
     }
 
     #[test]
     fn profiles_and_binary_locations_have_separate_tray_identities() {
-        let path = Path::new(r"C:\Program Files\Argus\argus.exe");
-        let release = guid("dev.argus.taskmanager", path);
+        let path = Path::new(r"C:\Program Files\Argus\shadowsmanager.exe");
+        let release = guid("dev.hookdev.shadowsmanager", path);
         assert_ne!(
             release,
-            guid("dev.argus.taskmanager.devbuild.worktree", path)
+            guid("dev.hookdev.shadowsmanager.devbuild.worktree", path)
         );
-        assert_ne!(release, guid("dev.argus.taskmanager.test.tray", path));
+        assert_ne!(release, guid("dev.hookdev.shadowsmanager.test.tray", path));
         assert_ne!(
             release,
             guid(
-                "dev.argus.taskmanager",
-                Path::new(r"D:\Portable\Argus\argus.exe")
+                "dev.hookdev.shadowsmanager",
+                Path::new(r"D:\Portable\Argus\shadowsmanager.exe")
             )
         );
         assert_ne!(
             guid(
-                "dev.argus.taskmanager.devbuild.worktree",
-                Path::new(r"C:\Argus\runs\run-1\argus.exe")
+                "dev.hookdev.shadowsmanager.devbuild.worktree",
+                Path::new(r"C:\Argus\runs\run-1\shadowsmanager.exe")
             ),
             guid(
-                "dev.argus.taskmanager.devbuild.worktree",
-                Path::new(r"C:\Argus\runs\run-2\argus.exe")
+                "dev.hookdev.shadowsmanager.devbuild.worktree",
+                Path::new(r"C:\Argus\runs\run-2\shadowsmanager.exe")
             )
         );
     }

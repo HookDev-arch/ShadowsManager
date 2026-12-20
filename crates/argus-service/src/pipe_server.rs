@@ -242,7 +242,7 @@ fn spawn_workers<T: Send + 'static>(
         .map(|_| {
             let (rx, run, remaining) = (rx.clone(), run.clone(), remaining.clone());
             std::thread::Builder::new()
-                .name("argus-service-ipc".into())
+                .name("shadowsmanager-service-ipc".into())
                 .spawn(move || {
                     let _exit = WorkerExit(remaining);
                     loop {

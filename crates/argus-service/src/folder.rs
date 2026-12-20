@@ -29,7 +29,7 @@ use crate::util::{Handle, UNSAFE_PATH, wide, win};
 /// What an installation keeps in its folder. A folder that holds only these,
 /// or nothing, can be replaced by a new one. In place, remove the main
 /// program last so it stays available if removing the uninstaller fails.
-const OURS: [&str; 2] = ["uninstall.exe", "argus.exe"];
+const OURS: [&str; 2] = ["uninstall.exe", "shadowsmanager.exe"];
 
 /// More entries than an installation folder ever holds: not looked through.
 const MAX_ENTRIES: usize = 256;
@@ -590,7 +590,7 @@ mod tests {
             r"D:\NUL\Argus",
             r"D:\com1.txt",
             r"D:\LPT¹",
-            r"Argus",
+            r"ShadowsManager",
         ] {
             assert!(components(Path::new(path)).is_err(), "{path}");
         }
@@ -600,7 +600,9 @@ mod tests {
     #[test]
     fn missing_components_inside_program_files_are_assessed() {
         let base = program_files().unwrap();
-        let target = base.join(crate::taskmgr::id().unwrap()).join("Argus");
+        let target = base
+            .join(crate::taskmgr::id().unwrap())
+            .join("ShadowsManager");
         let found = assess(&target).unwrap();
         assert_eq!(found.place, Place::Local);
         assert_eq!(found.contents, Contents::Missing);
@@ -613,7 +615,7 @@ mod tests {
         // A test's own folders belong to its account, so none is secure.
         let dir = scratch();
         assert_eq!(contents(&dir).0, Contents::Ours);
-        std::fs::write(dir.join("argus.exe"), b"").unwrap();
+        std::fs::write(dir.join("shadowsmanager.exe"), b"").unwrap();
         std::fs::write(dir.join("Uninstall.exe"), b"").unwrap();
         let (found, detail) = contents(&dir);
         assert_eq!(found, Contents::Ours);
@@ -621,7 +623,7 @@ mod tests {
         std::fs::write(dir.join("version.dll"), b"").unwrap();
         assert_eq!(contents(&dir).0, Contents::Shared);
         std::fs::remove_file(dir.join("version.dll")).unwrap();
-        std::fs::create_dir(dir.join("argus.exe.local")).unwrap();
+        std::fs::create_dir(dir.join("shadowsmanager.exe.local")).unwrap();
         assert_eq!(contents(&dir).0, Contents::Shared);
         std::fs::remove_dir_all(&dir).unwrap();
         assert_eq!(contents(&dir).0, Contents::Missing);
@@ -686,7 +688,7 @@ mod tests {
         use windows::Win32::Storage::FileSystem::DELETE;
 
         let root = scratch();
-        let dir = root.join("Argus");
+        let dir = root.join("ShadowsManager");
         let fill = || {
             std::fs::create_dir_all(&dir).unwrap();
             for name in OURS {
@@ -744,7 +746,7 @@ mod tests {
         // Temp lies in the account's own profile (or the CI runner's work
         // folder): the account can rename what is above the new folder.
         let dir = scratch();
-        let target = dir.join("Argus");
+        let target = dir.join("ShadowsManager");
         let assessment = assess(&target).unwrap();
         if assessment.place == Place::Local {
             let exposed = assessment.parent.as_ref().expect("an exposed folder");

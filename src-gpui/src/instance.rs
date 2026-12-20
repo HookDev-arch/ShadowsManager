@@ -507,8 +507,8 @@ mod tests {
     #[test]
     fn activation_payload_is_bounded_and_compatible_with_older_windows_clients() {
         assert_eq!(
-            decode(b"C:\\work|argus.exe|--hidden\0").unwrap(),
-            vec!["argus.exe", "--hidden"]
+            decode(b"C:\\work|shadowsmanager.exe|--hidden\0").unwrap(),
+            vec!["shadowsmanager.exe", "--hidden"]
         );
         for payload in [
             b"missing terminator".as_slice(),

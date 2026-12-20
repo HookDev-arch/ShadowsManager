@@ -95,9 +95,9 @@ test("resolveSignConfig applies default certId 0 and optional password without l
   assert.equal(minimal.certId, "0");
   assert.equal(minimal.timestamp, "auto");
   assert.deepEqual(minimal.networks, ["direct", "cdn", "cdn"]);
-  assert.deepEqual(buildSignArgs(["C:\\stage\\argus.exe"], minimal), [
+  assert.deepEqual(buildSignArgs(["C:\\stage\\shadowsmanager.exe"], minimal), [
     "sign",
-    "C:\\stage\\argus.exe",
+    "C:\\stage\\shadowsmanager.exe",
     "--key",
     "11111111-2222-3333-4444-555555555555",
     "--cert",
@@ -156,7 +156,7 @@ test("redactSecrets and emitGitHubMasks prevent plaintext leakage of UUID keys a
   const uuid = "a1b2c3d4-e5f6-7890-abcd-ef1234567890";
   const pass = "6666";
   const noisy = [
-    `Error executing: evsign sign "argus.exe" --key ${uuid.toUpperCase()} -p ${pass}`,
+    `Error executing: evsign sign "shadowsmanager.exe" --key ${uuid.toUpperCase()} -p ${pass}`,
     `Header X-Key: ${uuid} and X-Password: ${pass}`,
     `Encoded=${encodeURIComponent("p@ss/w0rd")} --password="other-value"`,
   ].join("\n");
@@ -187,7 +187,7 @@ test("signBatchWithRetry falls back from direct to cdn on transient network erro
   const seenChannels = [];
   const waits = [];
   const res = await signBatchWithRetry({
-    files: ["argus.exe"],
+    files: ["shadowsmanager.exe"],
     config,
     prepareAttempt: () => {
       resets++;

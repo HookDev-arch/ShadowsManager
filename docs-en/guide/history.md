@@ -146,7 +146,7 @@ Double-clicking a single instance or choosing **Go to process** from its context
 
 ## Storage Location and Retention Policy
 
-History is stored by UTC day in `%LOCALAPPDATA%\dev.argus.taskmanager\history` by default, keeping up to 30 days and 2 GB and compacting records older than 7 days to one frame per minute. Storage location, retention limits, compaction age, and recorded metrics can all be adjusted in [Data and history](settings/data.md).
+History is stored by UTC day in `%LOCALAPPDATA%\dev.hookdev.shadowsmanager\history` by default, keeping up to 30 days and 2 GB and compacting records older than 7 days to one frame per minute. Storage location, retention limits, compaction age, and recorded metrics can all be adjusted in [Data and history](settings/data.md).
 
 ## File Format
 

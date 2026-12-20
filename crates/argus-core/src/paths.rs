@@ -235,8 +235,8 @@ mod tests {
         let mut resolver = PathResolver::new();
         resolver.devices.clear();
         resolver.remember_drive(
-            r"\Device\HarddiskVolume3\Program Files\Argus\argus.exe",
-            r"C:\Program Files\Argus\argus.exe",
+            r"\Device\HarddiskVolume3\Program Files\Argus\shadowsmanager.exe",
+            r"C:\Program Files\Argus\shadowsmanager.exe",
         );
         assert_eq!(
             resolver.to_dos(r"\device\harddiskvolume3\Windows\explorer.exe"),
@@ -248,12 +248,12 @@ mod tests {
                 .is_none()
         );
         resolver.remember_drive(
-            r"\Device\HarddiskVolume4\Other\argus.exe",
-            r"D:\Different\argus.exe",
+            r"\Device\HarddiskVolume4\Other\shadowsmanager.exe",
+            r"D:\Different\shadowsmanager.exe",
         );
         assert!(
             resolver
-                .to_dos(r"\Device\HarddiskVolume4\Other\argus.exe")
+                .to_dos(r"\Device\HarddiskVolume4\Other\shadowsmanager.exe")
                 .is_none()
         );
         assert_eq!(

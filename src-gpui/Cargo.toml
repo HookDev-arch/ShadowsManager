@@ -1,5 +1,6 @@
 [package]
 name = "argus"
+autobins = false
 description = "Argus native desktop task manager"
 version.workspace = true
 edition.workspace = true
@@ -8,7 +9,11 @@ license.workspace = true
 authors.workspace = true
 repository.workspace = true
 homepage.workspace = true
-default-run = "argus"
+default-run = "shadowsmanager"
+
+[[bin]]
+name = "shadowsmanager"
+path = "src/main.rs"
 
 [lib]
 name = "argus_native"

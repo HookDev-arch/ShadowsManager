@@ -42,12 +42,12 @@ pub(crate) use probe::{cached_running_device_version, device_version};
 /// just `MIDR_EL1`, the CPU identity the registry already provides.
 pub const SUPPORTED: bool = cfg!(target_arch = "x86_64");
 
-pub(crate) const MANAGE_ARG: &str = "--argus-sensor-driver-manage";
+pub(crate) const MANAGE_ARG: &str = "--shadowsmanager-sensor-driver-manage";
 /// As `MANAGE_ARG`, after the user agreed to replace a PawnIO registration
 /// other software made outside the official folders (`ensure_ready`).
-pub(crate) const REPLACE_ARG: &str = "--argus-sensor-driver-replace";
+pub(crate) const REPLACE_ARG: &str = "--shadowsmanager-sensor-driver-replace";
 /// Run by the NSIS uninstaller after the other helpers; see `remove_setup_folder`.
-pub(crate) const CLEANUP_ARG: &str = "--argus-sensor-setup-remove";
+pub(crate) const CLEANUP_ARG: &str = "--shadowsmanager-sensor-setup-remove";
 /// Under Program Files: this setup's lock and staging folders, and the
 /// failure reports of every elevated helper (`diagnostics`).
 const SETUP_LOCK: &str = "install.lock";
@@ -1191,7 +1191,7 @@ mod tests {
     fn unsafe_driver_paths_report_the_driver_instead_of_the_argus_service() {
         let windows = Path::new(r"C:\Windows");
         let programs = Path::new(r"C:\Program Files");
-        let install_dir = programs.join("Argus Privileged");
+        let install_dir = programs.join("ShadowsManager Privileged");
         let driver_store = Path::new(r"C:\WINDOWS\System32\DriverStore");
         let repository = Path::new(r"C:\WINDOWS\System32\DriverStore\FileRepository");
 
@@ -1532,7 +1532,7 @@ mod tests {
     fn missing_registered_driver_image_plans_repair_only_when_stopped_and_ancestors_pass() {
         let windows = Path::new(r"C:\Windows");
         let programs = Path::new(r"C:\Program Files");
-        let install_dir = programs.join("Argus Privileged");
+        let install_dir = programs.join("ShadowsManager Privileged");
         let system32_image = Path::new(r"C:\Windows\System32\drivers\PawnIO.sys");
         let store_dir =
             Path::new(r"C:\Windows\System32\DriverStore\FileRepository\pawnio.inf_amd64_a");

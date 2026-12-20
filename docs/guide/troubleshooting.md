@@ -4,7 +4,7 @@
 
 ## 目录权限
 
-特权服务与管理员启动以 SYSTEM 或管理员身份运行 `C:\Program Files\Argus Privileged`（下称服务目录）中的程序。为防止其他账户下的程序替换这些文件，Argus 在安装、更新、修复与启动前检查 `C:\Program Files`、服务目录及其中的文件，内核传感器同样检查 PawnIO 驱动所在的目录。检查不通过时，Argus 停止操作并在报错中写明该目录，不会自动修改它的权限。
+特权服务与管理员启动以 SYSTEM 或管理员身份运行 `C:\Program Files\ShadowsManager Privileged`（下称服务目录）中的程序。为防止其他账户下的程序替换这些文件，Argus 在安装、更新、修复与启动前检查 `C:\Program Files`、服务目录及其中的文件，内核传感器同样检查 PawnIO 驱动所在的目录。检查不通过时，Argus 停止操作并在报错中写明该目录，不会自动修改它的权限。
 
 这些目录只允许 SYSTEM、Administrators 与 TrustedInstaller 修改，所有者也须为三者之一。各目录的默认设置如下：
 
@@ -57,8 +57,8 @@ icacls "C:\Program Files" /remove:g "*S-1-5-32-545" /grant "*S-1-5-32-545:(RX)" 
 报错中的目录为服务目录时运行：
 
 ```powershell
-icacls "C:\Program Files\Argus Privileged" /inheritance:r
-icacls "C:\Program Files\Argus Privileged" /remove:g "*S-1-5-32-545" /grant "*S-1-5-32-545:(OI)(CI)(RX)"
+icacls "C:\Program Files\ShadowsManager Privileged" /inheritance:r
+icacls "C:\Program Files\ShadowsManager Privileged" /remove:g "*S-1-5-32-545" /grant "*S-1-5-32-545:(OI)(CI)(RX)"
 ```
 
 输出中仍有其他账户或组带有写入权限时（如 Authenticated Users、Everyone 或当前账户），用以下命令逐个移除，`<账户或组>` 为 `icacls` 输出中冒号前的名称。再次运行 `icacls` 确认后，回到 Argus 重试：
@@ -87,7 +87,7 @@ takeown /f "<目录>" /a
 路径为 `C:\Program Files` 时，需先用原来的迁移工具还原。路径为服务目录时，可用以下命令只删除联接本身，迁移目标处的文件保留。之后在**特权服务**卡片中单击**修复服务**（未安装时单击**安装并启用**），Argus 会重新创建服务目录；已开启管理员运行的，再在**管理员运行**卡片中单击**修复授权**：
 
 ```powershell
-cmd /c rmdir "C:\Program Files\Argus Privileged"
+cmd /c rmdir "C:\Program Files\ShadowsManager Privileged"
 ```
 
 删除联接时不要给 `rmdir` 加 `/s`，也不要改用 `Remove-Item`：它们可能连同原位置中的文件一起删除。
@@ -155,13 +155,13 @@ Windows 任务计划程序未能创建管理员启动任务时，管理员运行
 
 ### 同名服务不属于 Argus
 
-Windows 中已有名为 `ArgusPrivileged` 的服务，但其服务类型、运行账户或程序路径与 Argus 安装的服务不一致，例如在**服务**管理单元中改过它的登录身份，或其他工具改写了它的程序路径。Argus 不会更新、卸载或覆盖这样的服务。可运行以下命令查看它的配置：
+Windows 中已有名为 `ShadowsManagerPrivileged` 的服务，但其服务类型、运行账户或程序路径与 Argus 安装的服务不一致，例如在**服务**管理单元中改过它的登录身份，或其他工具改写了它的程序路径。Argus 不会更新、卸载或覆盖这样的服务。可运行以下命令查看它的配置：
 
 ```powershell
-sc.exe qc ArgusPrivileged
+sc.exe qc ShadowsManagerPrivileged
 ```
 
-Argus 安装的服务中，`TYPE` 为 `WIN32_OWN_PROCESS`，`SERVICE_START_NAME` 为 `LocalSystem`。`BINARY_PATH_NAME` 为服务目录中的 `argus-service.exe` 加 `--argus-service` 参数；指向其他软件时，该服务属于其他软件，不要删除。
+Argus 安装的服务中，`TYPE` 为 `WIN32_OWN_PROCESS`，`SERVICE_START_NAME` 为 `LocalSystem`。`BINARY_PATH_NAME` 为服务目录中的 `shadowsmanager-service.exe` 加 `--shadowsmanager-service` 参数；指向其他软件时，该服务属于其他软件，不要删除。
 
 > [!CAUTION]
 > 删除前确认程序路径位于服务目录中：删除的服务注册无法恢复。
@@ -169,8 +169,8 @@ Argus 安装的服务中，`TYPE` 为 `WIN32_OWN_PROCESS`，`SERVICE_START_NAME`
 程序路径位于服务目录中时，运行以下命令停止并删除该服务注册，再在 Argus 中单击**安装并启用**。服务仍在运行时，Windows 只把它标记为待删除，无法重新安装；服务未运行时，第一条命令提示服务未启动，可忽略：
 
 ```powershell
-sc.exe stop ArgusPrivileged
-sc.exe delete ArgusPrivileged
+sc.exe stop ShadowsManagerPrivileged
+sc.exe delete ShadowsManagerPrivileged
 ```
 
 ## 任务管理器启动慢或窗口无响应

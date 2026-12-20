@@ -28,8 +28,8 @@
   },
   "background": {
     "notice": {
-      "minimized": "Enquanto a janela esteve minimizada, o Argus atualizou a cada {to} s em vez de a cada {from} s para economizar recursos.",
-      "tray": "Enquanto o Argus esteve na bandeja do sistema, ele atualizou a cada {to} s em vez de a cada {from} s para economizar recursos.",
+      "minimized": "Enquanto a janela esteve minimizada, o ShadowsManager atualizou a cada {to} s em vez de a cada {from} s para economizar recursos.",
+      "tray": "Enquanto o ShadowsManager esteve na bandeja do sistema, ele atualizou a cada {to} s em vez de a cada {from} s para economizar recursos.",
       "adjust": "Ajustar",
       "quiet": "Não lembrar novamente"
     }
@@ -93,11 +93,11 @@
     "holdHint": "Segure Ctrl na página Processos ou Desempenho para pausar brevemente",
     "interval": "Atualiza a cada {seconds} s",
     "version": "v{version}",
-    "versionHint": "Argus {version} · {build}\nClique para ver as novidades desta versão; clique com o botão direito para copiar o número da versão"
+    "versionHint": "ShadowsManager {version} · {build}\nClique para ver as novidades desta versão; clique com o botão direito para copiar o número da versão"
   },
   "star": {
-    "title": "Dê uma estrela ao Argus no GitHub",
-    "body": "O Argus é gratuito e de código aberto. Uma estrela no GitHub ajuda mais pessoas a encontrá-lo e incentiva o desenvolvimento contínuo.",
+    "title": "Dê uma estrela ao ShadowsManager no GitHub",
+    "body": "O ShadowsManager é gratuito e de código aberto. Uma estrela no GitHub ajuda mais pessoas a encontrá-lo e incentiva o desenvolvimento contínuo.",
     "open": "Dar estrela no GitHub",
     "quiet": "Não lembrar novamente",
     "off": "Lembrete de estrela desativado. Ele pode ser reativado em Configurações.",

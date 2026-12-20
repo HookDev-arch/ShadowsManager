@@ -12,11 +12,11 @@
 - **任务管理器替换**：启动的是特权服务目录中的 Argus 副本。手动更换免安装版后，或安装器更新服务失败后，在新版的**设置 → 权限**中单击**更新服务**，使 Ctrl+Shift+Esc 打开新副本。更换免安装程序前，先从托盘退出旧版。
 - **安全软件的风险提示**：卡巴斯基（`HEUR:Trojan.Multi.IfeoDeb.a`）、Malwarebytes（`RiskWare.IFEOHijack`）等安全软件可能报告任务管理器替换写入的注册表值，并在之后的扫描中反复提示。
   - **原因**：任务管理器替换通过 `taskmgr.exe` 的 IFEO `Debugger` 值把启动转给 Argus，部分恶意程序也使用这一机制。
-  - **检测对象**：注册表值本身。该值只在开启替换时写入一次，内容固定指向 `Argus Privileged` 中的 `argus-taskmgr-launcher.exe`。按文件、文件夹或受信任程序添加的排除不覆盖这类检测。
+  - **检测对象**：注册表值本身。该值只在开启替换时写入一次，内容固定指向 `ShadowsManager Privileged` 中的 `shadowsmanager-taskmgr-launcher.exe`。按文件、文件夹或受信任程序添加的排除不覆盖这类检测。
   - **处理方法**：向安全软件厂商提交误报；或在**设置 → 权限**中单击**恢复 Windows 任务管理器**，改用全局快捷键（默认 Ctrl+Alt+Esc）打开 Argus，见[安全软件的拦截](guide/settings/task-manager.md#安全软件的拦截)。
 - **安装位置之外的文件**：无论 Argus 安装在哪里，特权服务、管理员运行与内核传感器的程序都放在只有管理员能修改的 Program Files 中，仅在开启对应功能后创建。
   - **原因**：这些程序无需每次确认，即以 SYSTEM 或管理员身份运行。
-  - **位置**：Program Files 中的 `Argus Privileged` 与共享的 `PawnIO` 驱动。0.5 及更早版本另有的 `Argus Runtime`、`Argus Sensor Setup` 在升级后移入 `Argus Privileged`。
+  - **位置**：Program Files 中的 `ShadowsManager Privileged` 与共享的 `PawnIO` 驱动。0.5 及更早版本另有的 `ShadowsManager Runtime`、`Argus Sensor Setup` 在升级后移入 `ShadowsManager Privileged`。
   - **运行的副本**：开启管理员运行或经任务管理器替换打开 Argus 时，运行的是这些副本。
   - **安装文件夹**：安装到 Program Files 以外时，安装程序把安装文件夹设为只有管理员能修改；无法这样保护的位置，在安装前说明原因，见[权限](guide/settings/permissions.md#免安装版的风险)。
 - **每进程网络流量**：需要可用的本地 ETW 会话或已授权的特权服务。服务读数经后台传递，通常比本地采样晚一个刷新周期。两种来源均不可用时，界面隐藏网络列。

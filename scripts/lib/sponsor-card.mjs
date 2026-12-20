@@ -125,6 +125,7 @@ export function sponsorCard({ sponsor, locale, theme, svgMarkup, measure }) {
 // Build the HTML block placed between MARK_START and MARK_END in each README.
 // Two cards per row, capped at MAX_README_SPONSORS (4) for the first screen.
 export function readmeBlock(readmeLang, sponsors, contactHref = SPONSOR_CONTACT) {
+  if (readmeLang === "ru") return [MARK_START, MARK_END].join("\n");
   const shown = sponsors.slice(0, MAX_README_SPONSORS);
   if (!shown.length) return [MARK_START, MARK_END].join("\n");
 

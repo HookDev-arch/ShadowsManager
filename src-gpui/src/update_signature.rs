@@ -45,7 +45,7 @@ impl TrustedKeys {
         }
     }
 
-    /// As the release workflow checks with them (`--argus-verify-update`):
+    /// As the release workflow checks with them (`--shadowsmanager-verify-update`):
     /// once a build lists post-quantum keys, their signature is required.
     pub(crate) fn strict(mut self) -> Self {
         self.pq_required |= !self.pq.is_empty();

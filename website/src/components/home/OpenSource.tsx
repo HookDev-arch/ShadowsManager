@@ -146,7 +146,7 @@ export function OpenSource({ lang, guide }: { lang: Language; guide: string }) {
             <span className="term-line">rustup override set stable-x86_64-pc-windows-msvc</span>
             <span className="term-line">pnpm install</span>
             <span className="term-line">start.bat build</span>
-            <span className="term-out">{localize(lang, en ? "# Writes target\\release\\argus.exe" : "# 生成 target\\release\\argus.exe")}</span>
+            <span className="term-out">{localize(lang, en ? "# Writes target\\release\\shadowsmanager.exe" : "# 生成 target\\release\\shadowsmanager.exe")}</span>
           </code>
         </pre>
         <SiteLink lang={lang} className="text-link" href={guide}>

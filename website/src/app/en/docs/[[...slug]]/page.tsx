@@ -203,7 +203,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     openGraph: {
       type: home ? "website" : "article",
-      siteName: "Argus",
+      siteName: "ShadowsManager",
       title,
       description,
       url: origin + pathOf(page, "en"),

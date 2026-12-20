@@ -8,8 +8,8 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-export const IDENTIFIER = "dev.argus.taskmanager";
-export const UNINSTALL_KEY = String.raw`HKLM\Software\Microsoft\Windows\CurrentVersion\Uninstall\Argus`;
+export const IDENTIFIER = "dev.hookdev.shadowsmanager";
+export const UNINSTALL_KEY = String.raw`HKLM\Software\Microsoft\Windows\CurrentVersion\Uninstall\ShadowsManager`;
 export const IFEO_KEY = String.raw`HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\taskmgr.exe`;
 
 /** Whether this machine may be changed: GitHub Actions, or a lab VM that says so. */
@@ -149,9 +149,9 @@ export function troubles(lines) {
   );
 }
 
-/** `{ version, build }` of an Argus program (`--argus-build-info`), or null when it cannot tell. */
+/** `{ version, build }` of an Argus program (`--shadowsmanager-build-info`), or null when it cannot tell. */
 export function buildInfo(exe, query = run) {
-  const result = query(exe, ["--argus-build-info"], { timeout: 30000 });
+  const result = query(exe, ["--shadowsmanager-build-info"], { timeout: 30000 });
   try {
     const info = JSON.parse(result.stdout.trim());
     return typeof info.build === "string" ? info : null;

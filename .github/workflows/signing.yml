@@ -171,21 +171,21 @@ jobs:
           $arch = "${{ matrix.arch }}"
           $setup = (Get-ChildItem "target/evsign/$arch/installer-signed/*-setup.exe" | Select-Object -First 1).FullName
           $dir = Join-Path $env:RUNNER_TEMP "argus-evsign-smoke"
-          $privileged = Join-Path $env:ProgramFiles "Argus Privileged"
+          $privileged = Join-Path $env:ProgramFiles "ShadowsManager Privileged"
           $sid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
 
           $process = Start-Process $setup -ArgumentList "/S", "/D=$dir" -WindowStyle Hidden -Wait -PassThru
           if ($process.ExitCode -ne 0) { throw "Installer failed: $($process.ExitCode)" }
 
-          $installedExe = Join-Path $dir "argus.exe"
+          $installedExe = Join-Path $dir "shadowsmanager.exe"
           $installedUninst = Join-Path $dir "uninstall.exe"
-          $signedMainHash = (Get-FileHash -LiteralPath "target/evsign/$arch/application-signed/argus.exe" -Algorithm SHA256).Hash
+          $signedMainHash = (Get-FileHash -LiteralPath "target/evsign/$arch/application-signed/shadowsmanager.exe" -Algorithm SHA256).Hash
           $signedUninstHash = (Get-FileHash -LiteralPath "target/evsign/$arch/application-signed/uninstall.exe" -Algorithm SHA256).Hash
-          $signedLauncherHash = (Get-FileHash -LiteralPath "target/evsign/$arch/helpers-signed/argus-taskmgr-launcher.exe" -Algorithm SHA256).Hash
-          $signedRecoverHash = (Get-FileHash -LiteralPath "target/evsign/$arch/helpers-signed/argus-taskmgr-recover.exe" -Algorithm SHA256).Hash
+          $signedLauncherHash = (Get-FileHash -LiteralPath "target/evsign/$arch/helpers-signed/shadowsmanager-taskmgr-launcher.exe" -Algorithm SHA256).Hash
+          $signedRecoverHash = (Get-FileHash -LiteralPath "target/evsign/$arch/helpers-signed/shadowsmanager-taskmgr-recover.exe" -Algorithm SHA256).Hash
 
           if ((Get-FileHash -LiteralPath $installedExe -Algorithm SHA256).Hash -ne $signedMainHash) {
-            throw "Installed argus.exe differs from signed input"
+            throw "Installed shadowsmanager.exe differs from signed input"
           }
           if ((Get-FileHash -LiteralPath $installedUninst -Algorithm SHA256).Hash -ne $signedUninstHash) {
             throw "Installed uninstall.exe differs from signed input"
@@ -193,41 +193,41 @@ jobs:
 
           $caller = $null
           try {
-            $p = Start-Process $installedExe -ArgumentList "--argus-service-manage", "install", $sid -WindowStyle Hidden -Wait -PassThru
+            $p = Start-Process $installedExe -ArgumentList "--shadowsmanager-service-manage", "install", $sid -WindowStyle Hidden -Wait -PassThru
             if ($p.ExitCode -ne 0) { throw "Service install failed: $($p.ExitCode)" }
 
-            $p = Start-Process $installedExe -ArgumentList "--argus-admin-manage", "enable", $sid -WindowStyle Hidden -Wait -PassThru
+            $p = Start-Process $installedExe -ArgumentList "--shadowsmanager-admin-manage", "enable", $sid -WindowStyle Hidden -Wait -PassThru
             if ($p.ExitCode -ne 0) { throw "Administrator grant enable failed: $($p.ExitCode)" }
 
             $caller = Start-Process $installedExe -ArgumentList "--hidden", "--stop-after", "180" -WindowStyle Hidden -PassThru
             Start-Sleep -Seconds 8
             if ($caller.HasExited) { throw "Caller instance exited prematurely ($($caller.ExitCode))" }
             $created = (Get-Process -Id $caller.Id).StartTime.ToFileTimeUtc().ToString()
-            $p = Start-Process $installedExe -ArgumentList "--argus-taskmgr-manage", "enable", $sid, $caller.Id.ToString(), $created -WindowStyle Hidden -Wait -PassThru
+            $p = Start-Process $installedExe -ArgumentList "--shadowsmanager-taskmgr-manage", "enable", $sid, $caller.Id.ToString(), $created -WindowStyle Hidden -Wait -PassThru
             if ($p.ExitCode -ne 0) { throw "Task Manager replacement enable failed: $($p.ExitCode)" }
             if (-not $caller.HasExited) { Stop-Process -Id $caller.Id -Force; $caller.WaitForExit(10000) | Out-Null }
             $caller = $null
 
-            $adminDir = Join-Path $privileged "runtime\dev.argus.taskmanager\$sid"
-            $serviceExe = Join-Path $privileged "argus-service.exe"
-            $adminExe = Join-Path $adminDir "argus-admin.exe"
-            $adminLauncherExe = Join-Path $adminDir "argus-launcher.exe"
-            $taskmgrLauncherExe = Join-Path $privileged "argus-taskmgr-launcher.exe"
-            $taskmgrRecoverExe = Join-Path $privileged "argus-taskmgr-recover.exe"
-            $taskmgrUiExe = Join-Path $privileged "argus-taskmgr-ui.exe"
+            $adminDir = Join-Path $privileged "runtime\dev.hookdev.shadowsmanager\$sid"
+            $serviceExe = Join-Path $privileged "shadowsmanager-service.exe"
+            $adminExe = Join-Path $adminDir "shadowsmanager-admin.exe"
+            $adminLauncherExe = Join-Path $adminDir "shadowsmanager-launcher.exe"
+            $taskmgrLauncherExe = Join-Path $privileged "shadowsmanager-taskmgr-launcher.exe"
+            $taskmgrRecoverExe = Join-Path $privileged "shadowsmanager-taskmgr-recover.exe"
+            $taskmgrUiExe = Join-Path $privileged "shadowsmanager-taskmgr-ui.exe"
 
             foreach ($copyPath in @($serviceExe, $adminExe, $taskmgrUiExe)) {
               if ((Get-FileHash -LiteralPath $copyPath -Algorithm SHA256).Hash -ne $signedMainHash) {
-                throw "Derived runtime binary differs from signed argus.exe: $copyPath"
+                throw "Derived runtime binary differs from signed shadowsmanager.exe: $copyPath"
               }
             }
             foreach ($copyPath in @($adminLauncherExe, $taskmgrLauncherExe)) {
               if ((Get-FileHash -LiteralPath $copyPath -Algorithm SHA256).Hash -ne $signedLauncherHash) {
-                throw "Derived launcher binary differs from signed argus-taskmgr-launcher.exe: $copyPath"
+                throw "Derived launcher binary differs from signed shadowsmanager-taskmgr-launcher.exe: $copyPath"
               }
             }
             if ((Get-FileHash -LiteralPath $taskmgrRecoverExe -Algorithm SHA256).Hash -ne $signedRecoverHash) {
-              throw "Derived recovery binary differs from signed argus-taskmgr-recover.exe"
+              throw "Derived recovery binary differs from signed shadowsmanager-taskmgr-recover.exe"
             }
 
             ./scripts/verify-authenticode.ps1 -Files @(
@@ -244,9 +244,9 @@ jobs:
             if ($null -ne $caller -and -not $caller.HasExited) {
               Stop-Process -Id $caller.Id -Force -ErrorAction SilentlyContinue
             }
-            Start-Process $installedExe -ArgumentList "--argus-taskmgr-manage", "restore", $sid -WindowStyle Hidden -Wait -ErrorAction SilentlyContinue | Out-Null
-            Start-Process $installedExe -ArgumentList "--argus-admin-manage", "disable", $sid -WindowStyle Hidden -Wait -ErrorAction SilentlyContinue | Out-Null
-            Start-Process $installedExe -ArgumentList "--argus-service-remove" -WindowStyle Hidden -Wait -ErrorAction SilentlyContinue | Out-Null
+            Start-Process $installedExe -ArgumentList "--shadowsmanager-taskmgr-manage", "restore", $sid -WindowStyle Hidden -Wait -ErrorAction SilentlyContinue | Out-Null
+            Start-Process $installedExe -ArgumentList "--shadowsmanager-admin-manage", "disable", $sid -WindowStyle Hidden -Wait -ErrorAction SilentlyContinue | Out-Null
+            Start-Process $installedExe -ArgumentList "--shadowsmanager-service-remove" -WindowStyle Hidden -Wait -ErrorAction SilentlyContinue | Out-Null
           }
 
           node scripts/uninstall-smoke.mjs $dir

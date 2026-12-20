@@ -48,28 +48,29 @@ pub use sensors::{MAX_SENSOR_POLL, SensorClient};
 pub use util::{ServiceIssue, UnsafeReason, issue_for_path};
 
 pub const SERVICE_NAME: &str = if cfg!(debug_assertions) {
-    "ArgusPrivilegedDev"
+    "ShadowsManagerPrivilegedDev"
 } else {
-    "ArgusPrivileged"
+    "ShadowsManagerPrivileged"
 };
 
 /// Whether `name` is the privileged service of either build, which only
 /// its own install and uninstall change.
 pub fn is_own_service(name: &str) -> bool {
-    name.eq_ignore_ascii_case("ArgusPrivileged") || name.eq_ignore_ascii_case("ArgusPrivilegedDev")
+    name.eq_ignore_ascii_case("ShadowsManagerPrivileged")
+        || name.eq_ignore_ascii_case("ShadowsManagerPrivilegedDev")
 }
 const PIPE_NAME: &str = if cfg!(debug_assertions) {
     r"\\.\pipe\Argus.Privileged.Dev.v1"
 } else {
     r"\\.\pipe\Argus.Privileged.v1"
 };
-const SERVICE_ARG: &str = "--argus-service";
-const INSTALL_ARG: &str = "--argus-service-manage";
+const SERVICE_ARG: &str = "--shadowsmanager-service";
+const INSTALL_ARG: &str = "--shadowsmanager-service-manage";
 /// Run by the NSIS uninstaller once the user agreed to remove the service too.
-const REMOVE_ARG: &str = "--argus-service-remove";
-/// Run by the NSIS installer after it replaced argus.exe: updates an
+const REMOVE_ARG: &str = "--shadowsmanager-service-remove";
+/// Run by the NSIS installer after it replaced shadowsmanager.exe: updates an
 /// installed service in the same elevation.
-const REFRESH_ARG: &str = "--argus-service-refresh";
+const REFRESH_ARG: &str = "--shadowsmanager-service-refresh";
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 const PROTOCOL: u32 = 14;
 

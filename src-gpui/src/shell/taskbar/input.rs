@@ -79,7 +79,7 @@ mod tests {
             CreateWindowExW(
                 WS_EX_NOPARENTNOTIFY,
                 w!("STATIC"),
-                w!("Argus"),
+                w!("ShadowsManager"),
                 WS_CHILD,
                 0,
                 0,

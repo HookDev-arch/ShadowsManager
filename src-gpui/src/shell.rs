@@ -182,7 +182,7 @@ pub(crate) fn test_tray_delay() -> Option<Duration> {
         let args: Vec<_> = std::env::args().collect();
         if !args.iter().any(|arg| arg == "--test")
             || !args.windows(2).any(|pair| {
-                pair[0] == "--identifier" && pair[1].starts_with("dev.argus.taskmanager.test.")
+                pair[0] == "--identifier" && pair[1].starts_with("dev.hookdev.shadowsmanager.test.")
             })
         {
             return None;
@@ -263,7 +263,7 @@ fn detect_mica() -> bool {
         let args: Vec<_> = std::env::args().collect();
         (args.iter().any(|arg| arg == "--test")
             && args.windows(2).any(|pair| {
-                pair[0] == "--identifier" && pair[1].starts_with("dev.argus.taskmanager.test.")
+                pair[0] == "--identifier" && pair[1].starts_with("dev.hookdev.shadowsmanager.test.")
             }))
         .then(|| {
             std::env::var("ARGUS_TEST_BACKDROP_BUILD")

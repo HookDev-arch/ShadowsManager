@@ -528,7 +528,7 @@
   "Build from source": "Aus dem Quellcode bauen",
   "Needs the Visual Studio C++ Build Tools, stable MSVC Rust, Node.js and pnpm.": "Benötigt Visual Studio C++ Build Tools, stable MSVC Rust, Node.js und pnpm.",
   "Development guide (Chinese)": "Entwicklungshandbuch (vereinfachtes Chinesisch)",
-  "# Writes target\\release\\argus.exe": "# Erstellt target\\release\\argus.exe",
+  "# Writes target\\release\\shadowsmanager.exe": "# Erstellt target\\release\\shadowsmanager.exe",
   "Feedback and support": "Rückmeldung und Unterstützung",
   "Replay at measured speed": "Mit gemessener Geschwindigkeit abspielen",
   "Flows continuously": "Fließt kontinuierlich",
@@ -613,5 +613,7 @@
   "Turned off, AI clients can no longer connect": "Ausgeschaltet können sich KI-Clients nicht mehr verbinden",
   "Sponsors": "Sponsoren",
   "Become a sponsor": "Sponsor werden",
-  "All {count} sponsors": "Alle {count} Sponsoren"
+  "All {count} sponsors": "Alle {count} Sponsoren",
+  "Automatic checks are on by default: about 1 minute after launch, then daily, with a retry after about 6 hours on failure. ShadowsManager retrieves manifests and installers from its GitHub Releases page. Automatic download can try GitHub, configured proxies, and built-in GitHub proxies. Services receiving requests can see the IP address, request time, resource URL, and {code0} User-Agent.": "Automatische Prüfungen sind standardmäßig aktiviert: etwa eine Minute nach dem Start, danach täglich und bei einem Fehler nach ungefähr sechs Stunden erneut. ShadowsManager ruft Update-Listen und Installationsprogramme von seinen GitHub Releases ab. Die automatische Verbindung kann GitHub sowie konfigurierte und integrierte GitHub-Proxys verwenden. Empfänger sehen möglicherweise IP-Adresse, Zeitpunkt, Ressourcenadresse und den User-Agent {code0}.",
+  "Turn off automatic checks in Settings → Updates to make subsequent checks manual; existing downloads may continue. You can choose GitHub only or set a proxy. Portable copies open the browser for downloads.": "Deaktivieren Sie automatische Prüfungen unter Einstellungen → Updates, damit weitere Prüfungen nur manuell erfolgen; laufende Downloads können fortgesetzt werden. Sie können nur GitHub verwenden oder einen Proxy festlegen. Die portable Version öffnet den Browser für Downloads."
 }

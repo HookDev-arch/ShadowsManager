@@ -789,12 +789,12 @@ mod tray_tests {
         let mut icon = NativeTray::new(
             1,
             tray_identity::guid(
-                "dev.argus.taskmanager.test.tray",
-                Path::new(r"C:\Argus\argus.exe"),
+                "dev.hookdev.shadowsmanager.test.tray",
+                Path::new(r"C:\Argus\shadowsmanager.exe"),
             ),
         );
         let update = tray::Update {
-            title: "Argus".into(),
+            title: "ShadowsManager".into(),
             look: TrayIcon::Logo,
             notification: Some(tray::Notification {
                 number: 1,
@@ -827,8 +827,8 @@ mod tray_tests {
     #[test]
     fn tray_requests_keep_identity_through_changes_recreation_retry_and_deletion() {
         let guid = tray_identity::guid(
-            "dev.argus.taskmanager.test.tray",
-            Path::new(r"C:\Argus\argus.exe"),
+            "dev.hookdev.shadowsmanager.test.tray",
+            Path::new(r"C:\Argus\shadowsmanager.exe"),
         );
         let mut icon = NativeTray::new(1, guid);
         let mut calls = Vec::new();
@@ -896,12 +896,12 @@ mod tray_tests {
     #[test]
     fn hiding_deletes_the_icon_and_its_handles_and_showing_adds_it_anew_without_old_notices() {
         let guid = tray_identity::guid(
-            "dev.argus.taskmanager.test.hidden",
-            Path::new(r"C:\Argus\argus.exe"),
+            "dev.hookdev.shadowsmanager.test.hidden",
+            Path::new(r"C:\Argus\shadowsmanager.exe"),
         );
         let mut tray = NativeTray::new(1, guid);
         let update = |hidden: bool, notification: Option<u64>| tray::Update {
-            title: "Argus".into(),
+            title: "ShadowsManager".into(),
             look: TrayIcon::Load,
             load: Some(40),
             hidden,
@@ -939,15 +939,15 @@ mod tray_tests {
     #[test]
     fn the_runner_reuses_each_frame_handle_and_replaces_them_when_tier_or_look_changes() {
         let guid = tray_identity::guid(
-            "dev.argus.taskmanager.test.runner",
-            Path::new(r"C:\Argus\argus.exe"),
+            "dev.hookdev.shadowsmanager.test.runner",
+            Path::new(r"C:\Argus\shadowsmanager.exe"),
         );
         let mut tray = NativeTray::new(1, guid);
         let mut write = |look: TrayIcon, frame: u8, memory: u8| {
             let mut shown = 0isize;
             tray.write_with(
                 tray::Update {
-                    title: "Argus".into(),
+                    title: "ShadowsManager".into(),
                     look,
                     frame,
                     load: Some(50),
@@ -983,15 +983,15 @@ mod tray_tests {
     #[test]
     fn number_look_reuses_text_gdi_scratch_and_releases_it_on_style_change() {
         let guid = tray_identity::guid(
-            "dev.argus.taskmanager.test.number",
-            Path::new(r"C:\Argus\argus.exe"),
+            "dev.hookdev.shadowsmanager.test.number",
+            Path::new(r"C:\Argus\shadowsmanager.exe"),
         );
         let mut tray = NativeTray::new(1, guid);
         let write = |tray: &mut NativeTray, look: TrayIcon, load: u8| {
             let mut shown = 0isize;
             tray.write_with(
                 tray::Update {
-                    title: "Argus".into(),
+                    title: "ShadowsManager".into(),
                     look,
                     load: Some(load),
                     ..Default::default()

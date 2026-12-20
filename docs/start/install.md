@@ -17,8 +17,8 @@ Argus 对系统与硬件的要求如下：
 
 | 版本 | 文件 | 特点 |
 | --- | --- | --- |
-| 安装版（推荐） | `Argus_<版本>_x64-setup.exe`、`Argus_<版本>_arm64-setup.exe` | 为所有用户安装到 Program Files，支持应用内更新 |
-| 免安装版 | `Argus_<版本>_x64.exe`、`Argus_<版本>_arm64.exe` | 单个程序文件，直接运行 |
+| 安装版（推荐） | `ShadowsManager_<版本>_x64-setup.exe`、`ShadowsManager_<版本>_arm64-setup.exe` | 为所有用户安装到 Program Files，支持应用内更新 |
+| 免安装版 | `ShadowsManager_<版本>_x64.exe`、`ShadowsManager_<版本>_arm64.exe` | 单个程序文件，直接运行 |
 
 两种版本共用设置与历史数据，从免安装版改用安装版后无需重新配置。与安装版相比，免安装版缺少以下功能：
 
@@ -31,16 +31,16 @@ Argus 对系统与硬件的要求如下：
 
 ## 下载与校验
 
-最新稳定版在[官网下载页](https://argustask.com/download/)下载，全部版本在 [GitHub Releases](https://github.com/Ray-lea/Argus/releases) 下载。每个版本附带 `SHA256SUMS.txt`，列出各发布文件的 SHA-256 校验值。
+最新稳定版与旧版本均可从 [GitHub Releases](https://github.com/HookDev-arch/ShadowsManager/releases) 下载。每个版本附带 `SHA256SUMS.txt`，列出各发布文件的 SHA-256 校验值。
 
 按下载的是 x64 还是 ARM64 安装程序，在 PowerShell 中运行对应的命令计算 SHA-256，再与 `SHA256SUMS.txt` 中的值比较：
 
 ```powershell tab="x64"
-Get-FileHash .\Argus_<版本>_x64-setup.exe -Algorithm SHA256
+Get-FileHash .\ShadowsManager_<版本>_x64-setup.exe -Algorithm SHA256
 ```
 
 ```powershell tab="ARM64"
-Get-FileHash .\Argus_<版本>_arm64-setup.exe -Algorithm SHA256
+Get-FileHash .\ShadowsManager_<版本>_arm64-setup.exe -Algorithm SHA256
 ```
 
 ## 安装
@@ -84,8 +84,8 @@ Get-FileHash .\Argus_<版本>_arm64-setup.exe -Algorithm SHA256
 免安装版没有系统卸载入口。
 
 - 未开启特权服务、管理员运行、任务管理器替换与开机自启时，退出后直接删除程序文件即可。
-- 已开启上述任意一项时，请勿直接删除程序文件或 `C:\Program Files\Argus Privileged`。先在免安装版的**设置 → 权限**或**关于**页单击**清理系统组件**，按提示一次完成任务管理器恢复、特权服务卸载、管理员运行计划任务与开机自启的清理（可按需勾选同时删除应用数据），再退出并删除程序文件。
-- 已误删程序文件且此前开启过任务管理器替换时，可运行 `C:\Program Files\Argus Privileged\argus-taskmgr-recover.exe` 恢复 Windows 任务管理器，或重新下载免安装版在设置中完成清理。
+- 已开启上述任意一项时，请勿直接删除程序文件或 `C:\Program Files\ShadowsManager Privileged`。先在免安装版的**设置 → 权限**或**关于**页单击**清理系统组件**，按提示一次完成任务管理器恢复、特权服务卸载、管理员运行计划任务与开机自启的清理（可按需勾选同时删除应用数据），再退出并删除程序文件。
+- 已误删程序文件且此前开启过任务管理器替换时，可运行 `C:\Program Files\ShadowsManager Privileged\shadowsmanager-taskmgr-recover.exe` 恢复 Windows 任务管理器。也可重新下载免安装版，在设置中完成清理。
 
 关闭内核传感器或卸载 Argus 均不会卸载共享的 PawnIO 驱动；如无其他软件使用，可在 Windows 的应用列表中单独卸载。未选择自动删除的数据文件夹仍保留在下文所列的位置，可手动删除。
 
@@ -95,8 +95,8 @@ Get-FileHash .\Argus_<版本>_arm64-setup.exe -Algorithm SHA256
 
 | 内容 | 位置 |
 | --- | --- |
-| 设置与界面偏好 | `%APPDATA%\dev.argus.taskmanager` |
-| 历史记录 | `%LOCALAPPDATA%\dev.argus.taskmanager\history`，可在设置中更改 |
-| 诊断日志 | `%LOCALAPPDATA%\dev.argus.taskmanager\logs\diagnostics` |
+| 设置与界面偏好 | `%APPDATA%\dev.hookdev.shadowsmanager` |
+| 历史记录 | `%LOCALAPPDATA%\dev.hookdev.shadowsmanager\history`，可在设置中更改 |
+| 诊断日志 | `%LOCALAPPDATA%\dev.hookdev.shadowsmanager\logs\diagnostics` |
 
 诊断日志可在**关于**页打开所在的文件夹，报告问题时附上相关的日志。

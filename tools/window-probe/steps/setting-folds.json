@@ -4,7 +4,7 @@
   "steps": [
     {"control": {"page": "settings", "settingsSection": "ai", "pointerOutside": true, "data": {
       "settings": {"aiAccess": false},
-      "aiAccess": {"listening": false, "failure": null, "program": "C:\\Program Files\\Argus\\argus.exe", "args": ["--mcp"], "last": null}
+      "aiAccess": {"listening": false, "failure": null, "program": "C:\\Program Files\\Argus\\shadowsmanager.exe", "args": ["--mcp"], "last": null}
     }}, "wait": 500, "inspect": "layout", "label": "ai-off",
       "expect": {"sections.folded.settings": ["aiAccessStatus", "aiAccessPrompt", "aiAccessClient"]}, "capture": "ai-off-dark"},
     {"note": "On: the three cards unfold one after another."},

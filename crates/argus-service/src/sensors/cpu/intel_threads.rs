@@ -25,7 +25,7 @@ impl Readers {
                 Some((
                     thread,
                     crate::snapshot::Reader::spawn(
-                        "argus-service-cpu-thread",
+                        "shadowsmanager-service-cpu-thread",
                         super::super::POLICY,
                         move || Source {
                             info,

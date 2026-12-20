@@ -2,11 +2,11 @@
 pub fn run_mode() -> Option<i32> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     match args.first().map(String::as_str) {
-        Some("--argus-build-info")
+        Some("--shadowsmanager-build-info")
             if args.len() == 1
                 || matches!(args.as_slice(), [_, hidden, test, flag, id]
             if hidden == "--hidden" && test == "--test" && flag == "--identifier"
-                && id.starts_with("dev.argus.taskmanager.test.") && argus_app::config::valid_identifier(id)) =>
+                && id.starts_with("dev.hookdev.shadowsmanager.test.") && argus_app::config::valid_identifier(id)) =>
         {
             println!(
                 "{}",
@@ -19,18 +19,18 @@ pub fn run_mode() -> Option<i32> {
             );
             Some(0)
         }
-        Some("--argus-build-info") => Some(87),
-        Some("--argus-compare-version") => Some(compare_version(
+        Some("--shadowsmanager-build-info") => Some(87),
+        Some("--shadowsmanager-compare-version") => Some(compare_version(
             env!("CARGO_PKG_VERSION"),
             args.get(1).map(String::as_str),
         )),
-        Some("--argus-refresh-icons") => Some(if args.len() == 1 {
+        Some("--shadowsmanager-refresh-icons") => Some(if args.len() == 1 {
             refresh_icons();
             0
         } else {
             87
         }),
-        Some("--argus-launch-installed") => {
+        Some("--shadowsmanager-launch-installed") => {
             if args
                 .iter()
                 .skip(1)
@@ -57,7 +57,7 @@ pub fn run_mode() -> Option<i32> {
 }
 
 /// Makes the shell show the icons of files an install replaced under the same
-/// names (argus.exe, and argus.ico for administrator startup). Explorer caches
+/// names (shadowsmanager.exe, and argus.ico for administrator startup). Explorer caches
 /// icons by path and index, so shortcuts on the desktop and pinned to the
 /// taskbar would keep the previous version's icon until it restarts.
 /// SHCNE_ASSOCCHANGED drops that cache only when it comes from a process of

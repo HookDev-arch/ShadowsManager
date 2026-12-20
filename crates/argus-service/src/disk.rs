@@ -27,7 +27,7 @@ pub(crate) struct DiskMonitor {
 impl DiskMonitor {
     pub fn new() -> Self {
         Self {
-            reader: crate::snapshot::Reader::spawn("argus-service-disk", POLICY, || {
+            reader: crate::snapshot::Reader::spawn("shadowsmanager-service-disk", POLICY, || {
                 NativeSource(None)
             }),
         }

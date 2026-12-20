@@ -44,7 +44,7 @@ for (const { code, suffix } of languages) {
     const label = `${batch}-${code.toLowerCase()}-${theme}`;
     run(process.execPath, [
       "scripts/ui-shots.mjs", label, steps,
-      "--executable", "target/quick/argus.exe",
+      "--executable", "target/quick/shadowsmanager.exe",
       "--fixture", fixture,
       "--theme", theme,
       "--language", code,

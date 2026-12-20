@@ -98,7 +98,7 @@ export function siteDataset(id, exported, preRunCpuBusyPercent, trialCpuBusyPerc
 
 export function siteInteraction(datasets) {
   assert(datasets.length > 0);
-  assert(datasets.every(d => d.tools.argusExeSHA256 === datasets[0].tools.argusExeSHA256), "every machine must run the same Argus");
+  assert(datasets.every(d => d.tools.argusExeSHA256 === datasets[0].tools.argusExeSHA256), "every machine must run the same ShadowsManager");
   return { unit: "ms", method, datasets };
 }
 

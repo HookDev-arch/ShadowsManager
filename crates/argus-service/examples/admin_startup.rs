@@ -10,7 +10,7 @@ fn main() {
     let args: Vec<_> = std::env::args().collect();
     if args.iter().any(|a| a == "status") {
         std::fs::write(
-            std::env::temp_dir().join("argus-admin-transport-status.json"),
+            std::env::temp_dir().join("shadowsmanager-admin-transport-status.json"),
             serde_json::to_vec(&argus_service::admin::status(ID)).unwrap(),
         )
         .unwrap();
@@ -23,7 +23,7 @@ fn main() {
         if let Err(error) = argus_service::admin::prepare(ID, &args, true).and_then(|p| p.commit())
         {
             std::fs::write(
-                std::env::temp_dir().join("argus-admin-transport-error.txt"),
+                std::env::temp_dir().join("shadowsmanager-admin-transport-error.txt"),
                 error.diagnostic().as_bytes(),
             )
             .unwrap();
@@ -31,7 +31,7 @@ fn main() {
         }
         return;
     }
-    let path = std::env::temp_dir().join("argus-admin-transport-result.json");
+    let path = std::env::temp_dir().join("shadowsmanager-admin-transport-result.json");
     std::fs::write(
         path,
         serde_json::to_vec(&serde_json::json!({

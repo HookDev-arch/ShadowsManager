@@ -18,11 +18,11 @@ The service executes authorized process actions, automatic rules, service contro
 
 ## Installation and Authorization
 
-The service is named `ArgusPrivileged` (`ArgusPrivilegedDev` for development builds). The host requests administrator permission via `ShellExecuteExW` with `runas` only after an explicit action in Settings; canceling UAC neither exits the UI nor modifies the service. Helper arguments are parsed before native window and single-instance handling so an already running UI cannot swallow them.
+The service is named `ShadowsManagerPrivileged` (`ShadowsManagerPrivilegedDev` for development builds). The host requests administrator permission via `ShellExecuteExW` with `runas` only after an explicit action in Settings; canceling UAC neither exits the UI nor modifies the service. Helper arguments are parsed before native window and single-instance handling so an already running UI cannot swallow them.
 
 ### Service Copy and Permission Verification
 
-The helper copies itself to `argus-service.exe` under `Argus Privileged` in the known Program Files folder (`Argus Privileged Dev` for development builds), then registers an auto-start LocalSystem service with the quoted absolute path. The service copy does not depend on the installation directory or the portable build's location.
+The helper copies itself to `shadowsmanager-service.exe` under `ShadowsManager Privileged` in the known Program Files folder (`ShadowsManager Privileged Dev` for development builds), then registers an auto-start LocalSystem service with the quoted absolute path. The service copy does not depend on the installation directory or the portable build's location.
 
 The directory, executable, and `owner.sid` are owned by Administrators and writable only by Administrators and SYSTEM. Verification rejects directory reparse points, untrusted owners, and write access granted to any other account.
 
@@ -32,7 +32,7 @@ Program Files's TrustedInstaller owner uses the [fixed Windows Resource Protecti
 
 If Program Files or the protected directory or its contents fail verification, the return code encodes both the directory level and specific reason so the UI can identify the top-level directory and how to recover.
 
-The copy source is the currently elevated `argus.exe`, and write-protection on the target directory takes effect after copying. Installed builds default to Program Files, where the installer verifies target and ancestor directory permissions before writing (see [Installer](../development/release.md#installer)); portable builds do not verify their source path—for the security boundary when placed in a standard-user-writable folder, see [Risks of the portable version](../guide/settings/permissions.md#risks-of-the-portable-version).
+The copy source is the currently elevated `shadowsmanager.exe`, and write-protection on the target directory takes effect after copying. Installed builds default to Program Files, where the installer verifies target and ancestor directory permissions before writing (see [Installer](../development/release.md#installer)); portable builds do not verify their source path—for the security boundary when placed in a standard-user-writable folder, see [Risks of the portable version](../guide/settings/permissions.md#risks-of-the-portable-version).
 
 ### Authorized Account and Scope
 
@@ -66,13 +66,13 @@ Both updates and uninstallation stop the service first, waiting for both SCM's s
 
 Updates replace the service binary in this order without changing SCM registration:
 
-1. Write the new binary completely to `argus-service.new.exe`.
+1. Write the new binary completely to `shadowsmanager-service.new.exe`.
 2. Stop the service.
-3. Hard-link `argus-service.exe` to `argus-service.old.exe` (or `.old-2.exe` upward if that file cannot be removed).
-4. Atomically rename the new binary to `argus-service.exe`.
+3. Hard-link `shadowsmanager-service.exe` to `shadowsmanager-service.old.exe` (or `.old-2.exe` upward if that file cannot be removed).
+4. Atomically rename the new binary to `shadowsmanager-service.exe`.
 5. Stop the service once more, then start it.
 
-If the new binary fails to start, the service is stopped, `.old` is atomically renamed back to `argus-service.exe`, and the previous running state is restored. If the original service binary was already missing, there is no version to roll back to and the new binary is kept.
+If the new binary fails to start, the service is stopped, `.old` is atomically renamed back to `shadowsmanager-service.exe`, and the previous running state is restored. If the original service binary was already missing, there is no version to roll back to and the new binary is kept.
 
 The second stop in step 5 guards against a failure-recovery restart scheduled before the update began: such a timer cannot be canceled and could fire after step 2, launching the pre-rename binary. Verified on Windows 11 25H2, once step 3 creates the hard link, even a currently mapped executable can be overwritten by rename (without the hard link, rename fails with access denied 5). Because the old process keeps running its mapped image and `QueryFullProcessImageNameW` still reports the original path, "service is running" alone cannot distinguish old from new. Since the update flow itself has not started the service yet, any running instance at step 5 must be that old process; stopping it guarantees that whichever side starts the service next loads the new file.
 
@@ -82,15 +82,15 @@ Installation, updates, repairs, and starting from Settings all share one start h
 
 Accordingly, `ERROR_ACCESS_DENIED` on start retries every 2 seconds for up to 30 seconds before rolling back. If still denied, it returns `START_DENIED` and the UI notes that security software may be blocking it, showing the service directory so the user can add an exclusion.
 
-If SCM still points to a 0.5 or earlier filename, the first update writes the new binary as `argus-service.exe`, switches the SCM path to the new binary first, and then stops and starts the service. Because a pre-existing failure-recovery restart can fire either before or after the stop and always launches whatever path SCM currently holds, switching the path first ensures any mid-flight restart launches the new binary—allowing the start helper to accept an already-running service—whereas stopping before switching could let SCM relaunch the legacy copy and report success while the old binary stays running. On configuration or start failure, the helper restores the old path first, then stops the service and restores the previous running state.
+If SCM still points to a 0.5 or earlier filename, the first update writes the new binary as `shadowsmanager-service.exe`, switches the SCM path to the new binary first, and then stops and starts the service. Because a pre-existing failure-recovery restart can fire either before or after the stop and always launches whatever path SCM currently holds, switching the path first ensures any mid-flight restart launches the new binary—allowing the start helper to accept an already-running service—whereas stopping before switching could let SCM relaunch the legacy copy and report success while the old binary stays running. On configuration or start failure, the helper restores the old path first, then stops the service and restores the previous running state.
 
 ### Flushing Registration and Cleanup
 
 SCM changes enter the registry immediately, but the registry flushes to disk lazily: after power loss or a blue screen, disk state could still hold the prior registration. Before deleting any service binary, the helper re-reads the binary path currently referenced by SCM and calls `RegFlushKey` on `HKLM\SYSTEM\CurrentControlSet\Services` to commit it to disk. If flushing fails, no files are deleted.
 
-Once flushed, unreferenced binaries in the directory are cleaned up, including leftovers from earlier failed deletions or interrupted updates: `argus-service.new.exe`, `argus-service.old.exe`, and legacy `argus-service-<PID>-<timestamp>.exe`.
+Once flushed, unreferenced binaries in the directory are cleaned up, including leftovers from earlier failed deletions or interrupted updates: `shadowsmanager-service.new.exe`, `shadowsmanager-service.old.exe`, and legacy `shadowsmanager-service-<PID>-<timestamp>.exe`.
 
-Once SCM points to `argus-service.exe`, `argus-service.exe` is only ever replaced atomically, so at any instant of power loss the binary referenced by the on-disk registration exists.
+Once SCM points to `shadowsmanager-service.exe`, `shadowsmanager-service.exe` is only ever replaced atomically, so at any instant of power loss the binary referenced by the on-disk registration exists.
 
 ### Uninstallation
 
@@ -133,19 +133,19 @@ Install and uninstall delete the leftover SCM entry first; if the service is sto
 
 If the directory or authorization record's owner or permissions were altered, or a same-named service does not belong to Argus, status returns `unavailable` with the error reason while keeping uninstall available.
 
-Uninstallation verifies ownership using SCM's fixed service name, service type, account, and binary path, restores Task Manager, stops and deletes the service, and removes known files via the isolated cleanup path. Uninstall hooks always invoke the currently installed `argus.exe` for recovery checks.
+Uninstallation verifies ownership using SCM's fixed service name, service type, account, and binary path, restores Task Manager, stops and deletes the service, and removes known files via the isolated cleanup path. Uninstall hooks always invoke the currently installed `shadowsmanager.exe` for recovery checks.
 
 Install, update, repair, start, and service connections continue enforcing owner and ACL checks. Revocation never alters system directory permissions and never executes binaries from a damaged runtime directory.
 
 ### Installing and Uninstalling Along with Argus
 
-The service is installed separately from the GUI. When the installer's post-install hook detects the service's registry key, it runs `argus.exe --argus-service-refresh` under the installer's existing administrator rights to update the service, keeping the authorized account recorded in `owner.sid`; failures do not block installation.
+The service is installed separately from the GUI. When the installer's post-install hook detects the service's registry key, it runs `shadowsmanager.exe --shadowsmanager-service-refresh` under the installer's existing administrator rights to update the service, keeping the authorized account recorded in `owner.sid`; failures do not block installation.
 
 If the service binary is missing while `owner.sid` is intact, this refresh repairs the service as well. If `owner.sid` is missing, the installer leaves the service untouched because it cannot know which account should be authorized; when Argus starts and sees `broken`, it shows a bottom-right notice and offers Repair and Uninstall in Settings.
 
 This step uses the same helper as **Update service** in Settings. If Task Manager replacement is enabled, the launcher, recovery tool, and UI copy are updated to the new version first before updating the service; the IFEO value stays unchanged and replacement remains on—see [Task Manager Replacement](task-manager.md#updates-and-uninstallation). If the update fails, the GUI detects the version mismatch on first launch and asks whether to update the service.
 
-When uninstalling the GUI, if the NSIS uninstaller detects the service's registry key, it asks whether to uninstall the service as well. If confirmed, it runs `argus.exe --argus-service-remove` through the same UAC helper as Settings, restoring Task Manager first; if authorization is canceled or fails, the user chooses whether to continue uninstalling the GUI or abort.
+When uninstalling the GUI, if the NSIS uninstaller detects the service's registry key, it asks whether to uninstall the service as well. If confirmed, it runs `shadowsmanager.exe --shadowsmanager-service-remove` through the same UAC helper as Settings, restoring Task Manager first; if authorization is canceled or fails, the user chooses whether to continue uninstalling the GUI or abort.
 
 If no service registration exists yet the service directory still holds an authorization record or service binary (for example, after security software deleted the registry key), the uninstaller removes those files quietly via the same helper without prompting, and failures do not block uninstallation. In-place uninstalls performed during an upgrade skip this step.
 
@@ -154,16 +154,16 @@ If no service registration exists yet the service directory still holds an autho
 All Argus executables that run as administrator or SYSTEM live in one directory with fixed filenames so security software can trust paths and identify processes reliably:
 
 ```text
-Program Files\Argus Privileged\
-├─ argus-service.exe            Privileged service
+Program Files\ShadowsManager Privileged\
+├─ shadowsmanager-service.exe            Privileged service
 ├─ owner.sid, install.lock
-├─ argus-taskmgr-launcher.exe   Target of taskmgr.exe's IFEO Debugger
-├─ argus-taskmgr-recover.exe    Standalone recovery tool
-├─ argus-taskmgr-ui.exe         UI copy launched by Task Manager replacement
-├─ argus-taskmgr-probe.exe      Self-test binary during enable; deleted afterward
+├─ shadowsmanager-taskmgr-launcher.exe   Target of taskmgr.exe's IFEO Debugger
+├─ shadowsmanager-taskmgr-recover.exe    Standalone recovery tool
+├─ shadowsmanager-taskmgr-ui.exe         UI copy launched by Task Manager replacement
+├─ shadowsmanager-taskmgr-probe.exe      Self-test binary during enable; deleted afterward
 ├─ taskmgr-recovery.json, taskmgr-recovery.txt, and other replacement records
 ├─ runtime\<AppID>\<Account SID>\   Run as administrator
-│    argus-launcher.exe, argus-admin.exe, argus.ico, launch.json, grant.json
+│    shadowsmanager-launcher.exe, shadowsmanager-admin.exe, argus.ico, launch.json, grant.json
 └─ setup\                       PawnIO install staging, install lock, and elevation helper failure reports
 ```
 
@@ -181,12 +181,12 @@ The fixed name points to a complete file at every instant, so power loss leaves 
 
 Version 0.5 and earlier generated unique names per copy:
 
-- `argus-service-<PID>-<timestamp>.exe`
-- `argus-taskmgr-ui-<GUID>.exe`
-- `argus-admin-<GUID>.exe`
+- `shadowsmanager-service-<PID>-<timestamp>.exe`
+- `shadowsmanager-taskmgr-ui-<GUID>.exe`
+- `shadowsmanager-admin-<GUID>.exe`
 - `ArgusTaskmgrProbe-<GUID>.exe`
 
-Administrator startup and sensor setup also used separate `Program Files\Argus Runtime` and `Program Files\Argus Sensor Setup` directories. Newer versions still recognize these names and directories and migrate them during post-install hooks or corresponding Settings actions:
+Administrator startup and sensor setup also used separate `Program Files\ShadowsManager Runtime` and `Program Files\Argus Sensor Setup` directories. Newer versions still recognize these names and directories and migrate them during post-install hooks or corresponding Settings actions:
 
 - **Service and replacement copies**: switched to fixed names on the next service update.
 - **Administrator runtime directory**: moved into `runtime` on the next maintenance or authorization.
@@ -195,7 +195,7 @@ Administrator startup and sensor setup also used separate `Program Files\Argus R
 The schemas of `taskmgr-recovery.json`, `grant.json`, and `launch.json` remain unchanged; `image` is rewritten to the fixed name while legacy names continue to be read. Record format versions are not bumped.
 
 > [!IMPORTANT]
-> Before downgrading to 0.5 or earlier, turn off Task Manager replacement and **Run as administrator** in the newer version first. Older versions only accept GUID-suffixed copy names and read administrator startup records only from `Argus Runtime`, so they cannot use migrated records.
+> Before downgrading to 0.5 or earlier, turn off Task Manager replacement and **Run as administrator** in the newer version first. Older versions only accept GUID-suffixed copy names and read administrator startup records only from `ShadowsManager Runtime`, so they cannot use migrated records.
 
 ## IPC Boundary
 
@@ -443,7 +443,7 @@ Fans are reported by hardware channel index. Motherboard voltages and temperatur
 
 ## Preparing the PawnIO Driver
 
-When the user enables the switch, the host confirms the privileged service is running and authorized before checking PawnIO. If installation or startup is needed, it launches a standalone UAC helper with `--argus-sensor-driver-manage`, or `--argus-sensor-driver-replace` after the user agrees to replace another program's registration (see [Replacing Another Program's Registration](#replacing-another-programs-registration)). Neither mode accepts extra arguments, custom install paths, download URLs, or custom service names.
+When the user enables the switch, the host confirms the privileged service is running and authorized before checking PawnIO. If installation or startup is needed, it launches a standalone UAC helper with `--shadowsmanager-sensor-driver-manage`, or `--shadowsmanager-sensor-driver-replace` after the user agrees to replace another program's registration (see [Replacing Another Program's Registration](#replacing-another-programs-registration)). Neither mode accepts extra arguments, custom install paths, download URLs, or custom service names.
 
 ### Package Download and Verification
 
@@ -562,7 +562,7 @@ When network or sensor reads fail, background clients poll diagnostics at most o
 
 Because elevation helpers run before GUI logging initializes, failure details are written to administrator-protected reports under `setup` in the protected directory (creating the protected directory if absent). Using the process handle obtained at launch, the host verifies PID, creation time, and exit code, checks directory and file permissions, and reads the report; if the report is unavailable, both the helper exit code and the report read error are preserved. Reports are capped at 256 KiB, keeping at most the latest 16.
 
-When uninstalling Argus, the uninstall hook runs `argus.exe --argus-sensor-setup-remove` after other helpers to delete these reports, the install lock, and leftover staging folders by name, then removes empty `setup` and protected directories. Legacy `Program Files\Argus Sensor Setup` from 0.5 and earlier is cleaned up under the same rules, as well as by the post-install hook `--argus-admin-refresh` and the PawnIO setup helper.
+When uninstalling Argus, the uninstall hook runs `shadowsmanager.exe --shadowsmanager-sensor-setup-remove` after other helpers to delete these reports, the install lock, and leftover staging folders by name, then removes empty `setup` and protected directories. Legacy `Program Files\Argus Sensor Setup` from 0.5 and earlier is cleaned up under the same rules, as well as by the post-install hook `--shadowsmanager-admin-refresh` and the PawnIO setup helper.
 
 Cleanup preserves unknown files, makes no changes if a PawnIO installation in another session still holds the install lock, and never blocks uninstallation on failure. Cleanup never creates an install lock, opens the lock file directly as itself, and skips changes if the lock file is a reparse point or hard link.
 

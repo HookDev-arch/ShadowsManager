@@ -60,7 +60,7 @@ These operations include managing other users' processes, modifying Windows serv
 
 When installing or updating the privileged service, enabling Task Manager replacement, or installing or starting PawnIO, Argus runs itself as administrator; installing the privileged service also copies the executable to run as SYSTEM.
 
-The portable version can be placed anywhere. If its folder is writable by standard users (such as Downloads, Desktop, or the default Scoop directory), existing malware on the PC could replace `argus.exe` beforehand and abuse administrator approval to gain SYSTEM privileges. After updating the portable version manually, click **Update service**, and uninstall the service before deleting the portable folder; for the full comparison with the installed version, see [Install and update](../../start/install.md).
+The portable version can be placed anywhere. If its folder is writable by standard users (such as Downloads, Desktop, or the default Scoop directory), existing malware on the PC could replace `shadowsmanager.exe` beforehand and abuse administrator approval to gain SYSTEM privileges. After updating the portable version manually, click **Update service**, and uninstall the service before deleting the portable folder; for the full comparison with the installed version, see [Install and update](../../start/install.md).
 
 ### Starting and updating the service
 

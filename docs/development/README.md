@@ -31,7 +31,7 @@ rustup override set stable-x86_64-pc-windows-msvc
 | `start.bat check` | 完整检查：文案、格式、文档、脚本测试、Clippy 与 Rust 测试 |
 | `pnpm verify [文件…]` | 只运行改动涉及的检查，见[按改动运行检查](#按改动运行检查) |
 | `pnpm docs:lint [文件…]` | 检查文档，见[文档规范](docs-style.md#检查工具) |
-| `start.bat build` | 构建原生程序 `target/release/argus.exe`，内含任务管理器辅助程序 |
+| `start.bat build` | 构建原生程序 `target/release/shadowsmanager.exe`，内含任务管理器辅助程序 |
 | `start.bat build installer` | 构建原生程序并生成 NSIS 安装包 |
 | `start.bat clean` | 清理应用产物，保留依赖缓存 |
 | `start.bat clean all` | 清空 Cargo 构建缓存 |
@@ -199,7 +199,7 @@ cargo run -p argus-service --example pawnio_package --release -- <安装包> # �
 
 各路径的能力由实际调用的结果判定，接口不受支持时保留原始错误码。
 
-`node scripts/test-process-roster.mjs <标签> target/debug/argus.exe` 启动隔离、不激活的开发测试窗口，并延迟完整计数的回复。它只创建和结束自身的空闲 Node 子进程，检查名单及时增删、计数补齐后保留选择、迟到的回复不恢复已退出的进程，以及系统曲线继续更新。测试延迟的入口只在开发构建的 `--test` 实例中提供；窗口捕获与结果位于 `target/native-validation/<标签>`，结束时清理测试配置。
+`node scripts/test-process-roster.mjs <标签> target/debug/shadowsmanager.exe` 启动隔离、不激活的开发测试窗口，并延迟完整计数的回复。它只创建和结束自身的空闲 Node 子进程，检查名单及时增删、计数补齐后保留选择、迟到的回复不恢复已退出的进程，以及系统曲线继续更新。测试延迟的入口只在开发构建的 `--test` 实例中提供；窗口捕获与结果位于 `target/native-validation/<标签>`，结束时清理测试配置。
 
 ### 磁盘与会话
 

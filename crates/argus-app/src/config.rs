@@ -103,7 +103,7 @@ mod tests {
 
     #[test]
     fn development_profiles_are_stable_and_isolated_by_workspace() {
-        let one = super::development_identifier("D:/Projects/Argus/src-gpui");
+        let one = super::development_identifier("D:/Projects/ShadowsManager/src-gpui");
         assert!(super::valid_identifier(&one));
         assert_ne!(one, super::identifier());
         // scripts/dev-data.mjs derives the same name to find a development profile.
@@ -117,7 +117,7 @@ mod tests {
         );
         assert_eq!(
             one,
-            super::development_identifier("D:/Projects/Argus/src-gpui")
+            super::development_identifier("D:/Projects/ShadowsManager/src-gpui")
         );
         if cfg!(windows) {
             assert_eq!(

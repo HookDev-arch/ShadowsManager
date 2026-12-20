@@ -6,9 +6,9 @@ import { dirname, join } from "node:path";
 import { profilePath, seedEntries, seedPackages, seedProfile } from "../lib/worktree.mjs";
 
 test("a worktree is seeded with compiled dependencies only", () => {
-  const current = ["argus.exe", "argus.pdb", "build", "examples", "incremental", ".cargo-lock"];
+  const current = ["shadowsmanager.exe", "argus.pdb", "build", "examples", "incremental", ".cargo-lock"];
   assert.deepEqual(seedEntries("target/quick", () => current), ["build"]);
-  const older = ["deps", ".fingerprint", "build", "incremental", "argus.exe", "argus.d"];
+  const older = ["deps", ".fingerprint", "build", "incremental", "shadowsmanager.exe", "argus.d"];
   assert.deepEqual(seedEntries("target/release", () => older), [".fingerprint", "build", "deps"]);
   assert.deepEqual(seedEntries("target/empty", () => []), []);
 });
@@ -25,7 +25,7 @@ test("seeding follows the destination lockfile and preserves times on independen
   };
   const hash = "0123456789abcdef";
   const kept = ["CACHEDIR.TAG", "debug/build/external-lib/hash/out/data", `debug/deps/libexternal_lib-${hash}.rlib`, `debug/.fingerprint/another-${hash}/data`, `debug/build/another-${hash}/data`];
-  const skipped = ["debug/build/local/hash/out/data", "debug/build/patched/hash/out/data", "debug/build/dropped/hash/out/data", "debug/argus.exe", "debug/incremental/old/data", `debug/deps/local-${hash}.exe`];
+  const skipped = ["debug/build/local/hash/out/data", "debug/build/patched/hash/out/data", "debug/build/dropped/hash/out/data", "debug/shadowsmanager.exe", "debug/incremental/old/data", `debug/deps/local-${hash}.exe`];
   try {
     write(join(tree, "Cargo.lock"), lock);
     for (const path of [...kept, ...skipped]) write(join(root, "target", path), path);

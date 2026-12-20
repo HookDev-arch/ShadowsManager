@@ -2,7 +2,7 @@
 //! writes the running executable. Run by the task manager replacement,
 //! that is an interface copy in the privileged service's folder: it never gets
 //! updates, and the next enable or restore of the replacement deletes it. So a
-//! copy names the installed argus.exe instead.
+//! copy names the installed shadowsmanager.exe instead.
 
 use std::path::{Path, PathBuf};
 
@@ -78,8 +78,8 @@ fn approve(name: &str) {
     }
 }
 
-/// `argus-taskmgr-ui.exe`, as the replacement names its copy (Argus 0.5 and
-/// earlier: `argus-taskmgr-ui-<GUID>.exe`), or the name a replaced copy keeps.
+/// `shadowsmanager-taskmgr-ui.exe`, as the replacement names its copy (Argus 0.5 and
+/// earlier: `shadowsmanager-taskmgr-ui-<GUID>.exe`), or the name a replaced copy keeps.
 pub fn is_interface_copy(path: &Path) -> bool {
     path.file_name()
         .and_then(|n| n.to_str())
@@ -103,7 +103,7 @@ fn command(program: &Path, args: &str) -> String {
     }
 }
 
-/// The argus.exe the installer put in place: per machine, so recorded under
+/// The shadowsmanager.exe the installer put in place: per machine, so recorded under
 /// HKLM, which only administrators can change.
 pub(crate) fn installed(product: &str) -> Option<PathBuf> {
     let key = wide(&format!(
@@ -132,7 +132,7 @@ pub fn running_as_copy() -> bool {
     std::env::current_exe().is_ok_and(|exe| is_interface_copy(&exe))
 }
 
-/// Turns the entry on from an interface copy: for the installed argus.exe,
+/// Turns the entry on from an interface copy: for the installed shadowsmanager.exe,
 /// or not at all.
 pub fn enable_installed(product: &str) -> Result<(), String> {
     let exe = installed(product).ok_or_else(|| tr!("host.autostartNotInstalled"))?;
@@ -219,9 +219,9 @@ mod tests {
     #[test]
     fn interface_copies_are_told_by_name() {
         for copy in [
-            r"C:\Program Files\Argus Privileged\argus-taskmgr-ui.exe",
-            r"C:\Program Files\Argus Privileged\argus-taskmgr-ui.old-2.exe",
-            r"C:\Program Files\Argus Privileged\argus-taskmgr-ui-d0a67540-30bd-4012-a790-1e6626c98fd5.exe",
+            r"C:\Program Files\ShadowsManager Privileged\shadowsmanager-taskmgr-ui.exe",
+            r"C:\Program Files\ShadowsManager Privileged\shadowsmanager-taskmgr-ui.old-2.exe",
+            r"C:\Program Files\ShadowsManager Privileged\shadowsmanager-taskmgr-ui-d0a67540-30bd-4012-a790-1e6626c98fd5.exe",
         ] {
             assert!(is_interface_copy(Path::new(copy)), "{copy}");
             assert!(
@@ -230,41 +230,41 @@ mod tests {
             );
         }
         assert!(!is_interface_copy(Path::new(
-            r"C:\Program Files\Argus\argus.exe"
+            r"C:\Program Files\Argus\shadowsmanager.exe"
         )));
         assert!(!is_interface_copy(Path::new(
-            r"C:\Program Files\Argus Privileged\argus-taskmgr-ui-x.exe"
+            r"C:\Program Files\ShadowsManager Privileged\shadowsmanager-taskmgr-ui-x.exe"
         )));
         assert!(!is_interface_copy(Path::new(
-            r"C:\Program Files\Argus Privileged\argus-taskmgr-launcher.exe"
+            r"C:\Program Files\ShadowsManager Privileged\shadowsmanager-taskmgr-launcher.exe"
         )));
     }
 
     #[test]
     fn the_installed_path_comes_from_the_uninstall_entry() {
-        let installed = Some(PathBuf::from(r"C:\Program Files\Argus\argus.exe"));
+        let installed = Some(PathBuf::from(r"C:\Program Files\Argus\shadowsmanager.exe"));
         // The installer writes the folder quoted.
         assert_eq!(
-            install_path(r#""C:\Program Files\Argus""#, "argus.exe"),
+            install_path(r#""C:\Program Files\Argus""#, "shadowsmanager.exe"),
             installed
         );
         assert_eq!(
-            install_path(r#" "C:\Program Files\Argus\" "#, "argus.exe"),
+            install_path(r#" "C:\Program Files\Argus\" "#, "shadowsmanager.exe"),
             installed
         );
         assert_eq!(
-            install_path(r"C:\Program Files\Argus", "argus.exe"),
+            install_path(r"C:\Program Files\Argus", "shadowsmanager.exe"),
             installed
         );
         for (location, binary) in [
-            ("", "argus.exe"),
-            (r#""""#, "argus.exe"),
+            ("", "shadowsmanager.exe"),
+            (r#""""#, "shadowsmanager.exe"),
             (r"C:\Program Files\Argus", ""),
             (r"C:\Program Files\Argus", r"..\other.exe"),
-            (r"C:\Program Files\Argus", "bin/argus.exe"),
+            (r"C:\Program Files\Argus", "bin/shadowsmanager.exe"),
             (
-                r"C:\Program Files\Argus Privileged",
-                "argus-taskmgr-ui-d0a67540-30bd-4012-a790-1e6626c98fd5.exe",
+                r"C:\Program Files\ShadowsManager Privileged",
+                "shadowsmanager-taskmgr-ui-d0a67540-30bd-4012-a790-1e6626c98fd5.exe",
             ),
         ] {
             assert_eq!(install_path(location, binary), None, "{location} {binary}");
@@ -286,42 +286,51 @@ mod tests {
         let key = PCWSTR(scratch.0.as_ptr());
         let long = "x".repeat(300);
         for value in [
-            r#""C:\Program Files\Argus\argus.exe" --hidden"#,
+            r#""C:\Program Files\Argus\shadowsmanager.exe" --hidden"#,
             "",
             long.as_str(),
         ] {
-            write(HKEY_CURRENT_USER, key, "Argus", value).unwrap();
+            write(HKEY_CURRENT_USER, key, "ShadowsManager", value).unwrap();
             assert_eq!(
-                read(HKEY_CURRENT_USER, key, "Argus").as_deref(),
+                read(HKEY_CURRENT_USER, key, "ShadowsManager").as_deref(),
                 Some(value)
             );
         }
         assert_eq!(read(HKEY_CURRENT_USER, key, "Missing"), None);
         drop(scratch);
         let key = wide(&format!(r"Software\ArgusTest-{}", std::process::id()));
-        assert_eq!(read(HKEY_CURRENT_USER, PCWSTR(key.as_ptr()), "Argus"), None);
+        assert_eq!(
+            read(HKEY_CURRENT_USER, PCWSTR(key.as_ptr()), "ShadowsManager"),
+            None
+        );
     }
 
     #[test]
     fn run_commands_split_into_program_and_arguments() {
         assert_eq!(
-            split(r#""C:\Program Files\Argus\argus.exe" --hidden"#),
-            Some((r"C:\Program Files\Argus\argus.exe", "--hidden"))
+            split(r#""C:\Program Files\Argus\shadowsmanager.exe" --hidden"#),
+            Some((r"C:\Program Files\Argus\shadowsmanager.exe", "--hidden"))
         );
         assert_eq!(
-            split(r#""C:\Argus\argus.exe""#),
-            Some((r"C:\Argus\argus.exe", ""))
+            split(r#""C:\Argus\shadowsmanager.exe""#),
+            Some((r"C:\Argus\shadowsmanager.exe", ""))
         );
-        assert_eq!(split(r"C:\Program Files\Argus\argus.exe --hidden"), None);
+        assert_eq!(
+            split(r"C:\Program Files\Argus\shadowsmanager.exe --hidden"),
+            None
+        );
         assert_eq!(split(r#""C:\unterminated --hidden"#), None);
         assert_eq!(split("rundll32"), None);
         assert_eq!(
-            command(Path::new(r"C:\Program Files\Argus\argus.exe"), "--hidden"),
-            r#""C:\Program Files\Argus\argus.exe" --hidden"#
+            command(
+                Path::new(r"C:\Program Files\Argus\shadowsmanager.exe"),
+                "--hidden"
+            ),
+            r#""C:\Program Files\Argus\shadowsmanager.exe" --hidden"#
         );
         assert_eq!(
-            command(Path::new(r"C:\Argus\argus.exe"), ""),
-            r#""C:\Argus\argus.exe""#
+            command(Path::new(r"C:\Argus\shadowsmanager.exe"), ""),
+            r#""C:\Argus\shadowsmanager.exe""#
         );
     }
 }

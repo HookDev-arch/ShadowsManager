@@ -306,7 +306,7 @@ pub struct Settings {
 impl Default for Settings {
     fn default() -> Self {
         Self {
-            language: Language::default(),
+            language: Language::Locale(Locale::RuRu),
             theme: Theme::default(),
             onboarding: 0,
             seen_version: String::new(),

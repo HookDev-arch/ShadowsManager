@@ -43,14 +43,16 @@ impl SensorMonitor {
         Self {
             memory: Some(Default::default()),
             reader: crate::snapshot::Reader::spawn(
-                "argus-service-sensors",
+                "shadowsmanager-service-sensors",
                 POLICY,
                 NativeSource::default,
             ),
             package: cpu::CpuReader::supports_package_reader().then(|| {
-                crate::snapshot::Reader::spawn("argus-service-package", POLICY, || NativeSource {
-                    package_only: true,
-                    ..Default::default()
+                crate::snapshot::Reader::spawn("shadowsmanager-service-package", POLICY, || {
+                    NativeSource {
+                        package_only: true,
+                        ..Default::default()
+                    }
                 })
             }),
         }

@@ -35,7 +35,7 @@ const output = resolve("target/native-validation", label);
 const logs = [];
 assert(!existsSync(join(output, "result.json")), "use a new label to preserve earlier measurements");
 mkdirSync(output, { recursive: true });
-const identifier = `dev.argus.taskmanager.test.${label}`;
+const identifier = `dev.hookdev.shadowsmanager.test.${label}`;
 const [config] = testDirectories(identifier);
 mkdirSync(config, { recursive: true });
 writeFileSync(
@@ -52,7 +52,7 @@ writeFileSync(
     closeToTray: false,
   }),
 );
-const executable = join(output, "argus.exe");
+const executable = join(output, "shadowsmanager.exe");
 copyFileSync(resolve(input), executable);
 const probe = resolve(option("--probe", "target/debug/argus-window-probe.exe"));
 const loader = resolve("target/leak-tools/pressure-worker.exe");

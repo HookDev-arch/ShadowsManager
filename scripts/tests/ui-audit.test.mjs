@@ -67,7 +67,7 @@ test("deduplication collapses same window + kind + text + key + rounded ink and 
     windows: [
       {
         main: true,
-        title: "Argus",
+        title: "ShadowsManager",
         scale: 1.25,
         size: [1240, 860],
         texts: 200,
@@ -203,8 +203,8 @@ test("staleness: file-level entries fail when unmatched in applicable language; 
   });
 
   const findings = [
-    { kind: "truncated", severity: "error", captures: ["open"], window: "Argus", text: "列标题", key: "menu.header" },
-    { kind: "truncated", severity: "note", captures: ["open"], window: "Argus", text: "long-process.exe", key: null },
+    { kind: "truncated", severity: "error", captures: ["open"], window: "ShadowsManager", text: "列标题", key: "menu.header" },
+    { kind: "truncated", severity: "note", captures: ["open"], window: "ShadowsManager", text: "long-process.exe", key: null },
     ...scanLogs("2026-12-11T08:00:00.000Z ERROR DirectX renderer fallback"),
   ];
 
@@ -407,7 +407,7 @@ test("cropping pads by 24px, upscales nearest-neighbour, and draws 1px ink (#FF0
           windows: [
             {
               main: true,
-              title: "Argus",
+              title: "ShadowsManager",
               scale: 1,
               size: [200, 160],
               texts: 10,

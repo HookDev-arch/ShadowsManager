@@ -88,7 +88,7 @@ Additional notes:
 - `ARGUS_TEST_TRAY_DELAY_MS`: Restricted to `--test` instances with isolated test identifiers; set automatically by `resilience-native.mjs --tray-delay`.
 - `ARGUS_TEST_BACKDROP_BUILD`: Included in `backdrop-fallback.json`.
 
-`ARGUS_TEST_DATA_ROOT` supports sandboxes that cannot write to the user profile (for example, `target\test-profiles`). Config and local data for isolated test identifiers (`dev.argus.taskmanager.test.<tag>`) are placed under `<root>\APPDATA\<id>` and `<root>\LOCALAPPDATA\<id>`.
+`ARGUS_TEST_DATA_ROOT` supports sandboxes that cannot write to the user profile (for example, `target\test-profiles`). Config and local data for isolated test identifiers (`dev.hookdev.shadowsmanager.test.<tag>`) are placed under `<root>\APPDATA\<id>` and `<root>\LOCALAPPDATA\<id>`.
 
 This keeps real `%APPDATA%` and `%LOCALAPPDATA%` untouched and does not affect other identifiers. Set `ARGUS_TEST_DATA_ROOT` before launching test scripts so they write settings, clean directories, and forward the variable consistently.
 
@@ -111,7 +111,7 @@ The application UI language comes from settings, falling back to the Windows dis
 | `ARGUS_CACHE_AUTO` | `0` | Disable local [automatic stale build cache reclamation](build.md#reclaiming-stale-cache) while keeping manual preview and cleanup available |
 | `ARGUS_CACHE_DEBUG_GIB`, `ARGUS_CACHE_CHECK_GIB` | Integer 1 to 8192 | Set cache budgets in GiB for the debug and check target directories respectively |
 | `ARGUS_CACHE_QUICK_GIB`, `ARGUS_CACHE_RELEASE_GIB` | Integer 1 to 8192 | Set cache budgets in GiB for the `quick` and release target directories respectively |
-| `ARGUS_BUILD_ASSETS` | Directory containing `argus-taskmgr-launcher.exe` and `argus-taskmgr-recover.exe` | Directory from which the build script embeds Task Manager helpers into `argus.exe` |
+| `ARGUS_BUILD_ASSETS` | Directory containing `shadowsmanager-taskmgr-launcher.exe` and `shadowsmanager-taskmgr-recover.exe` | Directory from which the build script embeds Task Manager helpers into `shadowsmanager.exe` |
 | `ARGUS_NSIS` | Path to `makensis.exe` | Preferred NSIS compiler |
 | `ARGUS_SIGNING_PRIVATE_KEY`, `ARGUS_SIGNING_PRIVATE_KEY_PASSWORD` | Update signing private key and password | Release workflow only; see [Commits and Releases](release.md) |
 | `ARGUS_LAB_CONFIG` | Path to `config.json` | Lab VM configuration path; see [Managing the Lab VM](performance/vm.md#managing-the-lab-vm) |
@@ -140,7 +140,7 @@ The following variables are read only by `#[ignore]` tests or environment-specif
 | `ARGUS_SERVICE_SOAK_SECONDS` | Integer 5–300 | `argus-service` | `slow_native_reads_leave_the_pipe_responsive_and_keep_recent_snapshots` |
 | `ARGUS_TASKBAR_SAMPLES` | PNG output path | `argus` | `cargo test -p argus --lib taskbar_samples -- --ignored` |
 | `ARGUS_TASKBAR_PARTS` | Positive integer (sample count) | `argus` | `cargo test -p argus --lib read_this_desktops_taskbars -- --ignored` |
-| `ARGUS_TASKS_HOST` | Built `argus.exe` | `argus-app` | `live_shell_helper` |
+| `ARGUS_TASKS_HOST` | Built `shadowsmanager.exe` | `argus-app` | `live_shell_helper` |
 | `ARGUS_TEST_LAUNCHER` | Built release launcher | `argus-service` | `release_launcher_runs_normally_and_after_debug_detachment` |
 | `ARGUS_PAWNIO_SAMPLES` | Extracted official installer sample dir | `argus-service` | `official_driver_samples` |
 | `ARGUS_VM_TEST` | `1` | `argus-service`, `argus-core`, `argus-app` | Scheduled task, process dump, and cross-account environment tests |

@@ -59,7 +59,7 @@ async function measure(side, pair) {
   writeFileSync(resolve(output, `${name}.log`), text);
   const run = resolve("target/native-validation", name);
   // Each run works on its own copy of the executable.
-  for (const file of ["argus.exe", "argus.pdb"]) rmSync(resolve(run, file), { force: true, maxRetries: 5, retryDelay: 200 });
+  for (const file of ["shadowsmanager.exe", "argus.pdb"]) rmSync(resolve(run, file), { force: true, maxRetries: 5, retryDelay: 200 });
   if (code !== 0) throw new Error(`${name} failed (${code}):\n${text.trim().split(/\r?\n/).slice(-12).join("\n")}`);
   const figures = phaseFigures(JSON.parse(readFileSync(resolve(run, "result.json"), "utf8")));
   console.log(`${name}: ${figures.map((entry) => `${entry.phase} ${entry.figures.cpuMsPerSecond?.toFixed(0) ?? "-"} ms/s ${entry.figures.presentedFps?.toFixed(0) ?? "-"} fps`).join(", ")}`);

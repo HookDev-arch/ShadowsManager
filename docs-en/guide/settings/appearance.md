@@ -49,7 +49,7 @@ Compact date labels on the history chart follow the display language, and the ti
 
 Windows 11 22H2 and later keep the Mica background by default; Windows 11 21H2 and Windows 10 automatically use a solid background.
 
-If chart curve brightness on a physical display differs from screenshots, exit Argus from the tray and launch it with `argus.exe --opaque-window`. This mode uses a solid window background while preserving curve colors and animation settings.
+If chart curve brightness on a physical display differs from screenshots, exit Argus from the tray and launch it with `shadowsmanager.exe --opaque-window`. This mode uses a solid window background while preserving curve colors and animation settings.
 
 ## Navigation position
 

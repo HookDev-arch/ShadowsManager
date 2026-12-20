@@ -2,7 +2,7 @@ use super::*;
 use crate::util::valid_guid;
 use std::time::{Duration, Instant};
 use windows::Win32::Foundation::{ERROR_ALREADY_EXISTS, GetLastError, WAIT_TIMEOUT};
-pub(super) const STANDARD: &str = "--argus-admin-standard";
+pub(super) const STANDARD: &str = "--shadowsmanager-admin-standard";
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -450,7 +450,7 @@ mod tests {
     #[test]
     fn ticket_round_trips_only_fixed_intents() {
         let args = vec![
-            "argus.exe".into(),
+            "shadowsmanager.exe".into(),
             "--hidden".into(),
             "--updated".into(),
             crate::taskmgr::ready::ARG.into(),
@@ -468,7 +468,7 @@ mod tests {
         for invalid in [
             "",
             "a",
-            "--argus-service",
+            "--shadowsmanager-service",
             "00 00",
             "$(Arg0)",
             &"a".repeat(2050),

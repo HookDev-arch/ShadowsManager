@@ -23,11 +23,11 @@ export function validateBuildInfo(info, version) {
   return info;
 }
 function readBuildInfo(binary, version) {
-  const identifier = `dev.argus.taskmanager.test.bundle-info-${process.pid}`;
+  const identifier = `dev.hookdev.shadowsmanager.test.bundle-info-${process.pid}`;
   try {
     // An older executable that does not recognize the query stays hidden in
     // an isolated profile until the timeout; it cannot activate the installed app.
-    const result = spawnSync(binary, ["--argus-build-info", "--hidden", "--test", "--identifier", identifier], { encoding: "utf8", windowsHide: true, timeout: 10000 });
+    const result = spawnSync(binary, ["--shadowsmanager-build-info", "--hidden", "--test", "--identifier", identifier], { encoding: "utf8", windowsHide: true, timeout: 10000 });
     if (result.error) throw result.error;
     if (result.status !== 0) throw Error(`Executable build information failed (${result.status})`);
     return validateBuildInfo(JSON.parse(result.stdout), version);
@@ -113,7 +113,7 @@ export function bundle(argv = process.argv.slice(2)) {
   const version = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version;
   if (version !== metadata.version) throw Error("Application version metadata differs");
   const profileDir = target.cross ? join(root, "target", target.rustTarget, "release") : join(root, "target/release");
-  const binary = join(profileDir, "argus.exe");
+  const binary = join(profileDir, "shadowsmanager.exe");
   const image = readFileSync(binary);
   verifyPeArchitecture(image, target.arch);
   verifyComctl32Imports(image, readFileSync(join(process.env.SystemRoot ?? "C:\\Windows", "System32", "comctl32.dll")));

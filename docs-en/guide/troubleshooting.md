@@ -4,7 +4,7 @@ This page summarizes common errors and fixes when enabling the privileged servic
 
 ## Folder permissions
 
-The privileged service and administrator startup run executables in `C:\Program Files\Argus Privileged` (the service folder) as SYSTEM or as administrator. To prevent programs under other accounts from replacing those files, Argus checks `C:\Program Files`, the service folder, and the files inside before installing, updating, repairing, or starting; kernel sensors perform the same check on the PawnIO driver folder. If a check fails, Argus stops the operation, names the folder in the error message, and never modifies its permissions automatically.
+The privileged service and administrator startup run executables in `C:\Program Files\ShadowsManager Privileged` (the service folder) as SYSTEM or as administrator. To prevent programs under other accounts from replacing those files, Argus checks `C:\Program Files`, the service folder, and the files inside before installing, updating, repairing, or starting; kernel sensors perform the same check on the PawnIO driver folder. If a check fails, Argus stops the operation, names the folder in the error message, and never modifies its permissions automatically.
 
 These folders may be modified only by SYSTEM, Administrators, and TrustedInstaller, and must be owned by one of them. The default settings for each folder are listed below:
 
@@ -57,8 +57,8 @@ icacls "C:\Program Files" /remove:g "*S-1-5-32-545" /grant "*S-1-5-32-545:(RX)" 
 If the error names the service folder, run:
 
 ```powershell
-icacls "C:\Program Files\Argus Privileged" /inheritance:r
-icacls "C:\Program Files\Argus Privileged" /remove:g "*S-1-5-32-545" /grant "*S-1-5-32-545:(OI)(CI)(RX)"
+icacls "C:\Program Files\ShadowsManager Privileged" /inheritance:r
+icacls "C:\Program Files\ShadowsManager Privileged" /remove:g "*S-1-5-32-545" /grant "*S-1-5-32-545:(OI)(CI)(RX)"
 ```
 
 If other accounts or groups still hold write permissions in the output (such as Authenticated Users, Everyone, or the current account), remove each one with the command below, replacing `<account or group>` with the name before the colon in `icacls` output. Run `icacls` again to confirm, then retry in Argus:
@@ -87,7 +87,7 @@ When the path named in the error is a symbolic link or directory junction, the a
 If the path is `C:\Program Files`, restore it using the original migration tool first. If the path is the service folder, run the following command to remove only the junction itself; the files at the migration target are kept. Then click **Repair service** in the **Privileged service** card (**Install and enable** if the service is not installed), and Argus recreates the service folder. If **Run as administrator** is on, also click **Repair authorization** in its card:
 
 ```powershell
-cmd /c rmdir "C:\Program Files\Argus Privileged"
+cmd /c rmdir "C:\Program Files\ShadowsManager Privileged"
 ```
 
 Do not pass `/s` to `rmdir`, and do not use `Remove-Item`: either may delete the files at the target location as well.
@@ -155,13 +155,13 @@ To switch it to the current account, click **Uninstall**, complete the administr
 
 ### A service with the same name is not from Argus
 
-Windows already has a service named `ArgusPrivileged`, but its service type, logon account, or executable path does not match a service installed by Argus—for example, its logon identity was changed in the **Services** console, or another tool rewrote its executable path. Argus does not update, uninstall, or overwrite such a service. Run the following command to inspect its configuration:
+Windows already has a service named `ShadowsManagerPrivileged`, but its service type, logon account, or executable path does not match a service installed by Argus—for example, its logon identity was changed in the **Services** console, or another tool rewrote its executable path. Argus does not update, uninstall, or overwrite such a service. Run the following command to inspect its configuration:
 
 ```powershell
-sc.exe qc ArgusPrivileged
+sc.exe qc ShadowsManagerPrivileged
 ```
 
-For a service installed by Argus, `TYPE` is `WIN32_OWN_PROCESS` and `SERVICE_START_NAME` is `LocalSystem`. `BINARY_PATH_NAME` points to `argus-service.exe` in the service folder with the `--argus-service` argument; if it points to another program, the service belongs to that software and must not be deleted.
+For a service installed by Argus, `TYPE` is `WIN32_OWN_PROCESS` and `SERVICE_START_NAME` is `LocalSystem`. `BINARY_PATH_NAME` points to `shadowsmanager-service.exe` in the service folder with the `--shadowsmanager-service` argument; if it points to another program, the service belongs to that software and must not be deleted.
 
 > [!CAUTION]
 > Confirm that the executable path is inside the service folder before deleting: a deleted service registration cannot be restored.
@@ -169,8 +169,8 @@ For a service installed by Argus, `TYPE` is `WIN32_OWN_PROCESS` and `SERVICE_STA
 If the executable path is inside the service folder, run the following commands to stop and delete the service registration, then click **Install and enable** in Argus. While the service is still running, Windows only marks it for deletion and it cannot be installed again; if the service is not running, the first command reports that the service has not been started, which can be ignored:
 
 ```powershell
-sc.exe stop ArgusPrivileged
-sc.exe delete ArgusPrivileged
+sc.exe stop ShadowsManagerPrivileged
+sc.exe delete ShadowsManagerPrivileged
 ```
 
 ## Slow Task Manager startup or unresponsive window

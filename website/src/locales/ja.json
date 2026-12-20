@@ -528,7 +528,7 @@
   "Build from source": "ソースからビルド",
   "Needs the Visual Studio C++ Build Tools, stable MSVC Rust, Node.js and pnpm.": "Visual Studio C++ Build Tools、stable MSVC Rust、Node.js、pnpm が必要です。",
   "Development guide (Chinese)": "開発ガイド（簡体字中国語）",
-  "# Writes target\\release\\argus.exe": "# target\\release\\argus.exe を生成",
+  "# Writes target\\release\\shadowsmanager.exe": "# target\\release\\shadowsmanager.exe を生成",
   "Feedback and support": "フィードバックとサポート",
   "Replay at measured speed": "測定時間で再生",
   "Flows continuously": "連続的に移動",
@@ -613,5 +613,7 @@
   "Turned off, AI clients can no longer connect": "オフにすると、AI クライアントは接続できなくなります",
   "Sponsors": "スポンサー",
   "Become a sponsor": "スポンサーになる",
-  "All {count} sponsors": "全 {count} 社"
+  "All {count} sponsors": "全 {count} 社",
+  "Automatic checks are on by default: about 1 minute after launch, then daily, with a retry after about 6 hours on failure. ShadowsManager retrieves manifests and installers from its GitHub Releases page. Automatic download can try GitHub, configured proxies, and built-in GitHub proxies. Services receiving requests can see the IP address, request time, resource URL, and {code0} User-Agent.": "自動確認は既定で有効です。起動から約1分後、その後は毎日確認し、失敗した場合は約6時間後に再試行します。ShadowsManager は GitHub Releases から更新情報とインストーラーを取得します。自動ダウンロードは GitHub、設定済みプロキシ、内蔵 GitHub プロキシを利用できます。接続先には IP アドレス、時刻、リソース URL、{code0} User-Agent が見える場合があります。",
+  "Turn off automatic checks in Settings → Updates to make subsequent checks manual; existing downloads may continue. You can choose GitHub only or set a proxy. Portable copies open the browser for downloads.": "設定 → 更新で自動確認を無効にすると、その後の確認は手動のみになります。進行中のダウンロードは続く場合があります。GitHub のみを選ぶか、プロキシを指定できます。ポータブル版はダウンロード時にブラウザーを開きます。"
 }

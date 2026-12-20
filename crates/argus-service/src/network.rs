@@ -18,9 +18,9 @@ const RESTART: Duration = Duration::from_secs(30);
 const RETAIN: Duration = Duration::from_secs(30);
 pub(crate) const MAX_COUNTERS: usize = 8192;
 pub(crate) const SESSION: &str = if cfg!(debug_assertions) {
-    "Argus Service Network (dev)"
+    "ShadowsManager Service Network (dev)"
 } else {
-    "Argus Service Network"
+    "ShadowsManager Service Network"
 };
 
 /// Tuples keep a bounded, large process set comfortably below the reply limit:
@@ -105,9 +105,11 @@ pub(crate) struct NetworkMonitor {
 impl NetworkMonitor {
     pub fn spawn() -> Self {
         Self {
-            reader: crate::snapshot::Reader::spawn("argus-service-network", POLICY, || {
-                NativeSource::with_factory(|| NetworkTracker::try_start(SESSION))
-            }),
+            reader: crate::snapshot::Reader::spawn(
+                "shadowsmanager-service-network",
+                POLICY,
+                || NativeSource::with_factory(|| NetworkTracker::try_start(SESSION)),
+            ),
         }
     }
 

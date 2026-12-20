@@ -17,8 +17,8 @@ Each release provides an installed version and a portable version, both availabl
 
 | Edition | Files | Highlights |
 | --- | --- | --- |
-| Installed (recommended) | `Argus_<version>_x64-setup.exe`, `Argus_<version>_arm64-setup.exe` | Installs to Program Files for all users and supports in-app updates |
-| Portable | `Argus_<version>_x64.exe`, `Argus_<version>_arm64.exe` | Single executable that runs directly |
+| Installed (recommended) | `ShadowsManager_<version>_x64-setup.exe`, `ShadowsManager_<version>_arm64-setup.exe` | Installs to Program Files for all users and supports in-app updates |
+| Portable | `ShadowsManager_<version>_x64.exe`, `ShadowsManager_<version>_arm64.exe` | Single executable that runs directly |
 
 Both editions share the same settings and history data, so switching from the portable version to the installed version requires no reconfiguration. Compared with the installed version, the portable version lacks:
 
@@ -31,16 +31,16 @@ Both editions share the same settings and history data, so switching from the po
 
 ## Download and verification
 
-Download the latest stable release from the [official download page](https://argustask.com/download/) or any release from [GitHub Releases](https://github.com/Ray-lea/Argus/releases). Every release includes a `SHA256SUMS.txt` file listing the SHA-256 checksums for all published files.
+Download the latest stable release from [GitHub Releases](https://github.com/HookDev-arch/ShadowsManager/releases/latest). Every release includes a `SHA256SUMS.txt` file listing the SHA-256 checksums for all published files.
 
 Depending on whether you downloaded the x64 or ARM64 installer, run the corresponding command in PowerShell to compute its SHA-256 hash and compare it with `SHA256SUMS.txt`:
 
 ```powershell tab="x64"
-Get-FileHash .\Argus_<version>_x64-setup.exe -Algorithm SHA256
+Get-FileHash .\ShadowsManager_<version>_x64-setup.exe -Algorithm SHA256
 ```
 
 ```powershell tab="ARM64"
-Get-FileHash .\Argus_<version>_arm64-setup.exe -Algorithm SHA256
+Get-FileHash .\ShadowsManager_<version>_arm64-setup.exe -Algorithm SHA256
 ```
 
 ## Installing
@@ -89,8 +89,8 @@ Both the installed and portable versions store their data in the same folders:
 
 | Data | Location |
 | --- | --- |
-| Settings and UI preferences | `%APPDATA%\dev.argus.taskmanager` |
-| History records | `%LOCALAPPDATA%\dev.argus.taskmanager\history` (changeable in Settings) |
-| Diagnostic logs | `%LOCALAPPDATA%\dev.argus.taskmanager\logs\diagnostics` |
+| Settings and UI preferences | `%APPDATA%\dev.hookdev.shadowsmanager` |
+| History records | `%LOCALAPPDATA%\dev.hookdev.shadowsmanager\history` (changeable in Settings) |
+| Diagnostic logs | `%LOCALAPPDATA%\dev.hookdev.shadowsmanager\logs\diagnostics` |
 
 You can open the diagnostic logs folder from the **About** page and attach the relevant logs when reporting an issue.

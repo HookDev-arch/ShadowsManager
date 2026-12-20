@@ -54,7 +54,7 @@ if (command === "add") {
     console.log(t(`已向 target/${profile} 预复制 ${copied} 项。`, `Seeded target/${profile} with ${copied} entries.`));
   }
   console.log(`${path}\n  ${branch ? `branch ${branch}` : "detached"} at ${git(["-C", path, "log", "-1", "--format=%h %s"]).trim()}`);
-  console.log("  build there with `node scripts/build.mjs [--quick]` or `cargo build -p argus --bin argus`; the development script does not watch it.");
+  console.log("  build there with `node scripts/build.mjs [--quick]` or `cargo build -p argus --bin shadowsmanager`; the development script does not watch it.");
 } else if (command === "remove") {
   const path = named(rest[0]);
   assert(existsSync(path), `${path} does not exist`);

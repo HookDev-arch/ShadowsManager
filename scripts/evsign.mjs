@@ -25,9 +25,9 @@ const stage = join(root, "target", "evsign", target.arch);
 const sharedStage = join(root, "target", "evsign");
 const cliBinaryPath = join(sharedStage, "bin", "evsign.exe");
 const release = target.cross ? join(root, "target", target.rustTarget, "release") : join(root, "target", "release");
-const helpers = ["argus-taskmgr-launcher.exe", "argus-taskmgr-recover.exe"];
+const helpers = ["shadowsmanager-taskmgr-launcher.exe", "shadowsmanager-taskmgr-recover.exe"];
 const version = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version;
-const installer = `Argus_${version}_${target.arch}-setup.exe`;
+const installer = `ShadowsManager_${version}_${target.arch}-setup.exe`;
 
 const bytes = (file) => readFileSync(file);
 const directory = (name) => {
@@ -136,12 +136,12 @@ function applyHelpers() {
 }
 
 function prepareApplication() {
-  const mainPath = join(release, "argus.exe");
+  const mainPath = join(release, "shadowsmanager.exe");
   const main = bytes(mainPath);
   verifyPeArchitecture(main, target.arch);
   assertEmbeddedHelpers(main);
   if (peHeaders(main).certificateSize !== 0) throw new Error("Expected an unsigned main executable");
-  copy(mainPath, join(directory("application-unsigned"), "argus.exe"));
+  copy(mainPath, join(directory("application-unsigned"), "shadowsmanager.exe"));
   runNsis("capture", join(stage, "staging-setup.exe"));
   if (!existsSync(join(stage, "application-unsigned", "uninstall.exe"))) {
     throw new Error("NSIS did not produce an uninstaller");
@@ -149,15 +149,15 @@ function prepareApplication() {
 }
 
 function buildInstaller() {
-  verifyPhasePayloads("application", ["argus.exe", "uninstall.exe"]);
-  assertEmbeddedHelpers(bytes(join(stage, "application-signed", "argus.exe")));
-  copy(join(stage, "application-signed", "argus.exe"), join(release, "argus.exe"));
+  verifyPhasePayloads("application", ["shadowsmanager.exe", "uninstall.exe"]);
+  assertEmbeddedHelpers(bytes(join(stage, "application-signed", "shadowsmanager.exe")));
+  copy(join(stage, "application-signed", "shadowsmanager.exe"), join(release, "shadowsmanager.exe"));
   writeFileSync(join(stage, "uninstaller-applied.json"), "");
   runNsis("apply", join(directory("installer-unsigned"), installer));
   if (readJson("uninstaller-applied.json").sha256 !== sha256Hex(bytes(join(stage, "application-signed", "uninstall.exe")))) {
     throw new Error("The signed uninstaller was not embedded");
   }
-  if (!bytes(join(release, "argus.exe")).equals(bytes(join(stage, "application-signed", "argus.exe")))) {
+  if (!bytes(join(release, "shadowsmanager.exe")).equals(bytes(join(stage, "application-signed", "shadowsmanager.exe")))) {
     throw new Error("Bundling changed the signed main executable");
   }
 }
@@ -165,7 +165,7 @@ function buildInstaller() {
 async function signPhase(phase) {
   const batches = {
     helpers,
-    application: ["argus.exe", "uninstall.exe"],
+    application: ["shadowsmanager.exe", "uninstall.exe"],
     installer: [installer],
   };
   const names = batches[phase];
@@ -220,7 +220,7 @@ function collect(mode) {
   // exact signed installer and signed main executable.
   const bundleOut = join(release, "bundle", "nsis", installer);
   copy(join(stage, "installer-signed", installer), bundleOut);
-  if (!bytes(join(release, "argus.exe")).equals(bytes(join(stage, "application-signed", "argus.exe")))) {
+  if (!bytes(join(release, "shadowsmanager.exe")).equals(bytes(join(stage, "application-signed", "shadowsmanager.exe")))) {
     throw new Error("Main executable differs from signed application binary");
   }
 
@@ -228,10 +228,10 @@ function collect(mode) {
     const out = directory("artifacts");
     const commit = process.env.GITHUB_SHA;
     if (!/^[a-f0-9]{40}$/.test(commit ?? "")) throw new Error("A complete GitHub commit ID is required");
-    const prefix = `Argus_${version}_${commit.slice(0, 7)}_${target.arch}`;
-    // Copy the single signed argus.exe directly to the portable name without
+    const prefix = `ShadowsManager_${version}_${commit.slice(0, 7)}_${target.arch}`;
+    // Copy the single signed shadowsmanager.exe directly to the portable name without
     // re-signing so it remains byte-for-byte identical to the installed image.
-    copy(join(stage, "application-signed", "argus.exe"), join(out, `${prefix}.exe`));
+    copy(join(stage, "application-signed", "shadowsmanager.exe"), join(out, `${prefix}.exe`));
     copy(join(stage, "installer-signed", installer), join(out, `${prefix}-setup.exe`));
     const sums = readdirSync(out)
       .filter((name) => name.endsWith(".exe"))

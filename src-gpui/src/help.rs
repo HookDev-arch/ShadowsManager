@@ -198,6 +198,14 @@ impl Help {
         } else {
             format!("{page}/")
         };
+        if homepage.starts_with("https://github.com/") {
+            let file = section.split_once('#').unwrap().0;
+            return format!(
+                "{}/blob/main/{file}#{}",
+                homepage.trim_end_matches('/'),
+                fragment(heading)
+            );
+        }
         format!(
             "{}{base}{page}#{}",
             homepage.trim_end_matches('/'),

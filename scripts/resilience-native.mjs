@@ -21,9 +21,9 @@ const option = (name, fallback) => {
 const output = resolve("target/native-validation", label);
 const logs = [];
 mkdirSync(output, { recursive: true });
-const executable = join(output, "argus.exe");
+const executable = join(output, "shadowsmanager.exe");
 copyFileSync(resolve(input), executable);
-const identifier = `dev.argus.taskmanager.test.${label}`;
+const identifier = `dev.hookdev.shadowsmanager.test.${label}`;
 const [config] = testDirectories(identifier);
 mkdirSync(config, { recursive: true });
 writeFileSync(

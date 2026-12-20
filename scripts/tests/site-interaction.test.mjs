@@ -39,7 +39,7 @@ test("datasets must come from the same Argus build", () => {
   const a = siteDataset("idle", exported, 8, [10]);
   const b = siteDataset("busy", { ...exported, sessions: [{ ...session, argusSHA256: "c".repeat(64) }] }, 60, [70]);
   assert.equal(siteInteraction([a]).datasets.length, 1);
-  assert.throws(() => siteInteraction([a, b]), /same Argus/);
+  assert.throws(() => siteInteraction([a, b]), /same ShadowsManager/);
 });
 
 test("a page switch without its settled time is rejected", () => {

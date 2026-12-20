@@ -209,11 +209,11 @@ impl std::fmt::Display for NonInteractiveSession {
         match self.session_id {
             Some(id) => write!(
                 f,
-                "cannot start Argus in a non-interactive Windows session (session {id}); launch it from an interactive desktop session"
+                "cannot start ShadowsManager in a non-interactive Windows session (session {id}); launch it from an interactive desktop session"
             ),
             None => write!(
                 f,
-                "cannot start Argus in a non-interactive Windows session; launch it from an interactive desktop session"
+                "cannot start ShadowsManager in a non-interactive Windows session; launch it from an interactive desktop session"
             ),
         }
     }

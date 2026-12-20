@@ -174,7 +174,7 @@ Var AppStartMenuFolder
 Page custom ArgusPageFinish ArgusPageFinishLeave
 
 Function RunMainBinary
-  ExecWait '"$INSTDIR\${MAINBINARYNAME}.exe" --argus-launch-installed'
+  ExecWait '"$INSTDIR\${MAINBINARYNAME}.exe" --shadowsmanager-launch-installed'
 FunctionEnd
 
 ; Uninstaller Pages
@@ -245,7 +245,7 @@ Function .onInit
   !endif
 
   InitPluginsDir
-  File "/oname=$PLUGINSDIR\argus-version.exe" "${MAINBINARYSRCPATH}"
+  File "/oname=$PLUGINSDIR\shadowsmanager-version.exe" "${MAINBINARYSRCPATH}"
   ${GetOptions} $CMDLINE "/P" $PassiveMode
   ${IfNot} ${Errors}
     StrCpy $PassiveMode 1
@@ -300,7 +300,7 @@ Function .onInit
   ${OrIf} $PassiveMode = 1
   ${OrIf} $UpdateMode = 1
     ReadRegStr $R0 SHCTX "${UNINSTKEY}" "DisplayVersion"
-    ExecWait '"$PLUGINSDIR\argus-version.exe" --argus-compare-version "$R0"' $R0
+    ExecWait '"$PLUGINSDIR\shadowsmanager-version.exe" --shadowsmanager-compare-version "$R0"' $R0
     ${If} $R0 = 2
       StrCpy $R0 -1
     ${EndIf}
@@ -334,14 +334,14 @@ Section Install
   SetDetailsPrint none
   InitPluginsDir
   SetOutPath "$PLUGINSDIR"
-  File "/oname=argus-installer.exe" "${MAINBINARYSRCPATH}"
+  File "/oname=shadowsmanager-installer.exe" "${MAINBINARYSRCPATH}"
   StrCpy $1 "interactive"
   IfSilent 0 +2
     StrCpy $1 "silent"
   argus_prepare_retry:
     SetDetailsPrint none
     ClearErrors
-    ExecWait '"$PLUGINSDIR\argus-installer.exe" --argus-installer-copy "$INSTDIR\${MAINBINARYNAME}.exe" $HWNDPARENT $LANGUAGE $1' $0
+    ExecWait '"$PLUGINSDIR\shadowsmanager-installer.exe" --shadowsmanager-installer-copy "$INSTDIR\${MAINBINARYNAME}.exe" $HWNDPARENT $LANGUAGE $1' $0
     ${If} ${Errors}
       System::Call 'kernel32::GetLastError() i .r0'
       ${If} $0 = 0
@@ -441,7 +441,7 @@ Function .onInstSuccess
     ${GetOptions} $CMDLINE "/R" $R0
     ${IfNot} ${Errors}
       ${GetOptions} $CMDLINE "/ARGS" $R0
-      ExecWait '"$INSTDIR\${MAINBINARYNAME}.exe" --argus-launch-installed $R0'
+      ExecWait '"$INSTDIR\${MAINBINARYNAME}.exe" --shadowsmanager-launch-installed $R0'
     ${EndIf}
   ${EndIf}
 FunctionEnd
@@ -477,7 +477,7 @@ Section Uninstall
   ; Close verified task manager interface copies before removing their files.
   ${If} $DeleteAppDataCheckboxState = 1
   ${AndIf} $UpdateMode <> 1
-    ExecWait '"$INSTDIR\${MAINBINARYNAME}.exe" --argus-close-copies'
+    ExecWait '"$INSTDIR\${MAINBINARYNAME}.exe" --shadowsmanager-close-copies'
   ${EndIf}
 
   ; Delete the app directory and its content from disk

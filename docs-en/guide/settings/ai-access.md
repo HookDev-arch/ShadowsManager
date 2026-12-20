@@ -12,7 +12,7 @@ When off, the access status and setup cards below collapse, expanding once turne
 
 ## Adding Argus to an AI client
 
-AI clients launch `argus.exe --mcp` over stdio. That process shows no window, requests no administrator permissions, communicates with the client over standard input and output, and queries the running Argus instance. Argus must stay running during queries and can remain in the system tray.
+AI clients launch `shadowsmanager.exe --mcp` over stdio. That process shows no window, requests no administrator permissions, communicates with the client over standard input and output, and queries the running Argus instance. Argus must stay running during queries and can remain in the system tray.
 
 For AI clients that can run commands or edit files (such as coding assistants), let the client configure itself:
 
@@ -32,7 +32,7 @@ The copied configuration looks like the example below; use the exact program pat
 {
   "mcpServers": {
     "argus": {
-      "command": "C:\\Program Files\\Argus\\argus.exe",
+      "command": "C:\\Program Files\\Argus\\shadowsmanager.exe",
       "args": ["--mcp"]
     }
   }
@@ -76,7 +76,7 @@ Paths replace the current user's folders with environment variables, such as `%L
 
 ## Messages when queries fail
 
-When `argus.exe --mcp` cannot obtain a response from Argus, it returns one of the following English messages to the AI client:
+When `shadowsmanager.exe --mcp` cannot obtain a response from Argus, it returns one of the following English messages to the AI client:
 
 | Message | Cause | Action |
 | --- | --- | --- |
@@ -84,5 +84,5 @@ When `argus.exe --mcp` cannot obtain a response from Argus, it returns one of th
 | `AI access is turned off in Argus.` | **Allow AI clients** is off | Turn it on in Settings |
 | `Argus is busy answering another request.` | Argus is currently answering another client | Retry shortly |
 | `Argus did not answer: it answers only programs of the same Windows user that are not sandboxed.` | The AI client is running as a different Windows user, or inside a sandbox or low-integrity level | Launch the AI client outside the sandbox under the same Windows account as Argus |
-| `Argus answered in a form this program cannot read.` | After an update, the running Argus instance and `argus.exe` are different versions | Restart Argus |
+| `Argus answered in a form this program cannot read.` | After an update, the running Argus instance and `shadowsmanager.exe` are different versions | Restart Argus |
 | `Argus has not taken its first sample yet.` | Argus has just started | Retry shortly |

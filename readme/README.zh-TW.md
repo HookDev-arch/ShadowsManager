@@ -1,15 +1,15 @@
 <div align="center">
 
-<img src="../resources/logo.svg" width="112" height="112" alt="Argus 標誌">
+<img src="../resources/logo.svg" width="112" height="112" alt="ShadowsManager 標誌">
 
-# Argus
+# ShadowsManager
 
 **快速、現代、資訊豐富的 Windows 工作管理員**
 
 <!-- languages:start · node scripts/lang-bar.mjs -->
 <p align="center">
   <a href="../README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/zh-CN-inactive-dark.svg"><img src="../docs/images/languages/zh-CN-inactive-light.svg" alt="简体中文" height="32"></picture></a>
-  <a href="#argus"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/zh-TW-active-dark.svg"><img src="../docs/images/languages/zh-TW-active-light.svg" alt="繁體中文" height="32"></picture></a>
+  <a href="#shadowsmanager"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/zh-TW-active-dark.svg"><img src="../docs/images/languages/zh-TW-active-light.svg" alt="繁體中文" height="32"></picture></a>
   <a href="README.en.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/en-inactive-dark.svg"><img src="../docs/images/languages/en-inactive-light.svg" alt="English" height="32"></picture></a>
   <a href="README.es.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/es-inactive-dark.svg"><img src="../docs/images/languages/es-inactive-light.svg" alt="Español" height="32"></picture></a>
   <a href="README.de.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/de-inactive-dark.svg"><img src="../docs/images/languages/de-inactive-light.svg" alt="Deutsch" height="32"></picture></a>
@@ -25,24 +25,12 @@
 </p>
 <!-- languages:end -->
 
-<a href="https://argustask.com/zh-TW/"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/website/zh-TW-dark.svg"><img src="../docs/images/website/zh-TW-light.svg" alt="官網與線上體驗"></picture></a>
+<a href="https://github.com/HookDev-arch/ShadowsManager"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/website/zh-TW-dark.svg"><img src="../docs/images/website/zh-TW-light.svg" alt="官網與線上體驗"></picture></a>
 
-[![最新版本](https://img.shields.io/github/v/release/Ray-lea/Argus?include_prereleases&sort=semver&label=Release&color=2f80ed)](https://github.com/Ray-lea/Argus/releases)
-[![下載次數](https://img.shields.io/github/downloads/Ray-lea/Argus/total?label=Downloads&color=2ea44f)](https://github.com/Ray-lea/Argus/releases)
+[![最新版本](https://img.shields.io/github/v/release/HookDev-arch/ShadowsManager?include_prereleases&sort=semver&label=Release&color=2f80ed)](https://github.com/HookDev-arch/ShadowsManager/releases)
+[![下載次數](https://img.shields.io/github/downloads/HookDev-arch/ShadowsManager/total?label=Downloads&color=2ea44f)](https://github.com/HookDev-arch/ShadowsManager/releases)
 [![平台](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(x64%20%C2%B7%20ARM64)-0078D4)](#system-requirements)
 [![授權條款](https://img.shields.io/badge/License-AGPL--3.0--or--later-A42E2B?logo=gnu&logoColor=white)](../LICENSE)
-
-<a href="https://trendshift.io/repositories/310031?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-310031" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/310031/daily" alt="Ray-lea/Argus | Trendshift" width="250" height="55"/></a>
-<a href="https://trendshift.io/repositories/310031?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-310031" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/310031/daily?language=Rust" alt="Ray-lea/Argus | Trendshift Rust" width="250" height="55"/></a>
-<a href="https://upstar.dev/r/Ray-lea/Argus"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/Ray-lea/Argus/day/windows-dark.svg"><img alt="Upstar: #1 Riser Of The Day in Windows, December 6, 2026" src="https://upstar.dev/badge/Ray-lea/Argus/day/windows.svg" width="250" height="55"></picture></a>
-
-<!-- sponsors:start · node scripts/sponsors.mjs -->
-<p align="center">
-  <b>贊助商</b> · <a href="mailto:contact@argustask.com">成為贊助商</a>
-  <br>
-  <a href="https://zhenapi.ai/p/argus" target="_blank" rel="sponsored noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/sponsors/zhenapi-en-dark.svg"><img src="../docs/images/sponsors/zhenapi-en-light.svg" width="332" height="84" alt="ZhenAPI — Real official LLM APIs, clear pricing."></picture></a>
-</p>
-<!-- sponsors:end -->
 
 [功能](#features) · [比較](#comparison) · [下載](#download) · [文件](#documentation) · [交流與意見反應](#community)
 
@@ -50,18 +38,21 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshot-dark.png">
-  <img src="../docs/images/screenshot-light.png" alt="Argus 處理程序頁，依名稱遞增排序的應用程式及其資源使用量。上方折線顯示最近一分鐘的 CPU、記憶體、磁碟、網路與 GPU 負載。">
+  <img src="../docs/images/screenshot-light.png" alt="ShadowsManager 處理程序頁，依名稱遞增排序的應用程式及其資源使用量。上方折線顯示最近一分鐘的 CPU、記憶體、磁碟、網路與 GPU 負載。">
 </picture>
 
 預覽圖為簡體中文介面。
 
-Argus 以 Rust 直接呼叫 Windows 原生介面，使用 GPUI Kit 原生元件建構介面，圖表折線隨螢幕更新率連續移動。專案名稱取自希臘神話中的百眼巨人阿爾戈斯（Argus Panoptes）。
+ShadowsManager 以 Rust 直接呼叫 Windows 原生介面，使用 GPUI Kit 原生元件建構介面，圖表折線隨螢幕更新率連續移動。專案名稱取自希臘神話中的百眼巨人阿爾戈斯（ShadowsManager Panoptes）。
 
 <a id="comparison"></a>
 
+<!-- sponsors:start · node scripts/sponsors.mjs -->
+<!-- sponsors:end -->
+
 ## ⚡ 與 Windows 工作管理員比較
 
-| | Argus | Windows 工作管理員 |
+| | ShadowsManager | Windows 工作管理員 |
 | --- | --- | --- |
 | 頁面切換與排序 | 28–52 ms | 127–871 ms |
 | 冷啟動 | 739 ms | 2970 ms |
@@ -69,7 +60,7 @@ Argus 以 Rust 直接呼叫 Windows 原生介面，使用 GPUI Kit 原生元件�
 | 硬體讀數 | CPU 溫度（需開啟核心感測器）與功耗、磁碟健康狀態與 SMART 屬性 | 不顯示 CPU 溫度與磁碟健康狀態 |
 | 疑難排解 | 檔案使用狀況、連接埠與連線、資源洩漏提示 | 無；連線與檔案控制代碼需藉助資源監視器 |
 
-表中耗時為閒置電腦上從按一下（冷啟動從啟動程式）到視窗完整顯示目標畫面的中位數。電腦忙碌時差距更大：Windows 工作管理員排序要等 2.5 秒，Argus 仍在 100 ms 以內。完整比較與量測條件見[與 Windows 工作管理員比較](../docs/start/comparison.md)（簡體中文）。
+表中耗時為閒置電腦上從按一下（冷啟動從啟動程式）到視窗完整顯示目標畫面的中位數。電腦忙碌時差距更大：Windows 工作管理員排序要等 2.5 秒，ShadowsManager 仍在 100 ms 以內。完整比較與量測條件見[與 Windows 工作管理員比較](../docs/start/comparison.md)（簡體中文）。
 
 <a id="features"></a>
 
@@ -89,7 +80,7 @@ Argus 以 Rust 直接呼叫 Windows 原生介面，使用 GPUI Kit 原生元件�
 <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/ports-zh-TW-dark.svg"><img src="../docs/images/features/ports-zh-TW-light.svg" width="390" alt="在連線頁搜尋 8080，找到接聽與連線該連接埠的處理程序，並中斷連線"></picture><br><b>連線與連接埠</b>：依連接埠尋找連線及所屬處理程序，可直接中斷</td>
 </tr>
 <tr>
-<td colspan="2" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/ai-zh-TW-dark.svg"><img src="../docs/images/features/ai-zh-TW-light.svg" width="806" alt="AI 用戶端詢問昨天下午電腦為何變慢，經 MCP 呼叫 Argus 的兩個工具後作答；旁邊的 Argus 歷程記錄頁標出 15:05–15:20，並列出這段時間最忙的處理程序"></picture><br><b>AI 存取</b>：本機的 AI 用戶端可透過 MCP 唯讀查詢處理程序、效能、歷程記錄、服務與啟動項目，預設關閉（<a href="../docs/guide/settings/ai-access.md">使用說明</a>，簡體中文）</td>
+<td colspan="2" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/ai-zh-TW-dark.svg"><img src="../docs/images/features/ai-zh-TW-light.svg" width="806" alt="AI 用戶端詢問昨天下午電腦為何變慢，經 MCP 呼叫 ShadowsManager 的兩個工具後作答；旁邊的 ShadowsManager 歷程記錄頁標出 15:05–15:20，並列出這段時間最忙的處理程序"></picture><br><b>AI 存取</b>：本機的 AI 用戶端可透過 MCP 唯讀查詢處理程序、效能、歷程記錄、服務與啟動項目，預設關閉（<a href="../docs/guide/settings/ai-access.md">使用說明</a>，簡體中文）</td>
 </tr>
 </table>
 
@@ -108,13 +99,11 @@ Argus 以 Rust 直接呼叫 Windows 原生介面，使用 GPUI Kit 原生元件�
 </tr>
 </table>
 
-<sub>以上為示意動畫，可在 [官方網站](https://argustask.com/zh-TW/) 直接互動體驗。</sub>
-
 <a id="download"></a>
 
 ## 📦 下載
 
-可在 [GitHub Releases](https://github.com/Ray-lea/Argus/releases/latest) 或[官網下載頁](https://argustask.com/zh-TW/download/)取得最新版本。
+可在 [GitHub Releases](https://github.com/HookDev-arch/ShadowsManager/releases/latest) 或[官網下載頁](https://github.com/HookDev-arch/ShadowsManagerzh-TW/download/)取得最新版本。
 
 安裝版與免安裝版的差異、下載驗證與更新方式見[安裝與更新](../docs/start/install.md)（簡體中文）。
 
@@ -147,11 +136,11 @@ Argus 以 Rust 直接呼叫 Windows 原生介面，使用 GPUI Kit 原生元件�
 
 ## 📚 文件
 
-詳細文件使用簡體中文，可瀏覽[線上文件](https://argustask.com/docs/)（含穩定版與開發版）。
+詳細文件使用簡體中文，可瀏覽[線上文件](https://github.com/HookDev-arch/ShadowsManager/tree/main/docs)（含穩定版與開發版）。
 
 | 文件 | 內容概覽 |
 | --- | --- |
-| [入門](../docs/start/quick-start.md) | 快速入門、Argus 簡介、安裝與更新、與 Windows 工作管理員的比較 |
+| [入門](../docs/start/quick-start.md) | 快速入門、ShadowsManager 簡介、安裝與更新、與 Windows 工作管理員的比較 |
 | [使用指南](../docs/guide/README.md) | 介面與操作、背景常駐與快速鍵、設定說明、硬體資料的來源與限制 |
 | [開發指南](../docs/development/README.md) | 開發環境與命令、建置與快取機制、效能基準與測量方法 |
 | [架構](../docs/architecture/README.md) | 系統分層與資料流、技術選型、各模組職責 |
@@ -163,11 +152,7 @@ Argus 以 Rust 直接呼叫 Windows 原生介面，使用 GPUI Kit 原生元件�
 
 ## 💬 交流與意見反應
 
-[![GitHub 討論區](https://img.shields.io/badge/GitHub-%E8%A8%8E%E8%AB%96%E5%8D%80-181717?logo=github&logoColor=white)](https://github.com/Ray-lea/Argus/discussions) [![官方 Discord 伺服器](https://img.shields.io/badge/Discord-Argus-5865F2?logo=discord&logoColor=white)](https://discord.gg/DUJzvrTNDq) [![QQ 群組 453803497](https://img.shields.io/badge/QQ-453803497-12B7F5?logo=qq&logoColor=white)](https://qm.qq.com/q/97YqJAQRNK) [![Telegram 頻道 @argustask](https://img.shields.io/badge/Telegram-%40argustask-26A5E4?logo=telegram&logoColor=white)](https://t.me/argustask)
-
-使用問題可在 [GitHub 討論區](https://github.com/Ray-lea/Argus/discussions/categories/q-a)提問。也歡迎加入[官方 Discord 伺服器](https://discord.gg/DUJzvrTNDq)或 QQ 群組回報問題、提出建議與交流使用心得，或加入 Telegram 頻道取得版本更新與專案動態。這三個入口也可在應用程式的「關於」頁（加入伺服器、加入 QQ 群、加入頻道）開啟。
-
-<a id="build-from-source"></a>
+問題與建議請到 [GitHub Discussions](https://github.com/HookDev-arch/ShadowsManager/discussions) 或 [Issues](https://github.com/HookDev-arch/ShadowsManager/issues) 提出。
 
 ## 🔧 從原始碼建置
 
@@ -181,7 +166,7 @@ Argus 以 Rust 直接呼叫 Windows 原生介面，使用 GPUI Kit 原生元件�
 
 ```powershell
 .\start.bat           # 開發模式：修改 Rust 與資源檔案後自動編譯並重新啟動；編譯失敗時保留目前執行個體
-.\start.bat build     # 發行建置：產生 target\release\argus.exe
+.\start.bat build     # 發行建置：產生 target\release\shadowsmanager.exe
 ```
 
 程式碼檢查、安裝程式封裝與快取清理等命令，詳見[開發指南](../docs/development/README.md)（簡體中文）。
@@ -201,7 +186,7 @@ Argus 以 Rust 直接呼叫 Windows 原生介面，使用 GPUI Kit 原生元件�
 
 ## 🔐 程式碼簽署政策（Code signing policy）
 
-目前已接入程式碼簽署驗證工作流程，正式發行仍使用未經 Windows Authenticode 簽署的檔案。正式簽署啟用後，簽署範圍為本存放庫原始碼經 GitHub Actions 建置的 Argus 主程式（含執行階段複製產生的特權服務與系統管理員執行副本）、工作管理員輔助程式、解除安裝程式與安裝程式；隨附的第三方程式保留原有簽章。
+目前已接入程式碼簽署驗證工作流程，正式發行仍使用未經 Windows Authenticode 簽署的檔案。正式簽署啟用後，簽署範圍為本存放庫原始碼經 GitHub Actions 建置的 ShadowsManager 主程式（含執行階段複製產生的特權服務與系統管理員執行副本）、工作管理員輔助程式、解除安裝程式與安裝程式；隨附的第三方程式保留原有簽章。
 
 - **程式碼提交與審查（Committers and reviewers）**：[@Ray-lea](https://github.com/Ray-lea)，負責維護程式碼及審查外部貢獻。
 - **簽署與發行（Release signing）**：[@Ray-lea](https://github.com/Ray-lea)，負責正式版本的建置簽署與發行管理。
@@ -211,7 +196,7 @@ Argus 以 Rust 直接呼叫 Windows 原生介面，使用 GPUI Kit 原生元件�
 
 ## 🙏 致謝
 
-Argus 建構於以下開放原始碼專案之上，謹致謝忱：
+ShadowsManager 建構於以下開放原始碼專案之上，謹致謝忱：
 
 | 專案 | 用途 |
 | --- | --- |
@@ -235,31 +220,13 @@ Argus 建構於以下開放原始碼專案之上，謹致謝忱：
 
 ## ⭐ Star 趨勢與認可
 
-若 Argus 對日常使用有所幫助，歡迎在 GitHub 上加上星標，支持專案並協助更多使用者發現 Argus。
-
-<a href="https://www.star-history.com/#Ray-lea/Argus&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Ray-lea/Argus&type=Date&theme=dark">
-    <img src="https://api.star-history.com/svg?repos=Ray-lea/Argus&type=Date" alt="Argus 的 Star 數量變化">
-  </picture>
-</a>
-
-入選 [GPUI Kit 官方精選應用](https://gpui-kit.com/zh-CN/apps/)，並收錄於阮一峰[《科技愛好者週刊》第 422 期](https://www.ruanyifeng.com/blog/2026/12/weekly-issue-422.html)。
-
-<a href="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors?repo_id=1415551131&limit=30" target="_blank" style="display: block" align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors/thumbnail.png?repo_id=1415551131&limit=30&image_size=auto&color_scheme=dark" width="655" height="auto">
-    <img alt="Active Contributors of Ray-lea/Argus - Last 28 days" src="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors/thumbnail.png?repo_id=1415551131&limit=30&image_size=auto&color_scheme=light" width="655" height="auto">
-  </picture>
-</a>
-
-<!-- Made with [OSS Insight](https://ossinsight.io/) -->
+若 ShadowsManager 對日常使用有所幫助，歡迎在 GitHub 上加上星標，支持專案並協助更多使用者發現 ShadowsManager。
 
 ## 📄 授權條款
 
-Argus 為自由軟體，依據 [GNU Affero General Public License](../LICENSE) 第 3 版或任何更新版本（`AGPL-3.0-or-later`）發布。
+ShadowsManager 為自由軟體，依據 [GNU Affero General Public License](../LICENSE) 第 3 版或任何更新版本（`AGPL-3.0-or-later`）發布。
 
 <div align="center">
 <br>
-<sub>Argus · Windows 工作管理員 · © 2026 Argus contributors</sub>
+<sub>ShadowsManager · Windows 工作管理員 · © 2026 ShadowsManager contributors</sub>
 </div>
