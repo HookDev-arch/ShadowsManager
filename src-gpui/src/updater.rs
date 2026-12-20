@@ -1742,12 +1742,12 @@ mod tests {
 
     #[test]
     fn copies_of_the_installation_update_through_the_installer() {
-        let installed = Path::new(r"C:Program FilesArgusshadowsmanager.exe");
-        let portable = Path::new(r"C:Downloadsshadowsmanager.exe");
-        let copy = Path::new(r"C:UsersaAppDataLocaladminshadowsmanager-admin-1.exe");
+        let installed = Path::new(r"C:\Program Files\ShadowsManager\shadowsmanager.exe");
+        let portable = Path::new(r"C:\Downloads\shadowsmanager.exe");
+        let copy = Path::new(r"C:\Users\a\AppData\Local\admin\shadowsmanager-admin-1.exe");
         assert!(installed_image(installed, Some(installed), None, false));
         assert!(installed_image(
-            Path::new(r"c:program filesargusARGUS.EXE"),
+            Path::new(r"c:\program files\shadowsmanager\SHADOWSMANAGER.EXE"),
             Some(installed),
             None,
             false
@@ -2635,8 +2635,8 @@ mod tests {
                 r"\\server\share\Local\updates\ShadowsManager_1.2.3_x64-setup.exe",
             ),
             (
-                r"\\?\C:\updates\argus_1.2.3_X64-SETUP.EXE",
-                r"C:\updates\argus_1.2.3_X64-SETUP.EXE",
+                r"\\?\C:\updates\SHADOWSMANAGER_1.2.3_X64-SETUP.EXE",
+                r"C:\updates\SHADOWSMANAGER_1.2.3_X64-SETUP.EXE",
             ),
         ] {
             assert_eq!(usual(real).as_deref(), Some(Path::new(expected)), "{real}");

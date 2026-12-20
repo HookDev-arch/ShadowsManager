@@ -24,7 +24,7 @@ pub(super) fn guid(identifier: &str, executable: &Path) -> GUID {
         path.drain(..4);
     }
     let mut hash = Sha256::new();
-    hash.update(b"argus.tray-icon.v1\0");
+    hash.update(b"shadowsmanager.tray-icon.v1\0");
     hash.update(identifier.as_bytes());
     hash.update([0]);
     for unit in path {
@@ -48,35 +48,35 @@ mod tests {
         let identifier = "dev.hookdev.shadowsmanager";
         let expected = guid(
             identifier,
-            Path::new(r"C:\Program Files\Argus\shadowsmanager.exe"),
+            Path::new(r"C:\Program Files\ShadowsManager\shadowsmanager.exe"),
         );
         // Freeze the identity format so a later release cannot silently reset it.
         assert_eq!(
             expected,
-            GUID::from_u128(0x0caa9b7e_74ed_8890_a7b4_8161052a40f6)
+            GUID::from_u128(0x79e315da_b84e_8b81_89d2_4ebcaad19cb2)
         );
         for path in [
-            r"c:\program files\argus\ARGUS.EXE",
+            r"c:\program files\shadowsmanager\SHADOWSMANAGER.EXE",
             "C:/Program Files/ShadowsManager/shadowsmanager.exe",
-            r"\\?\C:\Program Files\Argus\shadowsmanager.exe",
+            r"\\?\C:\Program Files\ShadowsManager\shadowsmanager.exe",
         ] {
             assert_eq!(guid(identifier, Path::new(path)), expected);
         }
         assert_eq!(
             guid(
                 identifier,
-                Path::new(r"\\?\UNC\SERVER\share\Argus\shadowsmanager.exe")
+                Path::new(r"\\?\UNC\SERVER\share\ShadowsManager\shadowsmanager.exe")
             ),
             guid(
                 identifier,
-                Path::new(r"\\server\share\argus\shadowsmanager.exe")
+                Path::new(r"\\server\share\shadowsmanager\shadowsmanager.exe")
             )
         );
     }
 
     #[test]
     fn profiles_and_binary_locations_have_separate_tray_identities() {
-        let path = Path::new(r"C:\Program Files\Argus\shadowsmanager.exe");
+        let path = Path::new(r"C:\Program Files\ShadowsManager\shadowsmanager.exe");
         let release = guid("dev.hookdev.shadowsmanager", path);
         assert_ne!(
             release,
@@ -87,17 +87,17 @@ mod tests {
             release,
             guid(
                 "dev.hookdev.shadowsmanager",
-                Path::new(r"D:\Portable\Argus\shadowsmanager.exe")
+                Path::new(r"D:\Portable\ShadowsManager\shadowsmanager.exe")
             )
         );
         assert_ne!(
             guid(
                 "dev.hookdev.shadowsmanager.devbuild.worktree",
-                Path::new(r"C:\Argus\runs\run-1\shadowsmanager.exe")
+                Path::new(r"C:\ShadowsManager\runs\run-1\shadowsmanager.exe")
             ),
             guid(
                 "dev.hookdev.shadowsmanager.devbuild.worktree",
-                Path::new(r"C:\Argus\runs\run-2\shadowsmanager.exe")
+                Path::new(r"C:\ShadowsManager\runs\run-2\shadowsmanager.exe")
             )
         );
     }

@@ -1504,7 +1504,7 @@ mod native {
         fn path_identity_preserves_windows_unicode_and_unc_names() {
             assert!(same_path(
                 Path::new(r"\\?\UNC\server\share\shadowsmanager.exe"),
-                Path::new(r"\\SERVER\share\ARGUS.EXE")
+                Path::new(r"\\SERVER\share\SHADOWSMANAGER.EXE")
             ));
             let mut left: Vec<u16> = r"C:\".encode_utf16().collect();
             left.push(0xd800);

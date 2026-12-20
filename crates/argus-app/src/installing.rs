@@ -15,7 +15,7 @@ use std::path::Path;
 pub fn mutex_name(path: &Path) -> String {
     let path = std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
     format!(
-        "Local\\Argus installing {:016x}",
+        "Local\\ShadowsManager installing {:016x}",
         fnv1a(&path.to_string_lossy().to_lowercase())
     )
 }
@@ -88,10 +88,10 @@ mod tests {
         // between the version that holds it and the one that checks it.
         assert_eq!(fnv1a(""), 0xcbf2_9ce4_8422_2325);
         assert_eq!(fnv1a("a"), 0xaf63_dc4c_8601_ec8c);
-        let installed = mutex_name(Path::new("Z:\\Missing\\Argus\\shadowsmanager.exe"));
+        let installed = mutex_name(Path::new("Z:\\Missing\\ShadowsManager\\shadowsmanager.exe"));
         assert_eq!(
             installed,
-            mutex_name(Path::new("z:\\missing\\ARGUS\\Argus.exe"))
+            mutex_name(Path::new("z:\\missing\\SHADOWSMANAGER\\SHADOWSMANAGER.EXE"))
         );
         assert_ne!(
             installed,
