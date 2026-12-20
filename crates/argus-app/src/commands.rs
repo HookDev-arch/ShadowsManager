@@ -1467,7 +1467,12 @@ pub fn open_sensor_driver_page(shell: &dyn ShellPort) -> Result<(), String> {
 }
 
 pub fn open_homepage(shell: &dyn ShellPort) -> Result<(), String> {
-    shell.open_url(&website_page(homepage(), argus_core::i18n::locale(), "/"))
+    let url = if homepage().starts_with("https://github.com/") {
+        homepage().to_owned()
+    } else {
+        website_page(homepage(), argus_core::i18n::locale(), "/")
+    };
+    shell.open_url(&url)
 }
 
 pub fn open_repository(shell: &dyn ShellPort, repository: &str) -> Result<(), String> {
@@ -1475,11 +1480,14 @@ pub fn open_repository(shell: &dyn ShellPort, repository: &str) -> Result<(), St
 }
 
 pub fn open_download_page(shell: &dyn ShellPort) -> Result<(), String> {
-    shell.open_url(&website_page(
+    let url = project_page(
+        homepage(),
         homepage(),
         argus_core::i18n::locale(),
-        "/download/",
-    ))
+        "download",
+    )
+    .expect("download page");
+    shell.open_url(&url)
 }
 
 pub fn open_project_page(
@@ -2076,26 +2084,30 @@ mod tests {
 
     #[test]
     fn project_links_open_only_known_destinations() {
-        let repo = "https://github.com/example/argus";
-        let page = |locale, name| project_page("https://argustask.com/", repo, locale, name);
+        let repo = super::homepage();
+        let page = |locale, name| project_page(repo, repo, locale, name);
         assert_eq!(
             page(Locale::EnUs, "changelog").as_deref(),
-            Some("https://argustask.com/en/changelog/")
+            Some("https://github.com/HookDev-arch/ShadowsManager/releases")
         );
         assert_eq!(
             page(Locale::ZhCn, "download").as_deref(),
-            Some("https://argustask.com/download/")
+            Some("https://github.com/HookDev-arch/ShadowsManager/releases")
         );
         // Chinese interfaces open the Chinese guide; every other language
         // opens the English guide.
         for locale in [Locale::ZhCn, Locale::ZhTw] {
             assert_eq!(
                 page(locale, "guide").as_deref(),
-                Some("https://argustask.com/docs/guide/")
+                Some(
+                    "https://github.com/HookDev-arch/ShadowsManager/blob/main/docs/guide/README.md"
+                )
             );
             assert_eq!(
                 page(locale, "aiAccess").as_deref(),
-                Some("https://argustask.com/docs/guide/settings/ai-access/")
+                Some(
+                    "https://github.com/HookDev-arch/ShadowsManager/blob/main/docs/guide/settings/ai-access.md"
+                )
             );
         }
         for locale in Locale::ALL
@@ -2105,11 +2117,15 @@ mod tests {
         {
             assert_eq!(
                 page(locale, "guide").as_deref(),
-                Some("https://argustask.com/en/docs/guide/")
+                Some(
+                    "https://github.com/HookDev-arch/ShadowsManager/blob/main/docs-en/guide/README.md"
+                )
             );
             assert_eq!(
                 page(locale, "aiAccess").as_deref(),
-                Some("https://argustask.com/en/docs/guide/settings/ai-access/")
+                Some(
+                    "https://github.com/HookDev-arch/ShadowsManager/blob/main/docs-en/guide/settings/ai-access.md"
+                )
             );
         }
         for name in ["issues", "discussions", "releases"] {
@@ -2117,7 +2133,7 @@ mod tests {
             assert!(address.starts_with(&format!("{repo}/")), "{address}");
         }
         let invite = page(Locale::ZhCn, "discord").unwrap();
-        assert!(invite.starts_with("https://discord.gg/"));
+        assert_eq!(invite, format!("{repo}/discussions"));
         assert_eq!(invite, manifest()["community"]["discord"]);
         assert_eq!(page(Locale::EnUs, "discord"), Some(invite));
         // Nothing else, so a request cannot name an address of its own.

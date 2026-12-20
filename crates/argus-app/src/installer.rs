@@ -1346,7 +1346,7 @@ mod native {
             };
             assert_eq!(blocked.failure.unwrap().stage, "copy program bytes");
             assert_eq!(std::fs::read(&target).unwrap(), original);
-            assert_eq!(names(&directory), ["shadowsmanager.exe", "replacement.exe"]);
+            assert_eq!(names(&directory), ["replacement.exe", "shadowsmanager.exe"]);
             drop(lock);
             // What a power cut during an earlier copy leaves is replaced.
             std::fs::write(
@@ -1356,7 +1356,7 @@ mod native {
             .unwrap();
             assert!(copy_main(&source, &target, &mut log).is_ok());
             assert_eq!(std::fs::read(&target).unwrap(), replacement);
-            assert_eq!(names(&directory), ["shadowsmanager.exe", "replacement.exe"]);
+            assert_eq!(names(&directory), ["replacement.exe", "shadowsmanager.exe"]);
             let path = log.path.clone();
             drop(log);
             if let Some(path) = path {
@@ -1387,7 +1387,7 @@ mod native {
                 })
             );
             assert_eq!(std::fs::read(&target).unwrap(), b"installed program");
-            assert_eq!(names(&directory), ["shadowsmanager.exe", "replacement.exe"]);
+            assert_eq!(names(&directory), ["replacement.exe", "shadowsmanager.exe"]);
             drop(held);
             assert!(copy_main(&source, &target, &mut log).is_ok());
             assert_eq!(std::fs::read(&target).unwrap(), b"replacement program");

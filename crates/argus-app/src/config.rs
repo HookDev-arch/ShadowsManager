@@ -109,11 +109,11 @@ mod tests {
         // scripts/dev-data.mjs derives the same name to find a development profile.
         assert_eq!(
             one,
-            format!("{}.devbuild.2d4d646ed1c5", super::identifier())
+            format!("{}.devbuild.eb11506f6fd2", super::identifier())
         );
         assert_ne!(
             one,
-            super::development_identifier("D:/Projects/Argus-worktree/src-gpui")
+            super::development_identifier("D:/Projects/ShadowsManager-worktree/src-gpui")
         );
         assert_eq!(
             one,
@@ -122,7 +122,7 @@ mod tests {
         if cfg!(windows) {
             assert_eq!(
                 one,
-                super::development_identifier("d:\\projects\\argus\\src-gpui")
+                super::development_identifier("d:\\projects\\shadowsmanager\\src-gpui")
             );
         }
     }

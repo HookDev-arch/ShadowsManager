@@ -1479,7 +1479,7 @@ mod tests {
         assert_eq!(
             file,
             serde_json::json!({
-                "theme": "dark", "onboarding": 1, "seenVersion": "0.6.0", "trayInterval": 30000,
+                "language": "system", "theme": "dark", "onboarding": 1, "seenVersion": "0.6.0", "trayInterval": 30000,
                 "historyKeepDays": null,
                 "desktopMonitor": {"locked": true},
                 "taskbarMonitor": {"style": "figures"},
